@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1f5fad">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Água e Esgoto">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Checklist Água e Esgoto</title>
+<link rel="stylesheet" href="fonts.css">
+<script src="config.js"></script>
+<script src="api.js"></script>
+<style>
+:root{box-sizing:border-box}
+[hidden]{display:none!important}
+img{max-width:100%}
+:root{
+  --bg:#f3f4f6; --surface:#ffffff; --sunk:#e9ebef; --line:#d5d9e0; --fg:#1b2230; --muted:#5d6676;
+  --red:#c8261c; --red-soft:#fbe6e4; --ok:#1d7a46; --ok-soft:#e2f3e8; --warn:#a35d00; --warn-soft:#fdf0dc;
+  --s1:#1f5fad; --s2:#5b3a97; --s3:#127466; --s4:#9a5b14; --s5:#2b3445;
+  --chip:#ffffff; --chip-on:#1b2230; --chip-on-fg:#ffffff;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Barlow",Arial,Helvetica,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12161d; --surface:#1b212b; --sunk:#151a22; --line:#2f3745; --fg:#e7eaf0; --muted:#9aa3b2;
+  --red:#ff6a5c; --red-soft:#3a1d1b; --ok:#5fd08c; --ok-soft:#173226; --warn:#f2b155; --warn-soft:#3a2a12;
+  --s1:#6aa4ef; --s2:#a98be0; --s3:#4cc2ae; --s4:#e0a35a; --s5:#aab4c5;
+  --chip:#1b212b; --chip-on:#e7eaf0; --chip-on-fg:#12161d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12161d; --surface:#1b212b; --sunk:#151a22; --line:#2f3745; --fg:#e7eaf0; --muted:#9aa3b2;
+  --red:#ff6a5c; --red-soft:#3a1d1b; --ok:#5fd08c; --ok-soft:#173226; --warn:#f2b155; --warn-soft:#3a2a12;
+  --s1:#6aa4ef; --s2:#a98be0; --s3:#4cc2ae; --s4:#e0a35a; --s5:#aab4c5;
+  --chip:#1b212b; --chip-on:#e7eaf0; --chip-on-fg:#12161d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.4;margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px 120px}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:auto;min-width:0}
+.brand b{font-family:var(--f-display);font-size:22px;letter-spacing:.3px;text-transform:uppercase}
+.brand b::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--s1);margin-right:8px;vertical-align:2px}
+.brand span{font-size:12.5px;color:var(--muted)}
+nav.tabs{display:flex;background:var(--sunk);border-radius:10px;padding:3px}
+nav.tabs a{font-family:var(--f-display);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.4px;padding:7px 14px;border-radius:8px;color:var(--muted);text-decoration:none}
+nav.tabs a[aria-current="page"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.notice{border-radius:10px;padding:10px 12px;font-size:14px;margin:12px 0;background:var(--warn-soft);color:var(--fg);border:1px solid var(--line)}
+.notice b{color:var(--warn)}
+h2.sec{font-family:var(--f-display);font-size:19px;letter-spacing:.4px;text-transform:uppercase;margin:0;color:#fff;padding:8px 12px;display:flex;align-items:center;gap:8px}
+h2.sec .n{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.9);display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+h2.sec small{margin-left:auto;font-family:var(--f-body);font-size:12px;text-transform:none;letter-spacing:0;font-weight:500;opacity:.9;text-align:right}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:14px}
+.card.c1 h2{background:var(--s1)} .card.c1 .n{color:#1f5fad}
+.card.c2 h2{background:var(--s2)} .card.c2 .n{color:#5b3a97}
+.card.c3 h2{background:var(--s3)} .card.c3 .n{color:#127466}
+.card.c4 h2{background:var(--s4)} .card.c4 .n{color:#9a5b14}
+.card.c5 h2{background:var(--s5)} .card.c5 .n{color:#2b3445}
+.card.c0 h2{background:var(--s5)} .card.c0 .n{color:#2b3445}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) h2.sec{color:#12161d}}
+:root[data-theme="dark"] h2.sec{color:#12161d}
+.body{padding:4px 12px 12px}
+.row{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:start}
+.row:last-child{border-bottom:0}
+.row .num{font-family:var(--f-display);font-weight:800;font-size:18px;color:var(--muted);padding-top:2px}
+.row .lbl{font-weight:600;font-size:16px}
+.row .lbl small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.row .ctl{grid-column:2;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
+.grp{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grp>span.k{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;min-width:58px}
+.chips{display:inline-flex;gap:6px;flex-wrap:wrap}
+.chip{appearance:none;border:1.5px solid var(--line);background:var(--chip);color:var(--fg);font:600 15px var(--f-body);min-width:46px;height:40px;padding:0 10px;border-radius:9px;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,nav.tabs a:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+.chip[aria-pressed="true"]{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-on-fg)}
+.chip.ok[aria-pressed="true"]{background:var(--ok);border-color:var(--ok);color:#fff}
+.chip.bad[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.chip.miss{border-color:color-mix(in srgb,var(--red) 45%,var(--line));color:var(--red)}
+.chip.miss[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.row.err{background:var(--red-soft);margin:0 -12px;padding-left:12px;padding-right:12px}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600;min-width:0}
+input[type=text],input[type=date],input[type=month],input[type=search],input[type=number],textarea,select{font:500 16px var(--f-body);color:var(--fg);background:var(--surface);border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;width:100%;min-width:0;text-transform:none;letter-spacing:0}
+textarea{min-height:92px;resize:vertical}
+.mono{font-family:var(--f-mono)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.g3{display:grid;grid-template-columns:2fr 1fr 1.2fr;gap:12px}
+@media (max-width:560px){.g3{grid-template-columns:1fr 1fr}.g3 .wide{grid-column:1/-1}}
+.tipos{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+@media (max-width:560px){.tipos{grid-template-columns:repeat(2,1fr)}}
+.tipos .chip{height:auto;padding:8px 6px;line-height:1.1;font-size:14px}
+.ac{position:relative}
+.ac ul{position:absolute;left:0;right:0;top:100%;margin:4px 0 0;padding:4px;list-style:none;background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18);max-height:300px;overflow:auto;z-index:4}
+.ac li{padding:8px 10px;border-radius:7px;cursor:pointer}
+.ac li[aria-selected="true"],.ac li:hover{background:var(--sunk)}
+.ac li b{font-family:var(--f-mono);font-size:15px}
+.ac li span{display:block;font-size:13px;color:var(--muted)}
+.picked{margin-top:8px;font-size:13.5px;color:var(--muted)}
+.picked b{color:var(--fg)}
+.hose-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 0 4px}
+.hose-head b{font-family:var(--f-display);font-size:18px;text-transform:uppercase;letter-spacing:.3px;color:var(--s2);margin-right:auto}
+.hose{border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;display:grid;gap:8px}
+.hose .t{font-family:var(--f-display);font-weight:800;font-size:17px}
+.hose .grp>span.k{min-width:86px}
+.hose input[type=month]{max-width:190px}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px}
+.pill.ok{background:var(--ok-soft);color:var(--ok)} .pill.bad{background:var(--red-soft);color:var(--red)} .pill.warn{background:var(--warn-soft);color:var(--warn)}
+.photos{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
+@media (max-width:560px){.photos{grid-template-columns:repeat(3,1fr)}}
+.ph{position:relative;aspect-ratio:1;max-width:100%;border-radius:9px;overflow:hidden;background:var(--sunk);border:1px solid var(--line)}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.ph button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;font-size:18px;line-height:30px;cursor:pointer}
+.ph.empty{display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:12px;text-align:center;border-style:dashed}
+.btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:700 15px var(--f-body);height:44px;padding:0 16px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.btn.primary{background:var(--s1);border-color:var(--s1);color:#fff}
+.btn.dark{background:var(--chip-on);border-color:var(--chip-on);color:var(--chip-on-fg)}
+.btn[disabled]{opacity:.55;cursor:not-allowed}
+.btn.sm{height:36px;font-size:14px;padding:0 12px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.bar .in{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;align-items:center;gap:12px}
+.bar .prog{flex:1;min-width:0}
+.bar .prog .t{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:6px;background:var(--sunk);border-radius:3px;margin-top:5px;overflow:hidden}
+.bar .track i{display:block;height:100%;background:var(--ok);width:0;transition:width .2s}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--chip-on);color:var(--chip-on-fg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:9;max-width:calc(100% - 32px)}
+.errbox{background:var(--red-soft);border:1px solid var(--red);color:var(--fg);border-radius:10px;padding:10px 12px;margin-top:14px;font-size:14px}
+.errbox b{color:var(--red)}
+/* registros */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stat b{display:block;font-family:var(--f-display);font-size:30px;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);font-weight:600}
+.stat.bad b{color:var(--red)}
+.filters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px;margin-top:14px}
+@media (max-width:560px){.filters{grid-template-columns:1fr 1fr}.filters .wide{grid-column:1/-1}}
+.list{margin-top:12px;display:grid;gap:8px}
+.rec{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--ok);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 12px;cursor:pointer;text-align:left;font:inherit;color:inherit;width:100%}
+.rec.nc{border-left-color:var(--red)}
+.rec .tg{font-family:var(--f-mono);font-weight:600;font-size:16px}
+.rec .meta{font-size:13px;color:var(--muted);grid-column:1/-1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rec .rt{text-align:right;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.empty-state{background:var(--surface);border:1px dashed var(--line);border-radius:12px;padding:22px;text-align:center;color:var(--muted);margin-top:14px}
+.empty-state b{display:block;color:var(--fg);font-size:17px;margin-bottom:4px}
+dialog{border:0;border-radius:14px;padding:0;background:var(--surface);color:var(--fg);width:min(720px,calc(100% - 24px));max-height:calc(100% - 24px)}
+dialog::backdrop{background:rgba(10,14,20,.55)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.dlg-h b{font-family:var(--f-mono);font-size:18px;margin-right:auto}
+.dlg-b{padding:12px 14px;display:grid;gap:12px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:14px}
+.kv dt{color:var(--muted)} .kv dd{margin:0;font-weight:600;min-width:0;overflow-wrap:anywhere}
+pre.log{white-space:pre-wrap;font-family:var(--f-mono);font-size:12.5px;background:var(--sunk);border-radius:10px;padding:10px;margin:0;max-height:260px;overflow:auto}
+.ncl{margin:0;padding-left:18px;font-size:14px}
+.ncl li{color:var(--red)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.gal a{display:block;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--sunk);max-width:100%}
+.gal img{width:100%;height:100%;object-fit:cover;display:block}
+.confirm{background:var(--red-soft);border:1px solid var(--red);border-radius:10px;padding:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* extras */
+nav.tabs button{font-family:var(--f-display);font-weight:700;font-size:16px;text-transform:uppercase;letter-spacing:.4px;padding:7px 14px;border-radius:8px;color:var(--muted);background:none;border:0;cursor:pointer}
+nav.tabs button[aria-current="page"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 2px rgba(0,0,0,.12)}
+nav.tabs button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn.primary{color:#12161d}}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media (max-width:440px){nav.tabs button{padding:7px 8px;font-size:15px;letter-spacing:.2px}}
+.mode-pill.mv{background:color-mix(in srgb,var(--s4) 16%,var(--surface));color:var(--s4)}
+.modes .chip{height:52px;font-family:var(--f-display);font-size:18px;text-transform:uppercase;letter-spacing:.4px}
+.tipos4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media (max-width:560px){.tipos4{grid-template-columns:repeat(2,1fr)}}
+.tipos4 .chip{height:auto;min-height:42px;padding:8px 6px;line-height:1.1;font-size:14px}
+.reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;padding:12px 0 4px}
+.unit{display:flex;align-items:center;gap:6px}
+.unit span{color:var(--muted);font-size:14px;white-space:nowrap}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.tick{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:9px;padding:8px 12px;font-weight:600;font-size:15px;cursor:pointer;background:var(--chip);user-select:none}
+.tick input{width:20px;height:20px;margin:0;accent-color:var(--s1)}
+.tick:has(input:checked){border-color:var(--s1);background:color-mix(in srgb,var(--s1) 12%,var(--surface))}
+.warnline{background:var(--warn-soft);border-radius:9px;padding:8px 10px;font-size:13.5px;margin-top:8px}
+.warnline b{color:var(--warn)}
+.wk-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:14px}
+.wk-head .title{font-family:var(--f-display);font-size:24px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;margin-right:auto;flex:1 1 220px}
+.wk-head .title small{display:block;font-family:var(--f-body);font-size:13px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--muted)}
+.wk-head select{width:auto}
+.grp-t{font-family:var(--f-display);font-size:17px;text-transform:uppercase;letter-spacing:.4px;margin:18px 0 6px;color:var(--muted);display:flex;gap:8px;align-items:baseline}
+.grp-t span{font-family:var(--f-body);font-size:13px;text-transform:none;letter-spacing:0}
+.job{background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center}
+.job.done{border-left-color:var(--ok)} .job.part{border-left-color:var(--warn)} .job.off{opacity:.72}
+.job .tg{font-family:var(--f-mono);font-weight:600;font-size:15px}
+.job .ds{font-size:14px;grid-column:1;min-width:0}
+.job .meta{font-size:12.5px;color:var(--muted);grid-column:1;min-width:0}
+.job .go{grid-column:2;grid-row:1/span 3;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.fq{display:inline-block;font-family:var(--f-mono);font-size:12px;font-weight:600;padding:1px 6px;border-radius:6px;background:var(--sunk);color:var(--fg)}
+.jobs{display:grid;gap:8px}
+.wkbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.wkbar .f{flex:1;min-width:150px}
+.mode-pill{font-size:11.5px;font-weight:700;padding:2px 7px;border-radius:999px;text-transform:uppercase;letter-spacing:.4px;background:color-mix(in srgb,var(--s1) 14%,var(--surface));color:var(--s1)}
+.ph .stamp{position:absolute;right:3px;bottom:3px;background:rgba(0,0,0,.62);color:#fff;font-family:var(--f-mono);font-size:10px;font-weight:600;padding:2px 4px;border-radius:4px;line-height:1.2;pointer-events:none}
+.gal button{display:block;aspect-ratio:1;border-radius:9px;overflow:hidden;background:var(--sunk);max-width:100%;border:0;padding:0;cursor:zoom-in}
+#viewer{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0;background:#000;color:#fff}
+#viewer .vw{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+#viewer img{max-width:100%;max-height:100%;object-fit:contain}
+#viewer .vbtn{position:absolute;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:26px;width:48px;height:48px;border-radius:50%;cursor:pointer}
+#viewer .vx{top:calc(12px + env(safe-area-inset-top));right:12px;font-size:22px}
+#viewer .vp{left:10px;top:50%;transform:translateY(-50%)} #viewer .vn{right:10px;top:50%;transform:translateY(-50%)}
+#viewer .vc{position:absolute;bottom:calc(14px + env(safe-area-inset-bottom));left:0;right:0;text-align:center;font-size:14px;opacity:.85}
+.phw{display:grid;gap:4px;align-content:start;min-width:0}
+.stbtn{appearance:none;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:7px;font:600 11.5px var(--f-body);padding:5px 4px;cursor:pointer;line-height:1.15;min-height:30px}
+.stbtn[disabled]{opacity:.55;cursor:not-allowed}
+.stopts{display:grid;gap:8px}
+.stopts label{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;font-weight:600;cursor:pointer}
+.stopts label:has(input:checked){border-color:var(--s1);background:color-mix(in srgb,var(--s1) 10%,var(--surface))}
+.stopts input[type=radio]{width:20px;height:20px;margin:0;accent-color:var(--s1)}
+#viewer .vdl{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(44px + env(safe-area-inset-bottom));border:0;border-radius:10px;background:#fff;color:#111;font:700 15px var(--f-body);padding:10px 16px;cursor:pointer}
+#viewer .vdl[disabled]{opacity:.6}
+.reads.lista{grid-template-columns:1fr;gap:12px}
+.reads.lista .unit input{flex:1}
+.reads.lista .unit span{min-width:28px}
+.mode-pill.pv{background:color-mix(in srgb,var(--s3) 14%,var(--surface));color:var(--s3)}
+</style>
+</head><body>
+
+<header class="top"><div class="in">
+  <div class="brand"><b>Checklist Água e Esgoto</b><span>RIOgaleão · Plano 52 Semanas · Allonda</span></div>
+  <nav class="tabs" aria-label="Telas">
+    <button type="button" id="tab-sem">Semana</button>
+    <button type="button" id="tab-nova">Check</button>
+    <button type="button" id="tab-man">Manobra</button>
+    <button type="button" id="tab-reg">Registros</button>
+  </nav>
+</div></header>
+
+<main class="wrap">
+  <div id="cap-note" class="notice" hidden></div>
+  <div id="fila" class="notice" hidden style="display:grid;gap:6px">
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b id="fila-t" style="margin-right:auto"></b><button type="button" class="btn sm" id="fila-btn">Enviar agora</button></div>
+    <div id="fila-s" style="font-size:13px;color:var(--muted)"></div>
+    <details><summary style="font-size:13px">Ver checklists na fila</summary><ul id="fila-lista" style="margin:6px 0 0;padding-left:18px;font-size:13px"></ul></details>
+  </div>
+
+  <!-- ============ SEMANA ============ -->
+  <section id="v-sem" hidden>
+    <div class="wk-head">
+      <div class="title" id="wk-title">Semana</div>
+<div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="btn sm" id="wk-prev" aria-label="Semana anterior">‹</button>
+      <select id="wk-sel" aria-label="Semana do plano"></select>
+      <button type="button" class="btn sm" id="wk-next" aria-label="Próxima semana">›</button>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="w-prog">–</b><span>Programadas</span></div>
+      <div class="stat"><b id="w-done">–</b><span>Concluídas</span></div>
+      <div class="stat"><b id="w-pend">–</b><span>Pendentes</span></div>
+      <div class="stat bad"><b id="w-nc">–</b><span>Com NÃO / NC</span></div>
+    </div>
+    <div class="wkbar">
+      <label class="f" for="w-q">Buscar<input type="search" id="w-q" placeholder="Código, TAG, local ou equipamento"></label>
+      <div style="align-self:end"><button type="button" class="btn" id="btn-reload2">Atualizar</button></div>
+      <label class="f" for="w-f">Mostrar<select id="w-f"><option value="">Todas</option><option value="pend">Só pendentes</option><option value="IN">Só inspeções</option><option value="PV">Só preventivas</option></select></label>
+    </div>
+    <div id="wk-list"></div>
+  </section>
+
+  <!-- ============ NOVA ============ -->
+  <section id="v-nova" hidden>
+    <form id="frm" novalidate autocomplete="off">
+      <div class="card c0">
+        <h2 class="sec"><span class="n">i</span><span id="ident-t">Identificação</span></h2>
+        <div class="body" style="padding-top:12px;display:grid;gap:12px">
+          <div class="ac" data-k="mp">
+            <label class="f" for="mp" id="mp-lbl">Local / ativo (código Maximo)
+              <input type="search" id="mp" class="mono" placeholder="Digite código, TAG ou local (ex.: CSTP0006GL, ETAR, BC-REC)" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="mp-list" enterkeyhint="search">
+            </label>
+            <ul id="mp-list" role="listbox" hidden></ul>
+            <div class="picked" id="picked" hidden></div>
+          </div>
+          <div data-k="modo">
+            <div class="f" style="margin-bottom:6px">Checklist</div>
+            <div class="modes" id="modes"></div>
+          </div>
+          <div data-k="sub">
+            <div class="f" style="margin-bottom:6px" id="sub-lbl">Tipo</div>
+            <div class="tipos4" id="subs"></div>
+          </div>
+          <div class="g2">
+            <label class="f" for="os" data-k="os">Nº da OS<input type="text" id="os" inputmode="numeric" class="mono" placeholder="Ex.: 8212345"></label>
+            <label class="f" for="data" data-k="data">Data<input type="date" id="data"></label>
+          </div>
+          <div class="g2">
+            <label class="f" for="hi" data-k="hi">Hora início<input type="time" id="hi"></label>
+            <label class="f" for="hf" data-k="hf">Hora término<input type="time" id="hf"></label>
+          </div>
+          <label class="f" for="resp" data-k="resp">Responsável<select id="resp"><option value="">Carregando a mão de obra…</option></select></label>
+        </div>
+      </div>
+
+      <div id="secs"></div>
+
+      <div class="card c5">
+        <h2 class="sec"><span class="n" id="obs-n">5</span>Observações e fotos</h2>
+        <div class="body" style="padding-top:12px;display:grid;gap:12px">
+          <label class="f" for="obs" data-k="obs">Observações / pendências<textarea id="obs" placeholder="Indique o nº do item e o que foi encontrado em cada NÃO / NC"></textarea></label>
+          <div data-k="photos">
+            <div class="f">Fotos (1 a 5)</div>
+            <div style="font-size:13.5px;color:var(--muted);margin:4px 0 8px" id="ph-hint">Pelo menos 1 foto geral do local. Fotografe também o que estiver com NÃO / NC. Cada foto sai com a data e a hora do check; toque no 🕒 abaixo da foto para trocar ou tirar. No Drive o nome fica "OS nº - data hora - foto 1 de N".</div>
+            <div class="btns">
+              <label class="btn dark" for="cam">Tirar foto</label>
+              <input type="file" id="cam" accept="image/*" capture="environment" hidden>
+              <label class="btn" for="gal">Escolher da galeria</label>
+              <input type="file" id="gal" accept="image/*" multiple hidden>
+            </div>
+            <div class="photos" id="photos"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="errs" class="errbox" hidden></div>
+    </form>
+  </section>
+
+  <!-- ============ REGISTROS ============ -->
+  <section id="v-reg" hidden>
+    <div class="stats">
+      <div class="stat"><b id="st-tot">–</b><span>Registros</span></div>
+      <div class="stat"><b id="st-hoje">–</b><span>Hoje</span></div>
+      <div class="stat"><b id="st-in">–</b><span>Insp. · Prev. · Manobras</span></div>
+      <div class="stat bad"><b id="st-nc">–</b><span>Com NÃO / NC</span></div>
+    </div>
+    <div class="filters">
+      <label class="f wide" for="q">Buscar<input type="search" id="q" placeholder="Código, TAG, local, OS ou responsável"></label>
+      <label class="f" for="fdata">Data<input type="date" id="fdata"></label>
+      <label class="f" for="fst">Situação<select id="fst"><option value="">Todos</option><option value="IN">Inspeções</option><option value="PV">Preventivas</option><option value="MV">Manobras de válvulas</option><option value="nc">Com NÃO / NC</option><option value="ok">Sem pendência</option></select></label>
+    </div>
+    <div class="btns" style="margin-top:10px"><button type="button" class="btn sm" id="btn-reload">Atualizar</button></div>
+    <div id="list" class="list"></div>
+    <div id="empty" class="empty-state"><b>Carregando registros…</b>Os checklists enviados pela equipe aparecem aqui, mais recentes primeiro.</div>
+  </section>
+</main>
+
+<div class="bar" id="bar"><div class="in">
+  <div class="prog"><div class="t" id="prog-t">Escolha o local / ativo</div><div class="track"><i id="prog-i"></i></div></div>
+  <button type="button" class="btn" id="btn-clear">Limpar</button>
+  <button type="button" class="btn primary" id="btn-send">Concluir</button>
+</div></div>
+
+<div class="toast" id="toast" hidden role="status"></div>
+
+<dialog id="viewer" aria-label="Foto ampliada"><div class="vw">
+  <img id="v-img" alt="">
+  <button type="button" class="vbtn vp" id="v-prev" aria-label="Foto anterior">‹</button>
+  <button type="button" class="vbtn vn" id="v-next" aria-label="Próxima foto">›</button>
+  <button type="button" class="vbtn vx" id="v-close" aria-label="Fechar foto">✕</button>
+  <button type="button" class="vdl" id="v-dl" hidden>⬇ Baixar foto</button>
+  <div class="vc" id="v-cap"></div>
+</div></dialog>
+<dialog id="pwdlg" aria-label="Senha de edição">
+  <form id="pw-form" autocomplete="off">
+    <div class="dlg-h"><b style="font-family:var(--f-body)">🔒 Senha de edição</b><button class="btn sm" id="pw-cancel" type="button">Cancelar</button></div>
+    <div class="dlg-b">
+      <div style="font-size:14px;color:var(--muted)">Só quem tem a senha pode alterar um check já registrado. A edição fica registrada na planilha com o nome de quem editou.</div>
+      <label class="f" for="pw-editor">Quem está editando<select id="pw-editor"></select></label>
+      <label class="f" for="pw-senha">Senha<input type="password" id="pw-senha" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"></label>
+      <label class="tick" style="justify-self:start"><input type="checkbox" id="pw-lembrar">Lembrar a senha neste aparelho</label>
+      <div id="pw-err" class="errbox" style="margin-top:0" hidden></div>
+      <div class="btns"><button type="submit" class="btn primary" id="pw-ok">Entrar</button></div>
+    </div>
+  </form>
+</dialog>
+<dialog id="stdlg" aria-label="Data e hora da foto">
+  <div class="dlg-h"><b style="font-family:var(--f-body)">Data e hora da foto</b><button class="btn sm" id="st-cancel" type="button">Cancelar</button></div>
+  <div class="dlg-b">
+    <div class="stopts" role="radiogroup">
+      <label><input type="radio" name="stm" value="check"><span id="st-check-lbl">Data e hora do check</span></label>
+      <label><input type="radio" name="stm" value="custom"><span>Outra data e hora</span></label>
+      <div id="st-custom" class="g2" hidden>
+        <label class="f" for="st-data" style="border:0;padding:0">Data<input type="date" id="st-data"></label>
+        <label class="f" for="st-hora" style="border:0;padding:0">Hora<input type="time" id="st-hora"></label>
+      </div>
+      <label><input type="radio" name="stm" value="none"><span>Sem data e hora na foto</span></label>
+    </div>
+    <div style="font-size:13px;color:var(--muted)">A marca é gravada no canto da foto ao salvar. O app guarda também a foto sem marca, para você poder mudar depois.</div>
+    <div class="btns"><button type="button" class="btn primary" id="st-ok">Aplicar</button></div>
+  </div>
+</dialog>
+<dialog id="dlg">
+  <div class="dlg-h"><b id="d-tag"></b><span id="d-pill"></span><button class="btn sm" id="d-close" type="button">Fechar</button></div>
+  <div class="dlg-b" id="d-body"></div>
+</dialog>
+
+<script>
+const PLAN = {"w1":"2025-12-29","mp":[["QUAD0022GL","MP -  QUADRO DE COMANDO ELÉTRICO DA ELEVATÓRIA DE ESGOTO BRUTO DA ETAR APORIO","PV","QCMD5012GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0023GL","MP -  QUADRO DE COMANDO ELÉTRICO DA ELEVATÓRIA DE LODO ATIVADO DA ETAR APOIO","PV","QCMD5013GL","QUADRO DE COMANDO E PROTEÇÃO","QC-ELA-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0024GL","MP - QUADRO DE COMANDO ELÉTRICO DA ELEVATÓRIA DO DISGESTOR PRIMÁRIO E SECUNDÁRIO DA ETAR APOIO","PV","QCMD5014GL","QUADRO DE COMANDO E PROTEÇÃO","QC-ELD-ETAR-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0025GL","MP - QUADRO DE COMANDO ELÉTRICO DO MISTURADOR PRIMÁRIO E SECUNDÁRIO DA ETAR APOIO","PV","QCMD5015GL","QUADRO DE COMANDO E PROTEÇÃO","QC-MIS-ETAR-04","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0026GL","QUADRO DE COMANDO ELÉTRICO DO DECANTADOR PRIMÁRIO E SECUNDÁRIO DA ETAR APOIO","PV","QCMD5016GL","QUADRO DE COMANDO E PROTEÇÃO","QC-DEC-ETAR-05","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0027GL","MP - QUADRO DE COMANDO ELÉTRICO DO GRADEAMENTO MECANIZADO DA ETAR APOIO","PV","QCMD5017GL","QUADRO DE COMANDO E PROTEÇÃO","QC-GM-ETAR-06","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0028GL","MP - QUADRO DE COMANDO ELÉTRICO DA BOMBA DOSADORA DE HIPOCLORITO DE SÓDIO DA ETAR APOIO","PV","QCMD5018GL","QUADRO DE COMANDO E PROTEÇÃO","QC-BDH-ETAR-07","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0029GL","MP - QUADRO COMANDO ELÉTRICO DO SKID DA OSMOSE REVERSA DA ETAR APOIO","PV","QCMD1104GL","QUADRO DE COMANDO E PROTEÇÃO","QC-OSMR-ETAR-08","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["QUAD0030GL","MP - QUADRO DE COMANDO ELÉTRICO DA ELEVATÓRIA DE ÁGUA CHUVA DA ETAR APOIO","PV","QCMD1101GL","QUADRO DE COMANDO E PROTEÇÃO","QC-APL-ETAR-09","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........TM......................TM........................TM..........................TM................"],["ELEB0001GL","MP - ELEVATÓRIA DE ESGOTO BRUTO DA ETAR APOIO","PV","EESG0014GL","ELEVATÓRIA DE ESGOTO","EEB-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..MM........MM......MM......MM......MM........MM......MM......MM......MM........MM........MM......MM...."],["GRAD0001GL","MP - GRADEAMENTO MECANIZADO  DA ETAR APOIO","PV","GDMT0001GL","GRADEAMENTO MECANIZADO","GM-EEB-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..MM........MM......MM......MM......MM........MM......MM......MM......MM........MM........MM......MM...."],["MBOM1142GL","MP - BOMBA SUBMERSÍVEL DA ELEVATÓRIA DE ESGOTO BRUTO DA ETAR APOIO BS-01B","PV","MBOM1142GL","MOTOBOMBA","BS-EEB-ETAR-01B","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................................AA................................................................"],["BMSD0001GL","MP - BOMBA SUBMERSÍVEL DE DRENAGEM DA ELEVATÓRIA DE ESGOTO BRUTO DA ETAR APOIO BS-02","PV","MBOM1144GL","MOTOBOMBA","BS-EEB-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..........................................AA............................................................"],["BOSU0002GL","MP - BOMBA SUBMERSÍVEL PROVISÓRIA DA ETAR APOIO BS-03","PV","MBOM1180GL","MOTOBOMBA","BS-EEB-ETAR-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..MM........MM......MM......MM......MM........MM......MM......MM......MM........MM........MM......MM...."],["CAIX0001GL","MP - CAIXA DE AREIA DA ETAR APOIO CX-01","PV","CXAR0001GL","CAIXA D'ÁGUA","CXA-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................................AA................................................................"],["CAIX0002GL","MP - CAIXA DE AREIA DA ETAR APOIO CX-02","PV","CXAR0002GL","CAIXA D'ÁGUA","CXA-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................................AA................................................................"],["MEDI0001GL","MP - MEDIDOR DE VAZÃO ULTRASSÔNICO DA CALHA PARSHALL DA ENTRADA DE ESGOTO BRUTO DA ETAR APOIO MV-01","PV","INET1004GL","MEDIDOR DE VAZÃO","MV-PARS-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..........TM......................TM........................TM..........................TM.............."],["DECA1001GL","MP - DECANTADOR PRIMÁRIO I DA ETAR APOIO","PV","DECA1001GL","DECANTADOR DE LODO","DEC-PRI-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................................................AA.................................................."],["DECA1002GL","MP - DECANTADOR PRIMÁRIO II DA ETAR APOIO","PV","DECA1002GL","DECANTADOR DE LODO","DEC-PRI-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..........................................................AA............................................"],["DECS1004GL","MP - DECANTADOR SECUNDÁRIO I DA ETAR APOIO","PV","DECA1004GL","DECANTADOR DE LODO","DEC-SEC-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................................................................AA................................"],["AERA0001GL","MP - AERADOR DE SUPERFÍCIE 1 DA ETAR APOIO","PV","ETAE1001GL","AERADOR","AE-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","............TM........................TM........................TM........................TM............"],["AERA0002GL","MP - AERADOR DE SUPERFÍCIE 2 DA ETAR APOIO","PV","ETAE1002GL","AERADOR","AE-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","............TM........................TM........................TM........................TM............"],["AERA0003GL","MP -AERADOR DE SUPERFÍCIE 3 DA ETAR APOIO","PV","ETAE1003GL","AERADOR","AE-ETAR-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","............TM........................TM........................TM........................TM............"],["AERA0005GL","MP - AERADOR DE SUPERFÍCIE 5 DA ETAR APOIO","PV","ETAE1005GL","AERADOR","AE-ETAR-05","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","............TM........................TM........................TM........................TM............"],["AERA0006GL","MP - AERADOR DE SUPERFÍCIE 6 DA ETAR APOIO","PV","ETAE1006GL","AERADOR","AE-ETAR-06","TERREO / ETAR / AREA DE APOIO","AAPETARTR","INOPERANTE - Fora de operação, OS-725797, aguaradando material das RMs-370/434.","............TM........................TM........................TM........................TM............"],["AERA0007GL","PV - AERADOR DE SUPERFÍCIE 7 DA ETAR APOIO","PV","ETAE1007GL","AERADOR","AE-ETAR-07","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","............TM........................TM........................TM........................TM............"],["AERA0008GL","PV - AERADOR DE SUPERFÍCIE 8 DA ETAR APOIO","PV","ETAE1008GL","AERADOR","AE-ETAR-08","TERREO / ETAR / AREA DE APOIO","AAPETARTR","INOPERANTE - Fora de operação, OS-725797, aguaradando material das RMs-370/434.","............TM........................TM........................TM........................TM............"],["ELCR0015GL","MP - ELEVATÓRIA DE LODO CRÚ DA ETAR APOIO","PV","EESG0015GL","ELEVATÓRIA DE ESGOTO","ELC-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................................................................AA.................................."],["ELLD0001GL","MP - ELEVATÓRIA DE LODO DIGERIDO DA ETAR APOIO","PV","EESG0016GL","ELEVATÓRIA DE ESGOTO","ELD-ETAR-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","............................................AA.........................................................."],["BSEL0001GL","MP -  BOMBA SUBMERSÍVEL DA ELEVATÓRIA DE LODO DIGERIDO DA ETAR APOIO BS-6A","PV","MBOM0200GL","MOTOBOMBA","BS-ELD-ETAR-06A","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................TM........................TM........................TM........................AA...."],["MBOM0201GL","MP - BOMBA SUBMERSÍVEL DA ELEVATÓRIA DE LODO DIGERIDO DA ETAR APOIO BS-6B","PV","MBOM0201GL","MOTOBOMBA","BS-ELD-ETAR-06B","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................TM........................TM........................TM........................AA...."],["ELLA0001GL","MP - ELEVATÓRIA DE LODO ATIVADO DA ETAR APOIO","PV","EESG0019GL","ELEVATÓRIA DE ESGOTO","ELA-ETAR-04","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","................................................AA......................................................"],["BSDL0001GL","MP - BOMBA SUBMERSÍVEL DE DRENAGEM DA ELEVATÓRIA DE LODO ATIVADO DA ETAR APOIO BS-08","PV","MBOM1012GL","MOTOBOMBA","BS-ELA-ETAR-08","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","TM........................TM........................TM........................AA........................"],["ELEB0002GL","MP - ELEVATÓRIA DE ESGOTO TRATADO DA ETAR APOIO (CHINCANA)","PV","EESG0020GL","ELEVATÓRIA DE ESGOTO","EET-CHIN-ETAR-05","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......MM......MM......MM......MM........MM......MM......MM........MM......MM........MM......MM......MM.."],["TQEA0030GL","PV - TANQUE HIPOCLORITO - ETAR APOIO PVC 1000L - TQ01","PV","TANQ0030GL","TANQUE DE COMBUSTÍVEL","TQ-HIP-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","TANQUE ESTA FORA DE OPERAÇÃO, ESTA SENDO UTILIZADO UM TANQUE MENOR, SISTEMA ESTA OPERACIONAL.","..................AA...................................................................................."],["TQEA0031GL","PV - TANQUE HIPOCLORITO - ETAR APOIO PVC 1000L - TQ02","PV","TANQ0031GL","TANQUE DE COMBUSTÍVEL","TQ-HIP-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","TANQUE ESTA FORA DE OPERAÇÃO, ESTA SENDO UTILIZADO UM TANQUE MENOR, SISTEMA ESTA OPERACIONAL.","..................AA...................................................................................."],["MPETBD1001GL","MP - BOMBA DOSADORA DE HIPOCLORITO - ETAR APOIO","PV","ETBD1001GL","BOMBA DOSADORA","BD-CHIN-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..........SM..................................................SM........................................"],["MVUE0001GL","MP - MEDIDOR DE VAZÃO ULTRASSÔNICO DA ELEVATÓRIA DE ESGOTO TRATADO DA ETAR APOIO MV-02 (CHINCANA)","PV","INET1005GL","MEDIDOR DE VAZÃO","MV-CHIN-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................TM........................TM..........................TM......................TM.."],["EESG0023GL","MP - ELEVATÓRIA DE ESGOTO DA CLOACA DA ETAR APOIO","PV","EESG0023GL","ELEVATÓRIA DE ESGOTO","EEC-ETAR-QTU-06","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..MM........MM......MM......MM......MM........MM......MM......MM........MM......MM........MM......MM...."],["DELO1001GL","MP - LEITO DE SECAGEM - LS01 - ETAR APOIO","PV","DELO1001GL","DEPÓSITO DE LODO","LS-ETAR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..SM................................................SM.................................................."],["DELO1002GL","MP - LEITO DE SECAGEM - LS02 - ETAR APOIO","PV","DELO1002GL","DEPÓSITO DE LODO","LS-ETAR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..SM................................................SM.................................................."],["DELO1003GL","MP - LEITO DE SECAGEM - LS03 - ETAR APOIO","PV","DELO1003GL","DEPÓSITO DE LODO","LS-ETAR-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....SM................................................SM................................................"],["DELO1004GL","MP - LEITO DE SECAGEM - LS04 - ETAR APOIO","PV","DELO1004GL","DEPÓSITO DE LODO","LS-ETAR-04","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....SM................................................SM................................................"],["DELO1005GL","MP - LEITO DE SECAGEM - LS05 - ETAR APOIO","PV","DELO1005GL","DEPÓSITO DE LODO","LS-ETAR-05","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......SM................................................SM.............................................."],["DELO1006GL","MP - LEITO DE SECAGEM - LS06 - ETAR APOIO","PV","DELO1006GL","DEPÓSITO DE LODO","LS-ETAR-06","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......SM................................................SM.............................................."],["DELO1007GL","MP - LEITO DE SECAGEM - LS07 - ETAR APOIO","PV","DELO1007GL","DEPÓSITO DE LODO","LS-ETAR-07","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........SM................................................SM............................................"],["DELO1008GL","MP - LEITO DE SECAGEM - LS08 - ETAR APOIO","PV","DELO1008GL","DEPÓSITO DE LODO","LS-ETAR-08","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........SM................................................SM............................................"],["BMCE0008GL","PV - BOMBA CENTRÍFUGA MONOBLOCO DE ALIMENTAÇÃO DE ÁGUA BRUTA OSMOSE BC 08 - ETAR APOIO","PV","MBOM1035GL","MOTOBOMBA","BC-OSMR-13A","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..................AA........................TM........................TM........................TM......"],["BMCE0009GL","MP - BOMBA CENTRÍFUGA MONOBLOCO DE ALIMENTAÇÃO DE ÁGUA BRUTA OSMOSE BC 09 - ETAR APOIO","PV","MBOM1036GL","MOTOBOMBA","BC-OSMR-13B","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","................TM........................TM........................TM........................TM........"],["MBOM1020GL","MP - BOMBA MONOBLOCO VERTICAL DE ALTA PRESSÃO OSMOSE REVERSA - ETAR APOIO","PV","MBOM1020GL","MOTOBOMBA","BV-OSMR-14","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","TM........................AA........................TM........................TM................TM......"],["MBOM1031GL","MP - BOMBA MONOBLOCO VERTICAL DE LIMPEZA QUÍMICA OSMOSE REVERSA - ETAR APOIO","PV","MBOM1031GL","MOTOBOMBA","BV-OSMR-15","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......AA........................TM........................TM........................TM.................."],["MBOM1037GL","MP - BOMBA CENTRIFUGA MONOBLOCO DE ÁGUA TRATADA BC 11 - ALIMENTAÇÃ SEMI ENTERRADO OSMOSE REVERSA - ETAR APOIO","PV","MBOM1037GL","MOTOBOMBA","BC-OSMR-16A","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................TM........................TM........................AA........................TM.."],["MBOM1030GL","PV - BOMBA CENTRIFUGA MONOBLOCO DE ÁGUA TRATADA BC 10 - ALIMENTAÇÃ SEMI ENTERRADO OSMOSE REVERSA -ETAR APOIO","PV","MBOM1038GL","MOTOBOMBA","BC-OSMR-16B","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................AA........................TM........................TM........................TM...."],["MBOM1181GL","MP - BOMBA CENTRIFUGA MONOBLOCO DO PONTO DE ÁGUA DO REJEITO BC 01  OSMOSE REVERSA - ETAR APOIO","PV","MBOM1181GL","MOTOBOMBA","BC-OSMR-17A","TERREO / ETAR / AREA DE APOIO","AAPETARTR","Sistema desativado e forade operação.","......TM........................AA........................TM........................TM.................."],["BDAO1004GL","MP - BOMBA DOSADORA ANTI-INCRUSTANTE OSMOSE REVERSA - ETAR APOIO","PV","ETBD1004GL","BOMBA DOSADORA","BD-OSMR-05","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................SM..................................................SM.............................."],["BDOR1005GL","MP - BOMBAS DOSADORA MBSS OSMOSE REVERSA - ETAR APOIO","PV","ETBD1005GL","BOMBA DOSADORA","BD-OSMR-06","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................SM..................................................SM............................"],["MVUP0004GL","MP - MEDIDOR DE VAZÃO ULTRASSÔNICO PERMEADO OSMOSE REVERSA - ETAR APOIO","PV","MENI0004GL","MEDIDOR DE VAZÃO","MV-OSMR-05","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","......................TM........................TM........................TM........................TM.."],["MEDI0002GL","MP - MEDIDOR DE VAZÃO ULTRASSÔNICO REJEITO OSMOSE REVERSA - ETAR APOIO","PV","MENI0005GL","MEDIDOR DE VAZÃO","MV-OSMR-06","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................TM........................TM........................TM........................TM...."],["FILT0001GL","MP - FILTRO DE CARVÃO ATIVADO EM FIBRA - FT01 OSMOSE - ETAR APOIO","PV","FILT0001GL","FILTRO","FTC-OSMR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........................AA.............................................................................."],["FIOS1001GL","MP - FILTRO DE CARVÃO ATIVADO EM FIBRA - FT02 - OSMOSE - ETAR APOIO","PV","FILT0005GL","FILTRO","FTC-OSMR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","................................AA......................................................................"],["FILT0022GL","MP - FILTRO DE ALTA PERFORMACE EM FIBRA FL03 - OSMOSE REVERSA - ETAR APOIO","PV","FILT0002GL","FILTRO","FTA-OSMR-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........................................AA.............................................................."],["FILT0023GL","MP - FILTRO DE ALTA PERFORMACE EM FIBRA FL04 - OSMOSE  REVERSA - ETAR APOIO","PV","FILT0003GL","FILTRO","FTA-OSMR-04","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..............................................AA........................................................"],["RSOS1001GL","MP - RESERVATÓRIO DE ÁGUA BRUTA DOS POÇOS EM FIBRA 25000L - RES01 - OSMOS REVERSA DA ETAR APOIO","PV","RSVT0001GL","RESERVATÓRIO","RES-OSMR-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..................................AA...................................................................."],["RSOS1002GL","MP - RESERVATÓRIO DE ÁGUA DE PERMEADO EM FIBRA 25000L - RES02 - OSMOSE - REVERSA DA ETAR APOIO","PV","RSVT0002GL","RESERVATÓRIO","RES-OSMR-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","..................................AA...................................................................."],["REPE0001GL","MP - RESERVATÓRIO DE ÁGUA DE PERMEADO EM FIBRA 25000L - RES03 - OSMOSE - REVERSA DA ETAR APOIO","PV","RSVT0003GL","RESERVATÓRIO","RES-OSMR-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................................AA.................................................................."],["RERE0002GL","MP - RESERVATÓRIO DE ÁGUA DE REJEITO EM FIBRA 25000L - RES04 - OSMOSE DA ETAR APOIO","PV","RSVT0004GL","RESERVATÓRIO","RES-OSMR-04","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................................AA.................................................................."],["EESR0033GL","IN - ELEVATÓRIA DE ESGOTO SAR 33 - EE 1","IN","EESG0001GL","ELEVATÓRIA DE ESGOTO","EEB-SAR33-08","TECA / AREA EXTERNA / SAR 33","TCAAEXSAR33","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["QCMD1105GL","MP - QUADRO DE COMANDO ELEVATÓRIA DE ESGOTO BRUTO - EE 1","PV","QCMD1105GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-SAR33-10","TECA / AREA EXTERNA / SAR 33","TCAAEXSAR33","","..TM........................TM........................TM........................TM......................"],["BOMS1039GL","MP - BOMBA SUBMERSIVEL BS01 - EE 1","PV","MBOM1039GL","MOTOBOMBA","BS-EEB-SAR33-01A","TECA / AREA EXTERNA / SAR 33","TCAAEXSAR33","","..............AA........................TM........................TM........................TM.........."],["BOMS1042GL","MP - BOMBA SUBMERSIVEL BS02 - EE 1","PV","MBOM1042GL","MOTOBOMBA","BS-EEB-SAR33-01B","TECA / AREA EXTERNA / SAR 33","TCAAEXSAR33","","..............TM........................AA........................TM........................TM.........."],["EETI0002GL","IN - ELEVATÓRIA DE ESGOTO N° 2 - TECA IMPORTAÇÃO","IN","EESG0002GL","ELEVATÓRIA DE ESGOTO","EEB-TIMPO-09","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["QCMD1106GL","MP - QUADRO DE COMANDO ELEVATÓRIA DE ESGOTO BRUTO N° 2 DO TECA IMPORTAÇÃO","PV","QCMD1106GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-TIMPO-11","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","EM REPARO","..TM........................TM........................TM........................TM......................"],["BOMS1040GL","MP - BOMBA SUBMERSIVEL BS01 - EE 2 - TECA IMPORTAÇÃO","PV","MBOM1040GL","MOTOBOMBA","BS-EEB-TIMPO-01A","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","..............AA........................TM........................TM........................TM.........."],["BOMS1043GL","MP - BOMBA SUBMERSIVEL BS02 - EE 2 - TECA IMPORTAÇÃO","PV","MBOM1043GL","MOTOBOMBA","BS-EEB-TIMPO-01B","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","..............TM........................AA........................TM........................TM.........."],["EEBT0002GL","IN- ELEVATÓRIA DE ESGOTO BRUTO EE3 DO ETAR TECA","IN","EESG0003GL","ELEVATÓRIA DE ESGOTO","EEB-ETART-10","ETAR TECA / LADO AR","ARETARTC","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["QCMD1107GL","MP - QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO - EE3 ETAR TECA","PV","QCMD1107GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-ETART-12","ETAR TECA / LADO AR","ARETARTC","EM REPARO","..TM........................TM........................TM........................TM......................"],["QCMD1109GL","MP - QUADRO DE COMANDO DOS AERADORES  - ER01 / AER02 ETAR TECA","PV","QCMD1109GL","QUADRO DE COMANDO E PROTEÇÃO","QC-AE-ETART-13","ETAR TECA / LADO AR","ARETARTC","","..TM........................TM........................TM........................TM......................"],["QCMD1111GL","MP - QUADRO COMANDO BOMBA DOSADORA - ETAR TECA","PV","QCMD1111GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CHIN-ETART-14","ETAR TECA / LADO AR","ARETARTC","","..TM........................TM........................TM........................TM......................"],["DESC1005GL","MP - DECANTADOR SECUNDÁRIO ETAR TECA","PV","DECA1005GL","DECANTADOR","DEC-ETART-01","ETAR TECA / LADO AR","ARETARTC","","....................AA.................................................................................."],["ETAE1009GL","MP - AERADORES DE SUPERFÍCIE  AER01 - ETAR TECA","PV","ETAE1009GL","AERADOR","AE-ETART-01","ETAR TECA / LADO AR","ARETARTC","INOPERANTE","....TM........................TM........................TM........................TM...................."],["ETAE1010GL","MP - AERADORES DE SUPERFÍCIE AER02 - ETAR TECA","PV","ETAE1010GL","AERADOR","AE-ETART-02","ETAR TECA / LADO AR","ARETARTC","","....TM........................TM........................TM........................TM...................."],["MBOM1229GL","MP - BOMBA DOSADORA BD02 DE HIPOCLORITO DE SODIO DO ETAR TECA","PV","MBOM1229GL","MOTOBOMBA","BD-ETART-HIP-02","ETAR TECA / LADO AR","ARETARTC","","....SM................................................SM................................................"],["INET1006GL","MP - MEDIDOR DE VAZÃO ULTRASÔNICO DE ENTRADA DO ETAR TECA","PV","INET1006GL","MEDIDOR DE VAZÃO","MV-ETART-01","ETAR TECA / LADO AR","ARETARTC","","......TM........................TM........................TM........................TM.................."],["QCMD5041GL","MP - QUADRO DE COMANDO DA ELEVATÓRIA DE ESGOTO BRUTO N° 3 DO ETAR TECA","PV","QCMD5041GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-ETART-15","ETAR TECA / LADO AR","ARETARTC","","..TM........................TM........................TM........................TM......................"],["BOMS1224GL","MP - BOMBA SUBMERSÍVEL BS01 ROBUSTA 700T DA ELEVATÓRIA DA CLOACA DO ETAR TECA","PV","MBOM1224GL","MOTOBOMBA","BS-EQTU-ETART-01A","ETAR TECA / LADO AR","ARETARTC","","..............AA........................TM........................TM........................TM.........."],["BOMS1225GL","MP - BOMBA SUBMERSÍVEL BS02 ROBUSTA 700T DA ELEVATÓRIA DA CLOACA DO ETAR TECA","PV","MBOM1225GL","MOTOBOMBA","BS-EQTU-ETART-01B","ETAR TECA / LADO AR","ARETARTC","","..............TM........................AA........................TM........................TM.........."],["BOMS1226GL","MP - BOMBA SUBMERSÍVEL BS03 ROBUSTA 850T DA ELEVATÓRIA DE ESGOTO BRUTO DO ETAR TECA","PV","MBOM1226GL","MOTOBOMBA","BS-EEB-ETART-02A","ETAR TECA / LADO AR","ARETARTC","","..............AA........................TM........................TM........................TM.........."],["MBOM1227GL","MP - BOMBA SUBMERSÍVEL BS04 ROBUSTA 850T DA ELEVATÓRIA DE ESGOTO BRUTO DO ETAR TECA","PV","MBOM1227GL","MOTOBOMBA","BS-EEB-ETART-02B","ETAR TECA / LADO AR","ARETARTC","","..............TM........................AA........................TM........................TM.........."],["INET1015GL","MP - MEDIDOR DE VAZÃO DE ENTRADA DE ESGOTO BRUTO DO ETAR TECA","PV","INET1015GL","MEDIDOR DE VAZÃO","MV-EEB-ETART-01","ETAR TECA / LADO AR","ARETARTC","Esquipamento operacional porem esta com o quadro danificado OS-OS-822617","......TM........................TM........................TM........................TM.................."],["INET1016GL","MP - MEDIDOR DE VAZÃO DE ENTRADA DA CLOACA","PV","INET1016GL","MEDIDOR DE VAZÃO","MV-QTU-ETART-02","ETAR TECA / LADO AR","ARETARTC","","......TM........................TM........................TM........................TM.................."],["INET1017GL","MP - MEDIDOR DE VAZÃO ULTRASÔNICO DE SADA DE ESGOTO TRATADO DO ETAR TECA","PV","INET1017GL","MEDIDOR DE VAZÃO","MV-PARS-ETART-03","ETAR TECA / LADO AR","ARETARTC","","......TM........................TM........................TM........................TM.................."],["QCMD5042GL","MP - QUADRO DE COMANDO DA BOMBA DO QTA DO ETAR TECA","PV","QCMD5042GL","QUADRO DE COMANDO E PROTEÇÃO","QC-BQTU-ETART-16","ETAR TECA / LADO AR","ARETARTC","","..TM........................TM........................TM........................TM......................"],["BCHC1202GL","PV - BOMBA CENTRIFUGA HELICOIDAL DA CLOACA BC01","PV","MBOM1202GL","MOTOBOMBA","BC-QTU-ETAR-01A","ETAR TECA / LADO AR","ARETARTC","","..................AA........................TM........................TM......................TM........"],["BCHC1203GL","MP - BOMBA CENTRIFUGA HELICOIDAL DA CLOACA BC02","PV","MBOM1203GL","MOTOBOMBA","BC-QTU-ETAR-01B","ETAR TECA / LADO AR","ARETARTC","","................TM........................AA........................TM........................TM........"],["TQED0035GL","TANQUE DE EQUALIZAÇÃO / DIGESTOR EM PRVF 80.500L / CAPACIDADE 71.000L / DIMENÇÕES 3,2M / 1060M","PV","TANQ0035GL","TANQUE DE COMBUSTÍVEL","TQ-EQZ-ETART-01","ETAR TECA / LADO AR","ARETARTC","","....................AA.................................................................................."],["MTEQ0001GL","MP - MISTURADOR DO TANQUE DE EQUALIZAÇÃO N° 1 DO ETAR TECA","PV","MIST0001GL","MISTURADOR","MIS-ETART-01","ETAR TECA / LADO AR","ARETARTC","","......................AA................................................................................"],["MTEQ0002GL","MP - MISTURADOR DO TANQUE DE EQUALIZAÇÃO N° 2 DO ETAR TECA","PV","MIST0002GL","MISTURADOR","MIS-ETART-02","ETAR TECA / LADO AR","ARETARTC","","......................AA................................................................................"],["MTEQ0003GL","MP - MISTURADOR DO TANQUE DE EQUALIZAÇÃO N° 3 DO ETAR TECA","PV","MIST0003GL","MISTURADOR","MIS-ETART-03","ETAR TECA / LADO AR","ARETARTC","","......................AA................................................................................"],["TQED0036GL","MP - TANQUE DE AERAÇÃO /DEANTAÇÃO EM PRVF 80.500L / CAPACIDADE ÚTIL 71.000L / DIMENÇÕES 3,2M / 1060M","PV","TANQ0036GL","TANQUE DE COMBUSTÍVEL","TQ-AE-ETART-02","ETAR TECA / LADO AR","ARETARTC","","....................AA.................................................................................."],["QCMD5043GL","MP - QUADRO DE COMANDO PRINCIPAL DO ETAR TECA","PV","QCMD5043GL","QUADRO DE COMANDO E PROTEÇÃO","QC-SPA-ETART-17","ETAR TECA / LADO AR","ARETARTC","","..TM........................TM........................TM........................TM......................"],["SOPR0001GL","MP - SOPRADOR DE AR SP01 DO ETAR TECA","PV","SOPR0001GL","SOPRADOR TÉRMICO","SPA-ETART-01A","ETAR TECA / LADO AR","ARETARTC","","....................SM..................................................SM.............................."],["SOAR0002GL","MP - SOPRADOR DE AR SP02 DO ETAR TECA","PV","SOPR0002GL","SOPRADOR TÉRMICO","SPA-ETART-01A","ETAR TECA / LADO AR","ARETARTC","","....................SM..................................................SM.............................."],["BOCR1204GL","MP - BOMBA CENTRÍFUGA BC01 DE RECIRCULAÇAO DO ETAR TECA","PV","MBOM1204GL","MOTOBOMBA","BC-REC-ETART-02A","ETAR TECA / LADO AR","ARETARTC","","................AA........................TM........................TM........................TM........"],["BOCR1205GL","MP - BOMBA CENTRÍFUGA BC02 DE RECIRCULAÇAO DO ETAR TECA","PV","MBOM1205GL","MOTOBOMBA","BC-REC-ETART-02B","ETAR TECA / LADO AR","ARETARTC","EM MANUTENÇÃO","................TM........................AA........................TM........................TM........"],["RFET0021GL","MP - RESERVATÓRIO DE FIBRA 25.000L DO QTU - DIMENÇÕES 3,OM / ALT: 3,70 DO ETAR TECA","PV","RSVT0010GL","RESERVATÓRIO","RES-QTU-ETART","ETAR TECA / LADO AR","ARETARTC","","....................TM........................TM........................TM........................TM...."],["RFET0022GL","MP - RESERVATÓRIO DE FIBRA 5000L DIMENSÕES 1,87M X 2,39 X 1,65 M DO ETAR TECA","PV","RSVT0011GL","RESERVATÓRIO","RES-CONT-ETART-02","ETAR TECA / LADO AR","ARETARTC","","....................TM........................TM........................TM........................TM...."],["QCMD5044GL","MP - QUADRO DE COMANDO GERAL DO ETAR TECA","PV","QCMD5044GL","QUADRO DE COMANDO E PROTEÇÃO","QC-ETART-GER-18","ETAR TECA / LADO AR","ARETARTC","","..TM........................TM........................TM........................TM......................"],["BCRA1200GL","MP - BOMBA CENTRÍFUGA DO RESERVATÓRIO DE ABASTECIEMNTO DO QTA DO ETAR TECA","PV","MBOM1200GL","MOTOBOMBA","CB-ETART-QTA","ETAR TECA / LADO AR","ARETARTC","","................AA........................TM........................TM........................TM........"],["QCMD1129GL","MP -QUADRO COMANDO DA ELEVATÓRIA DE ÁGUA BRUTA DOS POÇOS TECA","PV","QCMD1129GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EAB-TECA-19","TECA","TCA","","..TM........................TM........................TM........................TM......................"],["BCMA1183GL","MP - BOMBA CENTRIFUGA MONOBLOCO BC 01 ÁGUA BRUTA TECA - 10CV","PV","MBOM1183GL","MOTOBOMBA","BC-EAB-TECA-01A","TECA","TCA","","................AA........................TM........................TM........................TM........"],["MBOM1184GL","MP - BOMBA CENTRIFUGA MONOBLOCO BC 02 ÁGUA BRUTA TECA - 10CV","PV","MBOM1184GL","MOTOBOMBA","BC-EAB-TECA-01B","TECA","TCA","","................TM........................AA........................TM........................TM........"],["PCPA0001GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS POÇOS TECA - P01","PV","PCPA0001GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-TECA-P01","TECA","TCA","","................................QM................................QM................................QM.."],["PCPA0002GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS POÇOS TECA - P02","PV","PCPA0002GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-TECA-P02","TECA","TCA","","................................QM................................QM................................QM.."],["MBOM1138GL","MP - BOMBA SUMBERSÍVEL DE POÇO BS 01 POÇO TECA","PV","MBOM1138GL","MOTOBOMBA","BS-PC-TECA-01","TECA","TCA","","................................................SM................................................SM...."],["MBOM1139GL","MP - BOMBA SUMBERSÍVEL DE POÇO BS 02 POÇO TECA","PV","MBOM1139GL","MOTOBOMBA","BS-PC-TECA-02","TECA","TCA","","................................................SM................................................SM...."],["PCPA0008GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇPM - ETA","PV","PCPA0008GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-PM","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["PCPA0003GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇ01 - ETA","PV","PCPA0003GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-P01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["PCPA0004GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇ02 - ETA","PV","PCPA0004GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-P02","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["PCPA0005GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇ03 - ETA","PV","PCPA0005GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-P03","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["PCPA0006GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇ04 - ETA","PV","PCPA0006GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-P04","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["PCPA0007GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇ05 - ETA","PV","PCPA0007GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-P05","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["PCPA0099GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇ06 - ETA","PV","PCPA0009GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-P06","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["PCPA0011GL","MP - ESTRUTURA DO POÇO DE CAPTAÇÃO DE ÁGUA DOS PÇ10 - ETA","PV","PCPA0010GL","POÇO DE CAPITAÇÃO DE ÁGUA","PC-ETA-P10","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................................QM................................QM................................QM.."],["MBOM1112GL","MP - BOMBA SUBMERSÍVEL DE POÇO ARTESIANO - BS 01 - ESTAÇÃO DE ÁGUA DOS POÇOS - ETA","PV","MBOM1112GL","MOTOBOMBA","BS-PC-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..........................................SM................................................SM.........."],["MBOM1113GL","MP - BOMBA SUBMERSÍVEL DE POÇO ARTESIANO - BS 02 - ESTAÇÃO DE ÁGUA DOS POÇOS - ETA","PV","MBOM1113GL","MOTOBOMBA","BS-PC-ETA-02","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............................................SM................................................SM........"],["MBOM1114GL","MP - BOMBA SUMBERSÍVEL DE POÇO ARTESIANO - BS 03 - ESTAÇÃO DE ÁGUA DOS POÇOS - ETA","PV","MBOM1114GL","MOTOBOMBA","BS-PC-ETA-03","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............................................SM................................................SM........"],["MBOM1115GL","MP - BOMBA SUMBERSÍVEL DE POÇO ARTESIANO - BS 04 - ESTAÇÃO DE ÁGUA DOS POÇOS - ETA","PV","MBOM1115GL","MOTOBOMBA","BS-PC-ETA-04","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..............................................SM................................................SM......"],["MBOM1116GL","MP - BOMBA SUMBERSÍVEL DE POÇO ARTESIANO - BS 05 - ESTAÇÃO DE ÁGUA DOS POÇOS - ETA","PV","MBOM1116GL","MOTOBOMBA","BS-PC-ETA-05","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..............................................SM................................................SM......"],["MBOM1117GL","MP - BOMBA SUMBERSIVEL DE POÇO ARTESIANO - BS 06 - ESTAÇÃO DE ÁGUA DOS POÇOS - ETA","PV","MBOM1117GL","MOTOBOMBA","BS-PC-ETA-06","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............................................SM................................................SM........"],["MBOM1119GL","MP - BOMBA SUMBERSIVEL DE POÇO ARTESIANO - BS 10 - ESTAÇÃO DE ÁGUA DOS POÇOS - ETA","PV","MBOM1119GL","MOTOBOMBA","BS-PC-ETA-10","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..............................................SM................................................SM......"],["EABR0018GL","MP - ELEVATÓRIA DE ÁGUA BRUTO DA ETA","PV","EESG0018GL","ELEVATÓRIA DE ESGOTO","EAB-ETA-12","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..............................................AA........................................................"],["MBOM1121GL","MP - BOMBA CENTRIFUGA MONOBLOCO BC 01 ÁGUA BRUTA ETA - 10CV","PV","MBOM1121GL","MOTOBOMBA","BC-EAB-ETA-01A","EIXO VIARIO / AREA EXTERNA","AEXEXV","","TM........................AA........................TM........................TM........................"],["MBOM11250GL","PV- BOMBA CENTRIFUGA MONOBLOCO BC 02 ÁGUA BRUTA ETA - 10CV","PV","MBOM1122GL","MOTOBOMBA","BC-EAB-ETA-01B","EIXO VIARIO / AREA EXTERNA","AEXEXV","","TM........................TM........................AA........................TM........................"],["QCMD1126GL","MP - QUADRO COMANDO SKID ESTAÇÃO DE ÁGUA DOS POÇOS GERAL - ETA","PV","QCMD1126GL","QUADRO DE COMANDO E PROTEÇÃO","QC-SKID-ETA-20","EIXO VIARIO / AREA EXTERNA","AEXEXV","","........TM........................TM........................TM........................TM................"],["QUAP0002GL","MP - QUADRO DE COMANDO DOS POÇOS DE CAPTAÇÃO I","PV","QCMD1120GL","QUADRO DE COMANDO E PROTEÇÃO","QC-PC-ETA-21","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..........TM........................TM........................TM........................TM.............."],["QUAD0001GL","MP - QUADRO DE COMANDO DOS POÇOS DE CAPTAÇÃO II","PV","QCMD1121GL","QUADRO DE COMANDO E PROTEÇÃO","QC-PC-ETA-22","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............TM........................TM........................TM........................TM............"],["QUEL0025GL","MP - QUADRO DE COMANDO ELEVATÓRIA DE ÁGUA BRUTA - EAB ETA","PV","QCMD1125GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EAB-ETA-23","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..............TM........................TM........................TM........................TM.........."],["TABU0001GL","MP - TABULEIRO DE ENTRADA DE ÁGUA BRUTA DA ETA","PV","TBLR0001GL","TABULEIRO","TAB-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..........................................................................................AA............"],["MBOM1123GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC03 - ENTRADA DO TABULEIRO DA ETA","PV","MBOM1123GL","MOTOBOMBA","BC-EAB-ETA-02A","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..........AA........................TM........................TM........................TM.............."],["INAP1009GL","MP - FLOCULADOR ÁGUA RÁPIDO - MISTURADOR 1  DA ETA","PV","INAP1009GL","FILTRO","FLC-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","........SM..................................................SM.........................................."],["MPINAP1010GL","MP - FLOCULADOR ÁGUA LENTO - MISTURADOR 2 DA ETA","PV","INAP1010GL","FILTRO","FLC-ETA-02","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..........SM..................................................SM........................................"],["DECA1010GL","MP - DECANTADOR DA ETA","PV","DECA1007GL","DECANTADOR","DEC-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","........................................................AA.............................................."],["INAP1004GL","MP - VÁLVULA PNEUMÁTICA DE DESCARGA DE FUNDO DO DECANTADOR DA ETA","PV","INAP1004GL","MEDIDOR DE VAZÃO","VPN-ETA-DEC-03","EIXO VIARIO / AREA EXTERNA","AEXEXV","Em aguarde do reparo do compressor, valvula está esta operenado em modo manual, devido o problema no automatismo do compressor.","....SM..................................................SM.............................................."],["ELFT0001GL","MP - ELEMENTOS DO FILTRO DE AREIA 1 DA ETA","PV","FILT0006GL","FILTRO","FTA-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............AA.........................................................................................."],["ELFT0002GL","MP - ELEMENTOS DO FILTRO DE AREIA 2 DA  ETA","PV","FILT0007GL","FILTRO","FTA-ETA-02","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............AA.........................................................................................."],["ELFT0003GL","MP - ELEMENTOS DO FILTRO DE CARVÃO ATIVADO DA ETA","PV","FILT0008GL","FILTRO","FTC-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............AA.........................................................................................."],["MBOM1125GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC05 - FILTRO DE CARVÃO ATIVADO DA ETA","PV","MBOM1125GL","MOTOBOMBA","BC-FTA-ETA-03A","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..AA........................TM........................TM........................TM......................"],["MBOM1126GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC06 - FILTRO DE CARVÃO ATIVADO DA ETA","PV","MBOM1126GL","MOTOBOMBA","BC-FTA-ETA-03B","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..AA........................TM........................TM........................TM......................"],["MBOM1127GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC07 - RETROLAVAGEM DO FILTRO DE CARVÃO ATIVADO DA ETA","PV","MBOM1127GL","MOTOBOMBA","BC-RET-ETA-04","EIXO VIARIO / AREA EXTERNA","AEXEXV","","......TM........................TM........................AA........................TM.................."],["COAR1005GL","MP - COMPRESSOR DE AR COMPRIMIDO DA ETA","PV","CPRE1005GL","COMPRESSOR","CA-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","....................TM........................TM........................TM........................TM...."],["ADEN0031GL","MP - ADENSADOR DA ETA","PV","INAP4018GL","VÁLVULA","ADS-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","........................................................AA.............................................."],["BOMB0001GL","MP - BOMBA SUBMERSÍVEL ELEVATÓRIA ADENSADOR BS01 - LODO DECANTADOR DA ETA","PV","MBOM1129GL","MOTOBOMBA","BS-ADS-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","..........TM........................TM........................AA........................TM.............."],["DELO1009GL","MP - LEITO DE SECAGEM - LS01 - ETA","PV","DELO1009GL","DEPÓSITO DE LODO","LS-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","........SM..................................................SM.........................................."],["DELO1010GL","MP - LEITO DE SECAGEM - LS02 - ETA","PV","DELO1010GL","DEPÓSITO DE LODO","LS-ETA-02","EIXO VIARIO / AREA EXTERNA","AEXEXV","","........SM..................................................SM.........................................."],["DELO1013GL","MP - LEITO DE SECAGEM - LS05 - ETA","PV","DELO1013GL","DEPÓSITO DE LODO","LS-ETA-05","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............SM..................................................SM......................................"],["DELO1014GL","MP - LEITO DE SECAGEM - LS06 - ETA","PV","DELO1014GL","DEPÓSITO DE LODO","LS-ETA-06","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............SM..................................................SM......................................"],["BOMB0002GL","MP - BOMBASUBMERSÍVEL DESCARGA DE FUNDO DO LEITO DE SECAGEM BS02 DA ETA","PV","MBOM1128GL","MOTOBOMBA","BS-LS-ETA-02","EIXO VIARIO / AREA EXTERNA","AEXEXV","","................TM........................AA........................TM........................TM........"],["TANS0001GL","MP - TANQUE SULFATO DE ALUMÍNIO DA ETA PVC 1000L - TQ01","PV","TANQ0037GL","TANQUE DE COMBUSTÍVEL","TQ-SUF-ETA-01","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........................AA.............................................................................."],["TANC0002GL","MP - TANQUE DE CAL DA ETA PVC 1000L- TQ02","PV","TANQ0038GL","TANQUE DE COMBUSTÍVEL","TQ-CAL-ETA-02","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........................AA.............................................................................."],["TANH0003GL","MP - TANQUE DE HIPOCLORITO DA ETA PVC 1000L - TQ03","PV","TANQ0039GL","TANQUE DE COMBUSTÍVEL","TQ-HIP-ETA-03","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","........................AA.............................................................................."],["MSUA1003GL","MP - MISTURADOR DE SULFATO DE ALUMÍNIO DA ETA - MIS01","PV","MOEL1003GL","MOTOR ELÉTRICO GENÉRICO","MIS-SUF-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","......................AA................................................................................"],["BODC1008GL","MP - BOMBA DOSADORA BD01 CAL - BD01 - ETA","PV","ETBD1008GL","BOMBA DOSADORA","BD-SUF-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","....................SM..................................................SM.............................."],["BDSA1009GL","MP - BOMBA DOSADORA BD02 SULFATO DE ALUMÍNIO BD02 - ETA","PV","ETBD1009GL","BOMBA DOSADORA","BD-SUF-ETA-02","EIXO VIARIO / AREA EXTERNA","AEXEXV","","....................SM..................................................SM.............................."],["BDHA1011GL","MP - BOMBA DOSADORA BD04 HIPOCLORITO DE ÁGUA TRATADA BD03 - ETA","PV","ETBD1011GL","BOMBA DOSADORA","BD-HIP-ETA-03","EIXO VIARIO / AREA EXTERNA","AEXEXV","","....................SM..................................................SM.............................."],["RSAP0020GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL EM ALVENÁRIA 4000 M³ - RES-01 - INFERIOR DO PRINCIPAL","PV","RSVT0012GL","RESERVATÓRIO","RES-PC-ETA-01","EIXO VIARIO / AREA EXTERNA","AEXEXV","","............................................AA.........................................................."],["QCPÇ1151GL","MP - QUADRO COMANDO - ADUTORA DOS POÇOS DE ÁGUA DOS POÇOS TRATADA - ETA","PV","QCMD1151GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBPC-ETA-24","EIXO VIARIO / AREA EXTERNA","AEXEXV","","........................TM........................TM........................TM........................TM"],["MBOM1132GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC08 - ADUTORA DOS POÇOS DA ETA","PV","MBOM1132GL","MOTOBOMBA","BC-CBPC-ETA-05A","EIXO VIARIO / AREA EXTERNA","AEXEXV","","......................TM........................TM........................AA........................TM.."],["MBOM1133GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC09 - ADUTORA DOS POÇOS DA ETA","PV","MBOM1133GL","MOTOBOMBA","BC-CBPC-ETA-05B","EIXO VIARIO / AREA EXTERNA","AEXEXV","","......................TM........................TM........................AA........................TM.."],["QCMD1140GL","MP - QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO TPS2 SETOR A DA VIA DE SERVIÇO","PV","QCMD1140GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-TPS2A-25","VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2","TP2AS1VS","","....TM........................TM........................TM........................TM...................."],["BMSE0001GL","PV - BOMBA SUBERSÍVEL BS01 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR A DA VIA DE SERVIÇO","PV","MBOM1047GL","MOTOBOMBA","BS-EEB-TPS2A-01A","VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2","TP2AS1VS","","..................AA........................TM........................TM........................TM......"],["BMSE0002GL","PV- BOMBA SUBERSÍVEL BS02 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR A DA VIA DE SERVIÇO","PV","MBOM1164GL","MOTOBOMBA","BS-EEB-TPS2A-01B","VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2","TP2AS1VS","","..................AA........................TM........................TM........................TM......"],["QCMD5019GL","MP - QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO TPS2 SETOR B DA VIA DE SERVIÇO","PV","QCMD5019GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-TPS2B-26","VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS2","TP2BS1VS","","....TM........................TM........................TM........................TM...................."],["MBOM1049GL","PV- BOMBA SUBERSÍVEL BS01 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR B DA VIA DE SERVIÇO","PV","MBOM1049GL","MOTOBOMBA","BS-EEB-TPS2B-01A","VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS2","TP2BS1VS","BOMBA EM MANUTENÇÃO, SISTEMA OPERANDO COM UMA BOMBA","..................AA........................TM........................TM........................TM......"],["BMSE0004GL","PV - BOMBA SUBERSÍVEL BS02 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR B DA VIA DE SERVIÇO","PV","MBOM1050GL","MOTOBOMBA","BS-EEB-TPS2B-01B","VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS2","TP2BS1VS","","..................AA........................TM........................TM........................TM......"],["QCMD5020GL","MP - QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO TPS2 SETOR C DA VIA DE SERVIÇO","PV","QCMD5020GL","QUADRO DE COMANDO E PROTEÇÃO","QC-TPS2C-EEB-27","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS2","TP2CS1VS","","....TM........................TM........................TM........................TM...................."],["BMSE0009GL","PV - BOMBA SUBERSÍVEL BS01 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR C DA VIA DE SERVIÇO","PV","MBOM1051GL","MOTOBOMBA","BS-EEB-TPS2C-01A","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS2","TP2CS1VS","","..................TM........................AA........................TM........................TM......"],["BSEE0002GL","PV- BOMBA SUBERSÍVEL BS02 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR C DA VIA DE SERVIÇO","PV","MBOM1052GL","MOTOBOMBA","BS-EEB-TPS2C-01B","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS2","TP2CS1VS","BOMBA EM MANUTENÇÃO, SISTEMA OPERANDO COM UMA BOMBA","..................TM........................AA........................TM........................TM......"],["QCMD5021GL","MP -QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO TPS2 SETOR D DA VIA DE SERVIÇO","PV","QCMD5021GL","QUADRO DE COMANDO E PROTEÇÃO","QC-TPS2D-EEB-28","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","....TM........................TM........................TM........................TM...................."],["MBOM1055GL","PV - BOMBA SUBERSÍVEL BS01 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR D DA VIA DE SERVIÇO","PV","MBOM1055GL","MOTOBOMBA","BS-EEB-TPS2D-01A","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..................TM........................AA........................TM........................TM......"],["MPBSEE1056GL","PV - BOMBA SUBERSÍVEL BS02 DA ELEVATÓRIA DE ESGOTO TPS2 SETOR D DA VIA DE SERVIÇO","PV","MBOM1056GL","MOTOBOMBA","BS-EEB-TPS2D-01B","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","BOMBA EM MANUTENÇÃO, SISTEMA OPERANDO COM UMA BOMBA","..................TM........................AA........................TM........................TM......"],["QCMD1141GL","MP - QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO DO PÍER SUL DA SAIDA DA VIA DE SERVIÇO DO TPS-2","PV","QCMD1141GL","QUADRO DE COMANDO E PROTEÇÃO","QC-PIER-EEB-29","POSTO DE GASOLINA / AREA EXTERNA","AEXPGAS","","....TM........................TM............AA..........TM........................TM...................."],["MBOM1147GL","MP - BOMBA SUBMERSÍVEL BS01 DA ELEVATÓRIA DE ESGOTO BRUTO DO PÍER SUL  DA SAIDA DA VIA DE SERVIÇO DO TPS-2","PV","MBOM1147GL","MOTOBOMBA","BS-EEB-PIER-01A","POSTO DE GASOLINA / AREA EXTERNA","AEXPGAS","","TM........................AA........................TM........................TM........................"],["MBOM1148GL","MP - BOMBA SUBMERSÍVEL BS02 DA ELEVATÓRIA DE ESGOTO BRUTO DO PÍER SUL  DA SAIDA DA VIA DE SERVIÇO DO TPS-2","PV","MBOM1148GL","MOTOBOMBA","BS-EEB-PIER-01B","POSTO DE GASOLINA / AREA EXTERNA","AEXPGAS","","TM........................TM........................AA........................TM........................"],["QCMD1142GL","MP - QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO DA RUA DAS LOCADORAS DE VEICULOS DO EIXO VIARIO","PV","QCMD1142GL","QUADRO DE COMANDO E PROTEÇÃO","QC-RLEV-EEB-30","LOCADORA DE VEICULOS / AREA EXTERNA","AEXLOCV","Quadro operando, porem Quadro necessita de reparo,7937736 estamos aguaradando materiais da RM-441.","....TM........................TM........................TM........................TM...................."],["MBOM1151GL","MP - BOMBA SUBMERSÍVEL BS01  DA RUA DAS LOCADORAS DE VEICULOS DO EIXO VIARIO","PV","MBOM1151GL","MOTOBOMBA","BS-EEB-RLEV-01A","LOCADORA DE VEICULOS / AREA EXTERNA","AEXLOCV","","..AA........................TM........................TM........................TM......................"],["MBOM1152GL","MP - BOMBA SUBMERSÍVEL  DA RUA DAS LOCADORAS DE VEICULOS DO EIXO VIARIO","PV","MBOM1152GL","MOTOBOMBA","BS-EEB-RLEV-01B","LOCADORA DE VEICULOS / AREA EXTERNA","AEXLOCV","","..TM........................TM........................AA........................TM......................"],["EEBE0003GL","IN - ELEVATÓRIA DE ESGOTO BRUTO DO EDG","IN","EESG0010GL","ELEVATÓRIA DE ESGOTO","EEB-EDG-19","TERREO / EDG / TPS2","TP2EGTR","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["QCMD1112GL","MP - QUADRO COMANDO ELEVATÓRIA DE ESGOTO BRUTO DO EDG","PV","QCMD1112GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EDG-EEB-31","TERREO / EDG / TPS2","TP2EGTR","","....TM........................TM........................TM........................TM...................."],["MBOM1045GL","MP - BOMBA SUBERSÍVEL BS02 DA ELEVATÓRIA DE ESGOTO BRUTO DO EDG","PV","MBOM1045GL","MOTOBOMBA","BS-EEB-EDG-01A","TERREO / EDG / TPS2","TP2EGTR","","..TM........................AA........................TM........................TM......................"],["EERP0001GL","IN - ELEVATÓRIA DE ESGOTO REMOTA PÁTIO 1","IN","EESG0011GL","ELEVATÓRIA DE ESGOTO","EEB-RTPS1-20","PATIO 1 / LADO AR","ARPAT1","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["QCMD1173GL","MP - QUADRO DE COMANDO ELEVATÓRIA DE ESGOTO BRUTO REMOTA PÁTIO 1 - EER-01","PV","QCMD1173GL","QUADRO DE COMANDO E PROTEÇÃO","QC-RTPS-1-EEB-32","PATIO 1 / LADO AR","ARPAT1","","....TM........................TM........................TM........................TM...................."],["BSRT0001GL","MP - BOMBA SUBMERSÍVEL BS01 -  REMOTA PÁTIO 1","PV","MBOM1153GL","MOTOBOMBA","BS-EEB-RTPS1-01A","PATIO 1 / LADO AR","ARPAT1","","..........AA........................TM........................TM........................TM.............."],["MBOM1154GL","MP - BOMBA SUBMERSÍVEL BS02 - REMOTA PÁTIO 1","PV","MBOM1154GL","MOTOBOMBA","BS-EEB-RTPS1-01B","PATIO 1 / LADO AR","ARPAT1","INOPERANTE - Não programar, equipamento desativado, Essa elevatoria foi projetada para uma bomba, quadro eletrico projetado para um equipamento.","..........TM........................AA........................TM........................TM.............."],["EERP0002GL","IN - ELEVATÓRIA DE ESGOTO REMOTA PÁTIO 2","IN","EESG0012GL","ELEVATÓRIA DE ESGOTO","EEB-RTPS2-21","PATIO 2 / LADO AR","ARPAT2","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["QCMD1143GL","MP - QUADRO DE COMANDO ELEVATÓRIA DE ESGOTO BRUTO REMOTA PÁTIO 2 - EER-02","PV","QCMD1143GL","QUADRO DE COMANDO E PROTEÇÃO","QC-RTPS2-EEB-33","PATIO 2 / LADO AR","ARPAT2","","....TM........................TM........................TM........................TM...................."],["MBOM1155GL","MP - BOMBA SUBMERSÍVEL B1 - REMOTA PÁTIO 2","PV","MBOM1155GL","MOTOBOMBA","BS-EEB-RTPS2-01A","PATIO 2 / LADO AR","ARPAT2","Não programar, Bomba em manutenção OS-8141550.","..........TM........................TM........................AA........................TM.............."],["MBOM1156GL","MP - BOMBA SUBMERSÍVEL B2 - REMOTA PÁTIO 2","PV","MBOM1156GL","MOTOBOMBA","BS-EEB-RTPS2-01B","PATIO 2 / LADO AR","ARPAT2","INOPERANTE - Não programar, equipamento desativado, Essa elevatoria foi projetada para uma bomba, quadro eletrico projetado para um equipamento..","..........TM........................TM........................TM........................AA.............."],["QCMD5023GL","MP - QUADRO DE COMANDO ELEVATÓRIA DE ESGOTO CANIL AREA DE APOIO","PV","QCMD5023GL","QUADRO DE COMANDO E PROTEÇÃO","QC-EEB-CANIL-35","CANIL DA PF / ÁREA DE APOIO","AAPCAPF","","....TM........................TM........................TM........................TM...................."],["QCMD5024GL","MP - QUADRO COMANDO - B01A / B01B / B01C DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","QCMD5024GL","QUADRO DE COMANDO E PROTEÇÃO","QC-AP-CBPRINC-36","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","Quadro em manutenção OS-7851165","......TM........................TM........................TM........................TM.................."],["MBOM1057GL","PV - BOMBA CENTRIFUGA MANCALIZADA B01A - HERO BOMBA - 250H125 / MOTOR - BUFALO - F256 - 25CV - 1760RPM DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","MBOM1057GL","MOTOBOMBA","BC-AP-CBPRINC-01A","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","Bomba inoperante chamado 880098 , aguaradando material da RM-509","..AA........................TM........................TM........................TM......................"],["MBOM1058GL","MP - BOMBA CENTRIFUGA MANCALIZADA B01B - HERO BOMBA - 250H125 / MOTOR - BUFALO - F256 - 25CV - 1760RPM DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","MBOM1058GL","MOTOBOMBA","BC-AP-CBPRINC-01B","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","Bomba operacional, porém será necessario a troca do rolamento da bomba, Chamado 876130.","..TM........................AA........................TM........................TM......................"],["BMCE1059GL","MP - BOMBA CENTRIFUGA MANCALIZADA B01C - HERO BOMBA - 250H125 / MOTOR - BUFALO - F256 - 25CV - 1760RPM DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","MBOM1059GL","MOTOBOMBA","BC-AP-CBPRINC-01C","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..TM........................TM........................AA........................TM......................"],["BOCE0002GL","MP - BOMBA CENTRÍFUGA MANCALIZADA B02B - HERO BOMBA - 210H75 / MOTOR - WEG - 3~160M - 25CV - 3530RPM DA ATUTORA DA TAP DO RESERVATÓRIO PRINCIPAL","PV","MBOM1061GL","MOTOBOMBA","BC-TAP-CBPRINC-02B","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..........TM........................AA........................TM........................TM.............."],["QUAP0003GL","MP - QUADRO DE COMANDO - CV02 / CV03 RESERVATÓRIO PRINCIPAL","PV","QCMD5025GL","QUADRO DE COMANDO E PROTEÇÃO","QC-VM-CBPRINC-37","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..........TM........................TM........................TM........................TM.............."],["QUAP0004GL","MP - QUADRO DE COMANDO - SIRENE RESERVATÓRIO PRINCIPAL","PV","QCMD5026GL","QUADRO DE COMANDO E PROTEÇÃO","QC-SIR-BPRINC-38","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..........TM........................TM........................TM........................TM.............."],["VMOR1001GL","MP - VÁLVULA MOTORIZADA CV02 - RESERVATÓRIO PRINCIPAL","PV","INAP1001GL","VÁLVULA","VM-CV2-CBPRINC-01","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","INOPERANTE, Valvilas estão para ser substituidas, aguardando RM-360-25(30-06-25 Material de aplicação na rede de abastecimento dos reservatórios principais da ETA.","......................SM..................................................SM............................"],["VMOR1002GL","MP - VÁLVULA MOTORIZADA CV03 - RESERVATÓRIO PRINCIPAL","PV","INAP1002GL","VÁLVULA","VM-CV3-CBPRINC-02","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","......................SM..................................................SM............................"],["INET1014GL","MP - MEDIDOR DE VAZÃO ADUTORA TAP RESEVATÓRIO PRINCIPAL","PV","INET1014GL","MEDIDOR DE VAZÃO","MV-RPRIN-02","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","........TM........................TM........................TM........................TM................"],["INET1007GL","MP - MEDIDOR DE VAZÃO ÁGUA POTÁVEL DE ABASTECIMENTO DO RESEVATÓRIO PRINCIPAL","PV","INET1007GL","MEDIDOR DE VAZÃO","MV-RPRIN-01","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","........TM........................TM........................TM........................TM................"],["RSAD0001GL","PV - RESERVATÓRIO DE ÁGUA POTÁVEL EM ALVENÁRIA 2000 M³ - RES-2A - INFERIOR DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","RSVT0013GL","RESERVATÓRIO","RES-PRINC-2A","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..................AA...................................................................................."],["RSAD0002GL","PV - RESERVATÓRIO DE ÁGUA POTÁVEL EM ALVENÁRIA 2000 M³ - RES-2B - INFERIOR DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","RSVT0014GL","RESERVATÓRIO","RES-PRINC-2B","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..................AA...................................................................................."],["RSAD0003GL","PV - RESERVATÓRIO DE ÁGUA POTÁVEL EM ALVENÁRIA 2000 M³ - RES-3A - INFERIOR DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","RSVT0015GL","RESERVATÓRIO","RES-PRINC-3A","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..................AA...................................................................................."],["RSAD0004GL","PV - RESERVATÓRIO DE ÁGUA POTÁVEL EM ALVENÁRIA 2000 M³ - RES-3B - INFERIOR DA ADUTORA DE ÁGUA POTÁVEL DO RESERVATÓRIO PRINCIPAL","PV","RSVT0016GL","RESERVATÓRIO","RES-PRINC-3B","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","..................AA...................................................................................."],["QCMD1159GL","MP - QUADRO COMANDO DAS BOMBAS DO TPS1 DO SUBSOLO DO SETOR B","PV","QCMD1159GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBTPS1B-39","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1","TP1CS1VS","Quadro em manutenção OS-8210981","......TM........................TM........................TM........................TM.................."],["BMCE0421GL","PV - BOMBA CENTRÍFUGA MONOBLOCO  BC 421 - KSB MEGABLOC - 40 160F / MOTOR - 3~132M - 15CV - 3520RPM DO TPS1 DO SUBSOLO DO SETOR B","PV","MBOM1066GL","MOTOBOMBA","BC-CBTPS1B-421","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1","TP1CS1VS","","..................AA........................TM........................TM........................TM......"],["MBOM1067GL","PV - BOMBA CENTRÍFUGA MONOBLOCO  BC 422- KSB MEGABLOC - 40 160F / MOTOR - 3~132M - 15CV - 3520RPM DO TPS1 DO SUBSOLO DO SETOR B","PV","MBOM1067GL","MOTOBOMBA","BC-CBTPS1B-422","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1","TP1CS1VS","","..................AA........................TM........................TM........................TM......"],["BMCE0423GL","PV - BOMBA CENTRÍFUGA MONOBLOCO  BC 423- KSB MEGABLOC - 40 160F / MOTOR - 3~132M - 15CV - 3520RPM DO TPS1 DO SUBSOLO DO SETOR B","PV","MBOM1068GL","MOTOBOMBA","BC-CBTPS1B-423","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1","TP1CS1VS","","..................AA........................TM........................TM........................TM......"],["BMCE0424GL","PV -BOMBA CENTRÍFUGA MONOBLOCO  BC 424- KSB MEGABLOC - 40 160F / MOTOR - 3~132M - 15CV - 3520RPM DO TPS1 DO SUBSOLO DO SETOR B","PV","MBOM1069GL","MOTOBOMBA","BC-CBTPS1B-424","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1","TP1CS1VS","","..................AA........................TM........................TM........................TM......"],["CRTP1002GL","MP - COMPRESSOR AR 01 RESERVATÓRIO DO TPS1 DO SUBSOLO DO SETOR B","PV","CPRE1002GL","COMPRESSOR","CA-CBTPS1B-02","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1","TP1CS1VS","","......................TM........................TM........................TM........................TM.."],["RSVT0017GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFEIROR EM ALVENÁRIA DE 500 M³ - RES-104-01 DO TPS1 DO SUBSOLO DO SETOR B","PV","RSVT0017GL","RESERVATÓRIO","RES-104-CBTPS1B-INF-01","COBERTURA / SETOR C / TPS1","TP1CCO","","......................TM........................TM........................TM........................TM.."],["RSVT0018GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFEIROR EM ALVENÁRIA DE 500 M³ - RES-104-02 DO TPS1 DO SUBSOLO DO SETOR B","PV","RSVT0018GL","RESERVATÓRIO","RES-104-CBTPS1B-INF-02","COBERTURA / SETOR C / TPS1","TP1CCO","","......................TM........................TM........................TM........................TM.."],["RSVT0019GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 100 M³ - RES-105-01 DO TPS-1 DO SETOR C DA COBERTURA","PV","RSVT0019GL","RESERVATÓRIO","RES-105-TPS1C-SUP-01","COBERTURA / SETOR C / TPS1","TP1CCO","","......................TM........................TM........................TM........................TM.."],["RSVT0020GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 100 M³ - RES-105-02 DO TPS-1 DO SETOR C DA COBERTURA","PV","RSVT0020GL","RESERVATÓRIO","RES-105-TPS1C-SUP-02","COBERTURA / SETOR C / TPS1","TP1CCO","","......................TM........................TM........................TM........................TM.."],["RSVT0021GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 100 M³ - RES-106-01 DO TPS-1 DO SETOR B DA COBERTURA","PV","RSVT0021GL","RESERVATÓRIO","RES-106-TPS1B-SUP-01","COBERTURA / SETOR B / TPS1","TP1BCO","","......................TM........................TM........................TM........................TM.."],["RSVT0022GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 100 M³ - RES-106-02 DO TPS-1 DO SETOR C DA COBERTURA","PV","RSVT0022GL","RESERVATÓRIO","RES-106-TPS1B-SUP-02","COBERTURA / SETOR B / TPS1","TP1BCO","","......................TM........................TM........................TM........................TM.."],["RSVT0023GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 100 M³ - RES-107-01 DO TPS-1 DO SETOR A DA COBERTURA","PV","RSVT0023GL","RESERVATÓRIO","RES-107-TPS1A-SUP-01","COBERTURA / SETOR A / TPS1","TP1ACO","","......................TM........................TM........................TM........................TM.."],["RSVT0024GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 100 M³ - RES-107-02 DO TPS-1 DO SETOR C DA COBERTURA","PV","RSVT0024GL","RESERVATÓRIO","RES-107-TPS1A-SUP-02","COBERTURA / SETOR C / TPS1","TP1CCO","","......................TM........................TM........................TM........................TM.."],["RSVT0025GL","MP - RESERVATÓRIO DE ÁGUA DOS POÇOS SUPERIOR EM PVC 2,5 M² - RES-105-01 DO TPS-1 DO SETOR C","PV","RSVT0025GL","RESERVATÓRIO","RES-105-TPS1C-SUP-CX-01-PÇ","COBERTURA / SETOR C / TPS1","TP1CCO","","......................TM........................TM........................TM........................TM.."],["RSVT0026GL","PV - RESERVATÓRIO DE ÁGUA DOS POÇOS SUPERIOR EM PVC 2,5 M² - RES-105-01 DO TPS-1 DO SETOR B","PV","RSVT0026GL","RESERVATÓRIO","RES-109-CB112-INF-01","VIA DE SERVIÇO / UAC","UACPPVS","","......................TM........................TM........................TM........................TM.."],["RSVT0027GL","PV - RESERVATÓRIO DE ÁGUA DOS POÇOS SUPERIOR EM PVC 2,5 M² - RES-105-01 DO TPS-1 DO SETOR A","PV","RSVT0027GL","RESERVATÓRIO","RES-109-CB112-INF-02","VIA DE SERVIÇO / UAC","UACPPVS","","......................TM........................TM........................TM........................TM.."],["MBOM1070GL","MP - BOMBA CENTRÍFUGA MANCALIZADA BC 441 - SULZER WEISE S/A - 65-200 / MOTOR - E123MBR - 20CV - 3490RPM","PV","MBOM1070GL","MOTOBOMBA","BC-CB112-441","VIA DE SERVIÇO / UAC","UACPPVS","","....................TM........................AA........................TM........................TM...."],["MBOM1071GL","MP - BOMBA CENTRÍFUGA MANCALIZADA BC 442 - SULZER WEISE S/A - 65-200 / MOTOR - E123MBR - 20CV - 3490RPM","PV","MBOM1071GL","MOTOBOMBA","BC-CB112-442","VIA DE SERVIÇO / UAC","UACPPVS","","....................TM........................AA........................TM........................TM...."],["RESE0026GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIROR EM ALVENÁRIA 750 M³ - RES-109-01 DA CB 112 NA UAC","PV","RSVT0026GL","RESERVATÓRIO","RES-109-CB112-INF-01","VIA DE SERVIÇO / UAC","UACPPVS","","........................TM........................TM........................TM........................TM"],["RESE0027GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIROR EM ALVENÁRIA 750 M³ - RES-109-02 DA CB 112 NA UAC","PV","RSVT0027GL","RESERVATÓRIO","RES-109-CB112-INF-02","VIA DE SERVIÇO / UAC","UACPPVS","","........................TM........................TM........................TM........................TM"],["RESE0028GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 37,5 M³ - RES-110-01 DA UAC","PV","RSVT0028GL","RESERVATÓRIO","RES-110-UAC-SUP-01","COBERTURA / PREDIO PRINCIPAL / UAC","UACPPCO","","........................TM........................TM........................TM........................TM"],["RESE0029GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 37,5 M³ - RES-110-02 DA UAC","PV","RSVT0029GL","RESERVATÓRIO","RES-110-UAC-SUP-02","COBERTURA / PREDIO PRINCIPAL / UAC","UACPPCO","","........................TM........................TM........................TM........................TM"],["RESE0030GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 37,5 M³ - RES-111-01 DA UAC","PV","RSVT0030GL","RESERVATÓRIO","RES-111-UAC-SUP-01","COBERTURA / PREDIO PRINCIPAL / UAC","UACPPCO","","........................TM........................TM........................TM........................TM"],["RESE0031GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 37,5 M³ - RES-111-02 DA UAC","PV","RSVT0031GL","RESERVATÓRIO","RES-111-UAC-SUP-02","COBERTURA / PREDIO PRINCIPAL / UAC","UACPPCO","","........................TM........................TM........................TM........................TM"],["RESE0032GL","MP - RESERVATÓRIO DE ÁGUA DOS POÇOS SUPEIRIOR EM PVC 2,5 M² RES-UAC-01 DA UAC","PV","RSVT0032GL","RESERVATÓRIO","RES-110-UAC-SUP-CX-01-PÇ","COBERTURA / PREDIO PRINCIPAL / UAC","UACPPCO","","........................TM........................TM........................TM........................TM"],["QCMD1168GL","MP - QUADRO COMANDO DA CASA DE BOMBAS DOS SETORES C E D DO TPS-2 DA VIA DE SERVIÇO  CASA DE BOMBAS DO TPS2 - SETOR D/C","PV","QCMD1168GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBTPS2D-40","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","......TM........................TM........................TM........................TM.................."],["BMCE0480GL","PV -BOMBA CENTRÍFUGA BC 480 - MEGANORM - 40-160 / MOTOR: WEG - 132M - 15CV - 3500RPM - CASA DE BOMBAS DO TPS-2 - SETOR C","PV","MBOM1106GL","MOTOBOMBA","BC-CBTPS2D-480C","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..................TM........................AA........................TM........................TM......"],["MBOM1107GL","PV -BOMBA CENTRÍFUGA BC 481 - MEGANORM - 40-160 / MOTOR: WEG - 132M - 15CV - 3500RPM - CASA DE BOMBAS DO TPS-2 - SETOR C","PV","MBOM1107GL","MOTOBOMBA","BC-CBTPS2D-481C","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","BOMBA EM MANUTENÇÃO, SISTEMA OPERANDO COM DUAS BOMBAS.","..................TM........................AA........................TM........................TM......"],["BMCE0482GL","PV -BOMBA CENTRÍFUGA BC 482 - MEGANORM - 40-160 / MOTOR: WEG - 132M - 15CV - 3500RPM - CASA DE BOMBAS DO TPS-2 - SETOR C","PV","MBOM1108GL","MOTOBOMBA","BC-CBTPS2D-482C","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..................TM........................AA........................TM........................TM......"],["BCTD0083GL","PV - BOMBA CENTRÍFUGA BC 483 - MEGANORM - 40-160 / MOTOR: WEG - 132M - 15CV - 3500RPM - CASA DE BOMBAS DO TPS-2 - SETOR D","PV","MBOM1109GL","MOTOBOMBA","BC-CBTPS2D-483D","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..................TM........................TM........................AA........................TM......"],["BCTD0084GL","PV -BOMBA CENTRÍFUGA BC 484 - MEGANORM - 40-160 / MOTOR: WEG - 132M - 15CV - 3500RPM - CASA DE BOMBAS DO TPS-2 - SETOR D","PV","MBOM1110GL","MOTOBOMBA","BC-CBTPS2D-484D","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..................TM........................TM........................AA........................TM......"],["BCTD0085GL","PV -BOMBA CENTRÍFUGA BC 485 - MEGANORM - 40-160 / MOTOR: WEG - 132M - 15CV - 3500RPM - CASA DE BOMBAS DO TPS-2 - SETOR D","PV","MBOM1111GL","MOTOBOMBA","BC-CBTPS2D-485D","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..................TM........................TM........................AA........................TM......"],["RSVT0033GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 500 M³ - RES-TPS2-01 DO SETOR D DA VIA DE SERVIÇO","PV","RSVT0033GL","RESERVATÓRIO","RES-CBTPS2D-INF-01","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","TM........................TM........................TM........................TM........................"],["RSVT0034GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 500 M³ - RES-TPS2-02 DO SETOR D DA VIA DE SERVIÇO","PV","RSVT0034GL","RESERVATÓRIO","RES-CBTPS2D-INF-02","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","TM........................TM........................TM........................TM........................"],["RSVT0035GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 125 M³ - RES-TPS2D-01 DA COBERTURA DO TPS-2 DO SETOR D","PV","RSVT0035GL","RESERVATÓRIO","RES-TPS2D-SUP-01","COBERTURA / SETOR D / TPS2","TP2DCO","","TM........................TM........................TM........................TM........................"],["RSVT0036GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 125 M³ - RES-TPS2D-02 DA COBERTURA DO TPS-2 DO SETOR C","PV","RSVT0036GL","RESERVATÓRIO","RES-TPS2D-SUP-02","COBERTURA / SETOR D / TPS2","TP2DCO","","TM........................TM........................TM........................TM........................"],["RSVT0037GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 125 M³ - RES-TPS2C-01 DA COBERTURA DO TPS-2 DO SETOR C","PV","RSVT0037GL","RESERVATÓRIO","RES-TPS2C-SUP-01","COBERTURA / SETOR C / TPS2","TP2CCO","","TM........................TM........................TM........................TM........................"],["RSVT0038GL","RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA DE 125 M³ - RES-TPS2C-02 DA COBERTURA DO TPS-2 DO SETOR C","PV","RSVT0038GL","RESERVATÓRIO","RES-TPS2C-SUP-02","COBERTURA / SETOR C / TPS2","TP2CCO","","TM........................TM........................TM........................TM........................"],["RSVT0039GL","MP - RESERVATÓRIO DE ÁGUA DOS POÇOS SUPERIOR EM PVC DE 2,5 M² - RES-TPS2D-01 -DA COBERTURA DO TPS-2 DO SETOR D","PV","RSVT0039GL","RESERVATÓRIO","RES-TPS2D-SUP-PC","COBERTURA / SETOR D / TPS2","TP2DCO","","TM........................TM........................TM........................TM........................"],["RSVT0040GL","MP - RESERVATÓRIO DE ÁGUA DOS POÇOS SUPERIOR EM PVC DE 2,5 M² - RES-TPS2C-01 -DA COBERTURA DO TPS-2 DO SETOR C","PV","RSVT0040GL","RESERVATÓRIO","RES-TPS2C-SUP-PC","COBERTURA / SETOR C / TPS2","TP2CCO","","TM........................TM........................TM........................TM........................"],["QCMD5030GL","MP -QUADRO COMANDO DAS BOMBAS DO SKID QUE ALIMENTA O PIER SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","QCMD5030GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBTPS2A-42","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","......TM........................TM........................TM........................TM.................."],["BOMB0003GL","MP - BOMBA VERTICAL GRANFUS BV01 - PÍER SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","MBOM0202GL","MOTOBOMBA","BV-PSU-CBTPS2A-01A","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..............TM........................AA........................TM........................TM.........."],["BOMB0004GL","MP - BOMBA VERTICAL GRANFUS BV02 - PÍER SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","MBOM0203GL","MOTOBOMBA","BV-PSU-CBTPS2A-01B","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..............TM........................AA........................TM........................TM.........."],["BOMB0005GL","MP - BOMBA VERTICAL GRANFUS BV03 - PÍER SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","MBOM0204GL","MOTOBOMBA","BV-PSU-CBTPS2A-01C","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..............TM........................AA........................TM........................TM.........."],["BOMV0004GL","MP - BOMBA VERTICAL GRANFUS BV04 - PÍER SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","MBOM0205GL","MOTOBOMBA","BV-PSU-CBTPS2A-01D","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..............TM........................TM........................AA........................TM.........."],["BOMV0005GL","MP - BOMBA VERTICAL GRANFUS BV05 - PÍER SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","MBOM0206GL","MOTOBOMBA","BV-PSU-CBTPS2A-01E","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..............TM........................TM........................AA........................TM.........."],["INAP1017GL","MP - VÁLVULA ELÉTRICA VM01 DO RESERVATÓRIO INFERIOR SETOR A/B  DO TPS-2 / PÍERE SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","INAP1017GL","VÁLVULA","VM-CBTPS2A-01","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","............SM..................................................SM......................................"],["INAP1018GL","MP - VÁLVULA ELÉTRICA VM02 DO RESERVATÓRIO INFERIOR SETOR A/B  DO TPS-2 / PÍERE SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","INAP1018GL","VÁLVULA","VM-CBTPS2A-02","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","............SM..................................................SM......................................"],["RSVT0041GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 500 M³ - RES-01 DO TPS-2 DOS SETORES A E B / PIER SUL","PV","RSVT0041GL","RESERVATÓRIO","RES-CBTPS2A-INF-01","VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2","TP2AS1VS","","TM........................TM........................TM........................TM........................"],["RSVT0042GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 500 M³ - RES-02 - DO TPS-2 DOS SETORES A E B / PIER SUL","PV","RSVT0042GL","RESERVATÓRIO","RES-CBTPS2A-INF-02","VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2","TP2AS1VS","","TM........................TM........................TM........................TM........................"],["QCMD1131GL","MP - QUADRO DE COMANDO DAS BOMBAS DE ÁGUA POTÁVEL DO TECA IMPORTAÇÃO","PV","QCMD1131GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBTIMPO-44","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","......TM........................TM........................TM........................TM.................."],["BOMV0006GL","MP - BOMBA VERTICAL GRUNDFOS BV06 - PÍER SUL DA VIA DE SERVIÇO DO TPS-2 SETOR A","PV","MBOM0207GL","MOTOBOMBA","BV-PSU-CBTPS2A-01F","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","..............TM........................TM........................AA........................TM.........."],["RSVT0043GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 100 M³ - RES-01 - DO TECA IMPORTAÇÃO","PV","RSVT0043GL","RESERVATÓRIO","RES-CBTIMPO-INF-01","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","..TM........................TM........................TM........................TM......................"],["RSVT0044GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 100 M³ - RES-02 - DO TECA IMPORTAÇÃO","PV","RSVT0044GL","RESERVATÓRIO","RES-CBTIMPO-INF-02","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","..TM........................TM........................TM........................TM......................"],["RSVT0045GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 30 M³ - RES-01 DO TECA IMPORTAÇÃO","PV","RSVT0045GL","RESERVATÓRIO","RES-CBTIMPO-SUP-01","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","..TM........................TM........................TM........................TM......................"],["RSVT0046GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 30 M³ - RES-02 DO TECA IMPORTAÇÃO","PV","RSVT0046GL","RESERVATÓRIO","RES-CBTIMPO-SUP-02","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","..TM........................TM........................TM........................TM......................"],["QCMD1132GL","MP - QUADRO DE COMANDO CASA DE BOMBAS EXPORTAÇÃO","PV","QCMD1132GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBTEXPO-45","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","","......TM........................TM........................TM........................TM.................."],["BOMC0007GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC - 01 - ÁGUA POTÁVEL TECA EXPORTAÇÃO","PV","MBOM1188GL","MOTOBOMBA","BC-CBTEXPO-433","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","","..............TM........................AA........................TM........................TM.........."],["BOMC008GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC - 02 - ÁGUA POTÁVEL TECA EXPORTAÇÃO","PV","MBOM1189GL","MOTOBOMBA","BC-CBTEXPO-434","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","","..............TM........................TM........................AA........................TM.........."],["RSVT0047GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 40 M³ - RES-01 DO TECA EXPORTÇÃO","PV","RSVT0047GL","RESERVATÓRIO","RES-CBTEXPO-INF-01","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","","..TM........................TM........................TM........................TM......................"],["RSVT0048GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 40 M³ - RES-02 DO TECA EXPORTÇÃO","PV","RSVT0048GL","RESERVATÓRIO","RES-CBTEXPO-INF-02","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","","..TM........................TM........................TM........................TM......................"],["RSVT0049GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 20 M³ - RES-01 DO TECA EXPORTÇÃO","PV","RSVT0049GL","RESERVATÓRIO","RES-CBTEXPO-SUP-01","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","Reservatorios com comprometimento estrutural, em programação de obra.","..TM........................TM........................TM........................TM......................"],["RSVT0050GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 20 M³ - RES-02 DO TECA EXPORTÇÃO","PV","RSVT0050GL","RESERVATÓRIO","RES-CBTEXPO-SUP-02","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","Reservatorios com comprometimento estrutural, em programação de obra.","..TM........................TM........................TM........................TM......................"],["RSVT0051GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 30 M³ - RES-01 DO CENTRAL FAÍSCA","PV","RSVT0051GL","RESERVATÓRIO","RES-CBFAISCA-INF-01","FAISCA CENTRAL / LADO AR","ARFACE","Em obra não recebemos ainda!","..TM........................TM........................TM........................TM......................"],["RSVT0052GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 30 M³ - RES-02 DO CENTRAL FAÍSCA","PV","RSVT0052GL","RESERVATÓRIO","RES-CBFAISCA-INF-02","FAISCA CENTRAL / LADO AR","ARFACE","Em obra não recebemos ainda!","..TM........................TM........................TM........................TM......................"],["QCMD1118GL","MP - QUADRO DE COMANDO DAS BOMBAS DO PONTO DE ABASTECIMENTO CAMINHÕES QTA NA REMOTA DO TPS-1","PV","QCMD1118GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBQTA-47","PATIO 1 / LADO AR","ARPAT1","","......TM........................TM........................TM........................TM.................."],["MBOM1104GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC 451 DO PONTO DE ABASTECIMENTO CAMINHÕES QTA NA REMOTA DO TPS-1","PV","MBOM1104GL","MOTOBOMBA","BC-CBQTA-451","PATIO 1 / LADO AR","ARPAT1","","........TM........................AA........................TM........................TM................"],["MBOM1105GL","BOMBA CENTRÍFUGA MONOBLOCO BC 452 DO PONTO DE ABASTECIMENTO CAMINHÕES QTA NA REMOTA DO TPS-2","PV","MBOM1105GL","MOTOBOMBA","BC-CBQTA-452","PATIO 1 / LADO AR","ARPAT1","","........TM........................TM........................AA........................TM................"],["RSVT0054GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL EM ALVENÁRIA  3,0 M³ - RES-01 - INFERIOR DO CASA DE BOMBAS QTA","PV","RSVT0054GL","RESERVATÓRIO","RES-CBQTA-01","PATIO 1 / LADO AR","ARPAT1","","..TM........................TM........................TM........................TM......................"],["QUAD0002GL","MP - QUADRO DE COMANDO DA CASA DE BOMBAS DO ECM NA ÁREA DE APOIO","PV","QCMD1117GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBECM-51","ECM / AREA DE APOIO","AAPECM","","........TM........................TM........................TM........................TM................"],["MBOM1103GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC 454 DA CASA DE BOMBAS DO ECM NA ÁREA DE APOIO","PV","MBOM1103GL","MOTOBOMBA","BC-ECM-454","ECM / AREA DE APOIO","AAPECM","","......TM........................TM........................AA........................TM.................."],["RSVT0055GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 35 M³ - RES-ECM-01 DO ECM NA ÁREA DE APOIO","PV","RSVT0055GL","RESERVATÓRIO","RES-CBECM-INF-01","ECM / AREA DE APOIO","AAPECM","","....TM........................TM........................TM........................TM...................."],["RSVT0056GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 35 M³ - RES-ECM-02 DO ECM NA ÁREA DE APOIO","PV","RSVT0056GL","RESERVATÓRIO","RES-CBECM-INF-02","ECM / AREA DE APOIO","AAPECM","","....TM........................TM........................TM........................TM...................."],["RSVT0057GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 25 M³ - RES-ECM-01 DO ECM NA ÁREA DE APOIO","PV","RSVT0057GL","RESERVATÓRIO","RES-CBECM-SUP-01","ECM / AREA DE APOIO","AAPECM","","....TM........................TM........................TM........................TM...................."],["RSVT0058GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 25 M³ - RES-ECM-02 DO ECM NA ÁREA DE APOIO","PV","RSVT0058GL","RESERVATÓRIO","RES-CBECM-SUP-02","ECM / AREA DE APOIO","AAPECM","","....TM........................TM........................TM........................TM...................."],["QCMD1116GL","MP - QUADRO DE COMANDO DA CASA DE BOMBAS DO EAI NA ÁREA DE APOIO","PV","QCMD1116GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBEAI-52","ECM / AREA DE APOIO","AAPECM","","......TM........................TM........................TM........................TM.................."],["MBOM1100GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC 455 DO EAI NA ÁREA DE APOIO","PV","MBOM1100GL","MOTOBOMBA","BC-CBEAI-455","ECM / AREA DE APOIO","AAPECM","","......TM........................AA........................TM........................TM.................."],["RSVT0059GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 35 M³ - RES-O1 DO EAI","PV","RSVT0059GL","RESERVATÓRIO","RES-CBEAI-INF-01","ECM / AREA DE APOIO","AAPECM","","....TM........................TM........................TM........................TM...................."],["RSVT0060GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 35 M³ - RES-02 DO EAI","PV","RSVT0060GL","RESERVATÓRIO","RES-CBEAI-INF-02","ECM / AREA DE APOIO","AAPECM","","....TM........................TM........................TM........................TM...................."],["RSVT0061GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 25 M³ - RES-SUP DO EAI","PV","RSVT0061GL","RESERVATÓRIO","RES-CBEAI-SUP","ECM / AREA DE APOIO","AAPECM","","....TM........................TM........................TM........................TM...................."],["QCMD5045GL","MP - QUADRO DE COMANDO DAS BOMBAS DA CASA DE BOMBAS DO GALPÃO DA SUSTENTABILIDADE NA ÁREA DE APOIO","PV","QCMD5045GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CBSUT-53","GALPÃO SUSTENTABILIDADE / AREA DE APOIO","AAPGALSU","","......TM........................TM........................TM........................TM.................."],["MBOM1206GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC 457 DO GALPÃO DA SUSTENTABILIDADE NA ÁREA DE APOIO","PV","MBOM1206GL","MOTOBOMBA","BC-CBSUT-457","GALPÃO SUSTENTABILIDADE / AREA DE APOIO","AAPGALSU","","........TM........................TM........................AA........................TM................"],["MBOM1207GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC 458 DO GALPÃO DA SUSTENTABILIDADE NA ÁREA DE APOIO","PV","MBOM1207GL","MOTOBOMBA","BC-CBSUT-458","GALPÃO SUSTENTABILIDADE / AREA DE APOIO","AAPGALSU","","........TM........................TM........................TM........................AA................"],["RSVT0062GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL INFERIOR EM ALVENÁRIA 8,80 M³ - RES-01 DO GALPÃO DA SUSTENTABILIDADE NA ÁREA DE APOIO","PV","RSVT0062GL","RESERVATÓRIO","RES-CBSUT-INF","GALPÃO SUSTENTABILIDADE / AREA DE APOIO","AAPGALSU","","....TM........................TM........................TM........................TM...................."],["RSVT0063GL","MP - RESERVATÓRIO DE ÁGUA POTÁVEL SUPERIOR EM ALVENÁRIA 12,0 M³ - RES-02 DO GALPÃO DA SUSTENTABILIDADE NA ÁREA DE APOIO","PV","RSVT0063GL","RESERVATÓRIO","RES-CBSUT-SUP","GALPÃO SUSTENTABILIDADE / AREA DE APOIO","AAPGALSU","","....TM........................TM........................TM........................TM...................."],["QCMD5046GL","MP - QUADRO DE COMANDO DA BOMBA DE CONTINGÊNCIA DO TPS-2 DO SETOR D","PV","QCMD5046GL","QUADRO DE COMANDO E PROTEÇÃO","QC-TPS2D-CONT-54","SETOR D / TPS2","TP2D","","......TM........................TM........................TM........................TM.................."],["MPMBOM1208GL","MP -BOMBA CENTRÍFUGA MONOBLOCO BC 457 DE CONTINGÊNCIA DO TPS-2 DO SETOR D","PV","MBOM1208GL","MOTOBOMBA","BC-TPS2D-CONT-459","COBERTURA / SETOR D / TPS2","TP2DCO","","........AA........................TM........................TM........................TM................"],["QCMD5047GL","MP - QUADRO COMANDO DA BOMBA DE CONTINGÊNCIA DO TPS-2 DO SETOR C","PV","QCMD5047GL","QUADRO DE COMANDO E PROTEÇÃO","QC-TPS2C-CONT-55","SETOR C / TPS2","TP2C","Quadro em manutenção, será necessario compra de material.","......TM........................TM........................TM........................TM.................."],["MBOM1209GL","MP -BOMBA CENTRÍFUGA MONOBLOCO BC 457 DE CONTINGÊNCIA DO TPS-2 DO SETOR C","PV","MBOM1209GL","MOTOBOMBA","BC-TPS2C-CONT-460","COBERTURA / SETOR D / TPS2","TP2DCO","","........AA........................TM........................TM........................TM................"],["INAP1019GL","MP - VÁLVULA ELÉTRICA VM01 DO RESERVATÓRIO SEMI ENTERRADO","PV","INAP1019GL","VÁLVULA","VM-CB100-01","SEMI ENTERRADO / AREA DE APOIO","AAPSMT","","............SM..................................................SM......................................"],["RSVT0064GL","MP - RESERVATÓRIO DE ÁGUA DA OSMOSE REVERSA INFERIOR EM ALVENÁRIA 750 M³ - RES-01 DO SEMI ENTERRADO DA ÁREA DE APOIO","PV","RSVT0064GL","RESERVATÓRIO","RES-SCI-CB100-01","SEMI ENTERRADO / AREA DE APOIO","AAPSMT","","....TM........................TM........................TM........................TM...................."],["RSVT0065GL","MP - RESERVATÓRIO DE ÁGUA DA OSMOSE REVERSA INFERIOR EM ALVENÁRIA 750 M³ - RES-02 DO SEMI ENTERRADO DA ÁREA DE APOIO","PV","RSVT0065GL","RESERVATÓRIO","RES-SCI-CB100-02","SEMI ENTERRADO / AREA DE APOIO","AAPSMT","","....TM........................TM........................TM........................TM...................."],["QCMD5029GL","MP - QUADRO DE COMANDO - SIRENE SEMI ENTERRADO","PV","QCMD5029GL","QUADRO DE COMANDO E PROTEÇÃO","QC-CB100-SIR-60","SEMI ENTERRADO / AREA DE APOIO","AAPSMT","","......TM........................TM........................TM........................TM.................."],["RSVT0008GL","MP - RESERVATÓRIO SUPERIOR DE ÁGUA POTÁVEL DA SEP DE 2 M³ - RES-SUP-01","PV","RSVT0008GL","RESERVATÓRIO","RES-CBSEP-SUP-01","SUBESTAÇÃO PRINCIPAL (SEP) / AREA EXTERNA","AEXSEP","","....TM........................TM........................TM........................TM...................."],["EVAC0001GL","PV - CENTRAL DE VÁCUO - EVAC0001","PV","EVAC0001GL","ESGOTAMENTO A VÁCUO","SC-EVAC-01","PUBLICO / EMBARQUE / SETOR D / TPS2","TP2DEMPB","","..................TM........................TM........................TM........................TM......"],["MBOM1143GL","BOMBA SUBMERSÍVEL DA ELEVATÓRIA DE ESGOTO BRUTO DA ETAR APOIO BS-01A","PV","MBOM1141GL","MOTOBOMBA","BS-EEB-ETAR-01A","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","....................................AA.................................................................."],["EAPE0002GL","MP - ELEVATÓRIA DE ÁGUA PLUVIAL DA ETAR APOIO","PV","EESG0021GL","ELEVATÓRIA DE ESGOTO","EAP-ETAR-07","TERREO / ETAR / AREA DE APOIO","AAPETARTR","","................................................AA......................................................"],["RESE0033GL","PV -RESERVATÓRIO DE ÁGUA DOS POÇOS SUPEIRIOR EM PVC 2,5 M² RES-UAC-02 DA UAC","PV","RSVT0083GL","RESERVATÓRIO","RES-110-UAC-SUP-CX-02-PÇ","COBERTURA / PREDIO PRINCIPAL / UAC","UACPPCO","","........................TM........................TM........................TM........................TM"],["ELBR0001GL","IN - ELEVATÓRIA DE ÁGUA BRUTO DOS POÇOS DO TECA","IN","EESG0022GL","ELEVATÓRIA DE ESGOTO","EAB-TECA-11","EIXO VIARIO / AREA EXTERNA","AEXEXV","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["CSAP0001GL","IN - CASA DE BOMBAS DA ADUTORA DOS POÇOS DA ETA","IN","CSBM0025GL","CASA DE BOMBAS","CB-PC-ETA-23","EIXO VIARIO / AREA EXTERNA","AEXEXV","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["ELVS0001GL","IN - ELEVATÓRIA DE ESGOTO DO TPS2 SETOR A DA VIA DE SERVIÇO","IN","EESG0004GL","ELEVATÓRIA DE ESGOTO","EEB-TPS2A-13","VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2","TP2AS1VS","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["ELTP0001GL","IN - ELEVATÓRIA DE ESGOTO DO TPS2 SETOR B DA VIA DE SERVIÇO","IN","EESG0005GL","ELEVATÓRIA DE ESGOTO","EEB-TPS2B-14","VIA DE SERVIÇO / SUBSOLO 1 / SETOR B / TPS2","TP2BS1VS","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["ELTP0002GL","IN - ELEVATÓRIA DE ESGOTO DO TPS2 SETOR C DA VIA DE SERVIÇO","IN","EESG0006GL","ELEVATÓRIA DE ESGOTO","EEB-TPS2C-15","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS2","TP2CS1VS","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["ELTP0003GL","IN - ELEVATÓRIA DE ESGOTO DO TPS2 SETOR D DA VIA DE SERVIÇO","IN","EESG0007GL","ELEVATÓRIA DE ESGOTO","EEB-TPS2D-16","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["ELPI0004GL","IN - ELEVATÓRIA DE ESGOTO PÍER SUL DA SAIDA DA VIA DE SERVIÇO DO TPS-2","IN","EESG0008GL","ELEVATÓRIA DE ESGOTO","EEB-PIER-17","POSTO DE GASOLINA / AREA EXTERNA","AEXPGAS","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["EERL0003GL","IN - ELEVATÓRIA DE ESGOTO DA RUA DAS LOCADORAS DE VEICULOS DO EIXO VIARIO","IN","EESG0009GL","ELEVATÓRIA DE ESGOTO","EEB-RLEV-18","LOCADORA DE VEICULOS / AREA EXTERNA","AEXLOCV","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"],["CSBM001GL","IN - CASA DE BOMBAS DO RESERVATÓRIO PRINCIPAL (DIURNO)","IN","CSBM0009GL","CASA DE BOMBAS","CB-PRINC-01","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSBM0002GL","IN - CASA DE BOMBAS DO RESERVATÓRIO PRINCIPAL (NOTURNO)","IN","CSBM0009GL","CASA DE BOMBAS","CB-PRINC-01","ETA / RESERVATORIO PRINCIPAL / AREA EXTERNA","AEXETA","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSTP0005GL","IN - CASA DE BOMBAS DO TPS-1 DO SUBSOLO DO SETOR B","IN","CSBM0010GL","CASA DE BOMBAS","CB-TPS1B-02","VIA DE SERVIÇO / SUBSOLO 1 / SETOR C / TPS1","TP1CS1VS","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSUA0001GL","IN - INSPEÇÃO NA CASA DE BOMBAS DA UAC CB 112 - VIA DE SERVIÇO DA UAC","IN","CSBM0011GL","CASA DE BOMBAS","CB-112-03","VIA DE SERVIÇO / UAC","UACPPVS","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSTP0006GL","IN - CASA DE BOMBAS DOS SETORES C E D DO TPS-2 DA VIA DE SERVIÇO","IN","CSBM0012GL","CASA DE BOMBAS","CB-TPS2D-04","VIAS DE SERVIÇO / SUBSOLO 1 / SETOR D / TPS2","TP2DS1VS","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSTP0007GL","IN - CASA DE BOMBAS DOS SETORES A E B DO TPS-2 / PÍER SUL DA VIA DE SERVIÇO","IN","CSBM0013GL","CASA DE BOMBAS","CB-TPS2A-05","VIA DE SERVIÇO / SUBSOLO 1 / SETOR A / TPS2","TP2AS1VS","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSIM0002GL","IN - INSPEÇÃO NA CASA DE BOMBAS DO TECA IMPORTAÇÃO","IN","CSBM0014GL","CASA DE BOMBAS","CB-TIMPO-06","CASA DE BOMBA TECA NOVO / ARMAZEM DE IMPORTAÇÃO / TECA","TCAIMPCBTN","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSEX0003GL","IN - INSPEÇÃO DIÁRIA NA CASA DE BOMBAS TECA EXPORTAÇÃO","IN","CSBM0015GL","CASA DE BOMBAS","CB-TEXPO-07","ESTACIONAMENTO COBERTO 1º ANDAR","TCAEX","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CTPI0008GL","IN - CASA DE BOMBAS DO CENTRAL FAÍSCA NO PÁTIO DO PÍER SUL","IN","CSBM0016GL","CASA DE BOMBAS","CB-FAISCA-08","PATIO 5 / LADO AR","ARPAT5","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSTP0008GL","IN - CASA DE BOMBAS DO PONTO DE ABASTECIMENTO CAMINHÕES QTA NA REMOTA DO TPS-1","IN","CSBM0017GL","CASA DE BOMBAS","CB-QTA-09","PATIO 1 / LADO AR","ARPAT1","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSEC0004GL","IN - INSPEÇÃO NA CASA DE BOMBAS DO ECM NA ÁREA DE APOIO","IN","CSBM0022GL","CASA DE BOMBAS","CB-ECM-13","ECM / AREA DE APOIO","AAPECM","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["CSEA0005GL","IN - INSPEÇÃO NA CASA DE BOMBAS DO EAI NA ÁREA DE APOIO","IN","CSBM0023GL","CASA DE BOMBAS","CB-EAI-14","ECM / AREA DE APOIO","AAPECM","","DDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDDD"],["MBOM1101GL","MP - BOMBA CENTRÍFUGA MONOBLOCO BC 456 DO EAI NA ÁREA DE APOIO","PV","MBOM1101GL","MOTOBOMBA","BC-CBEAI-456","ECM / AREA DE APOIO","AAPECM","Bomba em reparo, OS-828534","......TM........................TM........................AA........................TM.................."],["CSSU0006GL","IN - INSPEÇÃO NA CASA DE BOMBAS DO GALPÃO DA SUSTENTABILIDADE NA ÁREA DE APOIO","IN","CSBM0026GL","CASA DE BOMBAS","CB-SUT-15","GALPÃO SUSTENTABILIDADE / AREA DE APOIO","AAPGALSU","","SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"]]};
+
+/* ---------- checklist definitions (papel Rev. 00) ---------- */
+const IN_OPTS = ["SIM","NÃO","N/A"], PV_OPTS = ["C","NC","N/A"];
+const IN_SECS = {
+  G:  {t:"Itens gerais", s:"casa de bombas e elevatória", c:"c1", it:[
+        ["01","Local limpo e organizado"],["02","Acesso livre e desobstruído"],["03","Iluminação funcionando"],["04","Sem vazamentos aparentes"]]},
+  CB: {t:"Casa de bombas", s:"", c:"c2", it:[
+        ["09","Equipamentos (bombas) operacionais"],["10","Quadro operacional, sem alarmes"],["11","Chaves seletoras em AUTOMÁTICO"],["12","Motores sem vibração / aquecimento"],
+        ["16","Bomba reserva disponível"]],
+      rd:[["pRec","Pressão recalque","kgf/cm²","num"],["nivRes","Nível do reservatório inferior","","nivel"]]},
+  EE: {t:"Elevatória", s:"", c:"c3", it:[
+        ["17","Equipamentos (bombas) operacionais"],["18","Quadro operacional, sem alarmes"],["19","Chaves seletoras em AUTOMÁTICO"],["20","Boias / sensores de nível funcionando"],
+        ["21","Nível do poço normal (sem extravasar)"],["23","Bomba reserva disponível"],["24","Entorno sem extravasamento de esgoto"]],
+      rd:[["nivPoco","Nível do poço","","nivel"]]},
+  EV: {t:"Sistema EVAC", s:"esgotamento a vácuo", c:"c4", rdLista:true, it:[
+        ["25","Sistema EVAC operacional em AUTOMÁTICO"],["26","Painel elétrico sem alarme"],["27","Purga do cilindro realizada"]],
+      rd:[["vEvac","Tensão no painel elétrico","V","num",true],["iEvac","Corrente no painel elétrico","A","num",true],["pEvac","Pressão no sistema EVAC","","neg",true]]}
+};
+const PV_SECS = {
+  MB: {t:"Motobomba", s:"submersível · centrífuga · vertical", c:"c1", it:[
+        ["01","Carcaça do estator (submersível)"],["02","Corrente de sustentação / tubo guia"],["03","Base, guia, mangote e braçadeiras"],["04","Rotor e rolamentos (ruído / vibração)"],
+        ["05","Gaxetas / selo mecânico"],["06","Acoplamento (alinhamento / chaveta)"],["07","Válvulas: gaveta, retenção e alívio"],["08","Manômetro (quando aplicável)"],
+        ["09","Falhas mecânicas ou desgastes"],["10","Vazamentos e/ou corrosão"],["11","Óleo lubrificante e isolante"],["12","Graxa no tubo guia e corrente"],
+        ["13","Dreno desobstruído"],["14","Limpeza geral da bomba"]],
+      rd:[["corrMot","Corrente motor","A","num"],["pressMB","Pressão","kgf/cm²","num"]],
+      sub:["Rolamentos","Selo mecânico","Gaxetas","Vedações","Óleo","Pintura epóxi"]},
+  QC: {t:"Quadro de comando", s:"elétrico", c:"c2", it:[
+        ["15","Inspeção visual e conservação"],["16","Fusíveis: verificar e reapertar"],["17","Botoeiras"],["18","Sinalização de comando"],
+        ["19","Disjuntores"],["20","Contatores"],["21","Relés: verificar e ajustar"],["22","Bobina: verificar e limpar"],
+        ["23","Limpeza dos contatos"],["24","Reaperto das conexões elétricas"],["25","Cabos elétricos"],["26","Circuitos do SSC"],
+        ["27","Medição de tensão"],["28","Limpeza geral externa"]],
+      rd:[["vRS","Tensão R-S","V","num"],["vST","Tensão S-T","V","num"],["vTR","Tensão T-R","V","num"]]},
+  RS: {t:"Reservatório", s:"", c:"c3", it:[["29","Verificar nível"],["30","Limpeza do reservatório"],["31","Verificar estrutura"]]},
+  EL: {t:"Elevatória", s:"", c:"c4", it:[["32","Verificar nível da elevatória"],["33","Limpeza da elevatória"],["34","Vistoria em torno da elevatória"]]}
+};
+const MODES = {IN:{nome:"Inspeção (IN)", subs:[["CB","Casa de bombas"],["EE","Elevatória"],["EV","EVAC (vácuo)"]], secs:IN_SECS, opts:IN_OPTS, bad:"NÃO"},
+               PV:{nome:"Preventiva (MP)", subs:[["MB","Motobomba"],["QC","Quadro de comando"],["RS","Reservatório"],["EL","Elevatória"]], secs:PV_SECS, opts:PV_OPTS, bad:"NC"},
+               MV:{nome:"Manobra de válvulas", subs:[], secs:{}, opts:[], bad:"", simples:true}};
+const pillTxt = m => m==="IN"?"IN":m==="MV"?"MV":"MP";
+const pillCls = m => "mode-pill"+(m==="PV"?" pv":m==="MV"?" mv":"");
+const FREQ = {DD:"Diária",SS:"Semanal",QZ:"Quinzenal",MM:"Mensal",BM:"Bimestral",TM:"Trimestral",QM:"Quadrimestral",SM:"Semestral",AA:"Anual",BA:"Bianual"};
+
+/* ---------- plan index ---------- */
+const norm = s => (s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toUpperCase();
+function subFor(serv, tipo){
+  const t=norm(tipo);
+  if (t.includes("VACUO")) return "EV";
+  if (serv==="IN") return t.includes("ELEVATORIA") ? "EE" : t.includes("CASA DE BOMBA") ? "CB" : "";
+  if (t.includes("MOTOBOMBA")) return "MB";
+  if (t.includes("QUADRO")) return "QC";
+  if (t.includes("RESERVATORIO") || t.includes("CAIXA D")) return "RS";
+  if (t.includes("ELEVATORIA")) return "EL";
+  return "";
+}
+const MPS = PLAN.mp.map(a=>{ const o={mp:a[0],desc:a[1].replace(/\s+/g," "),serv:a[2]==="IN"?"IN":"PV",ativo:a[3],tipo:a[4],tag:a[5],local:a[6],locMx:a[7],cond:a[8],wk:a[9]};
+  o.sub=subFor(o.serv,o.tipo); o.k=norm([o.mp,o.ativo,o.tag,o.local,o.desc,o.tipo].join(" ")); return o; });
+const MPBY = Object.fromEntries(MPS.map(o=>[o.mp,o]));
+const W1 = new Date(PLAN.w1+"T00:00:00");
+const wkCode = (o,w) => { const c=o.wk.substr((w-1)*2,2); return c===".." ? "" : c; };
+const wkStart = w => { const d=new Date(W1); d.setDate(d.getDate()+(w-1)*7); return d; };
+const ymd = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const weekOf = s => { const d=new Date(s+"T00:00:00"); return Math.floor((d-W1)/864e5/7)+1; };
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const el = (t, a={}, ...k) => { const e=document.createElement(t); for (const [x,v] of Object.entries(a)) { if (v==null) continue; if (x==="class") e.className=v; else if (x==="text") e.textContent=v; else if (x.startsWith("on")) e.addEventListener(x.slice(2),v); else e.setAttribute(x,v); } for (const c of k) if (c!=null) e.append(c); return e; };
+const today = () => ymd(new Date());
+const nowHM = () => { const d=new Date(); return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); };
+const fmtD = s => s ? s.split("-").reverse().join("/") : "";
+let tt; function toast(m){ const t=$("#toast"); t.textContent=m; t.hidden=false; clearTimeout(tt); tt=setTimeout(()=>t.hidden=true,3400); }
+
+/* ---------- state ---------- */
+const blank = () => ({ mp:"", ativo:"", tag:"", local:"", desc:"", modo:"", sub:"", os:"", data:today(), hi:nowHM(), hf:"", resp:"", it:{}, rd:{}, troca:[], obs:"", osCorretiva:"" });
+let S = blank();
+let photos = [];          // {file,url}
+let editing = null;       // {id,fotos,autor,criadoEm}
+const DRAFT="chk-ae-draft-v1";
+function saveDraft(){ if(editing) return; try{ localStorage.setItem(DRAFT, JSON.stringify(S)); }catch(e){} }
+function loadDraft(){ try{ const d=JSON.parse(localStorage.getItem(DRAFT)||"null"); if(d && d.it) S=Object.assign(blank(), d); }catch(e){} }
+
+/* sections that apply to the current state */
+function activeSecs(r=S){
+  if (!r.modo || r.modo==="MV") return [];
+  if (r.modo==="IN") return r.sub==="EV" ? [["EV",IN_SECS.EV]] : r.sub ? [["G",IN_SECS.G],[r.sub,IN_SECS[r.sub]]] : [["G",IN_SECS.G]];
+  return r.sub ? [[r.sub,PV_SECS[r.sub]]] : [];
+}
+
+/* ---------- form rendering ---------- */
+function chipGroup(values, cur, onPick, cls=v=>""){
+  const w=el("div",{class:"chips",role:"group"});
+  for (const v of values){ const b=el("button",{type:"button",class:"chip "+cls(v),"aria-pressed":String(cur===v),text:String(v)}); b.addEventListener("click",()=>onPick(cur===v?null:v)); w.append(b); }
+  return w;
+}
+const condCls = v => (v==="SIM"||v==="C") ? "ok" : (v==="NÃO"||v==="NC") ? "bad" : "";
+function rowEl(num, lbl, sub, ...ctls){ return el("div",{class:"row","data-k":num}, el("div",{class:"num",text:num}), el("div",{class:"lbl"}, lbl, sub?el("small",{text:sub}):null), el("div",{class:"ctl"},...ctls)); }
+
+function renderModes(){
+  const w=$("#modes"); w.replaceChildren();
+  const simplesM = S.modo==="MV";
+  $("#modes").parentElement.hidden = simplesM;
+  $("#ident-t").textContent = simplesM ? "Manobra de válvulas" : "Identificação";
+  for (const [k,m] of Object.entries(MODES)){ if (m.simples) continue; const b=el("button",{type:"button",class:"chip","aria-pressed":String(S.modo===k),text:m.nome}); b.onclick=()=>{ if(S.modo===k) return; S.modo=k; S.sub=""; S.it={}; S.rd={}; S.troca=[]; changed(); }; w.append(b); }
+  const sw=$("#subs"); sw.replaceChildren();
+  const simples = S.modo && MODES[S.modo].simples;
+  $("#subs").parentElement.hidden=!S.modo || simples;
+  $("#hf").closest("label").hidden = !!simples;
+  $("#mp-lbl").firstChild.textContent = simples ? "Local / válvula (opcional)" : "Local / ativo (código Maximo)";
+  if (!window.__hintOrig) window.__hintOrig=$("#ph-hint").textContent;
+  $("#ph-hint").textContent = simples ? "Fotos da manobra: de 1 a 5. Cada foto sai com a data e a hora informadas; toque no 🕒 abaixo da foto para trocar ou tirar. No Drive vão para a pasta \"Fotos - Manobra de Válvulas\"." : window.__hintOrig;
+  $("#obs").placeholder = simples ? "Opcional: quais válvulas foram manobradas, posição final (aberta/fechada), motivo" : "Indique o nº do item e o que foi encontrado em cada NÃO / NC";
+  if (S.modo && !simples){
+    $("#sub-lbl").textContent = S.modo==="IN" ? "Tipo de inspeção" : "Tipo de equipamento";
+    for (const [k,n] of MODES[S.modo].subs){ const b=el("button",{type:"button",class:"chip","aria-pressed":String(S.sub===k),text:n}); b.onclick=()=>{ S.sub=S.sub===k?"":k; changed(); }; sw.append(b); }
+  }
+}
+function readInput(key, lbl, unit, kind, req){
+  if (kind==="nivel"){
+    return el("div",{class:"f","data-k":"rd-"+key}, lbl, chipGroup(["Baixo","Médio","Alto"], S.rd[key], v=>{S.rd[key]=v; changed();}));
+  }
+  if (kind==="neg"){
+    // pressão de vácuo: digita só o número, o app grava sempre negativo (o teclado do celular nem sempre tem o sinal de menos)
+    const cur=S.rd[key]; const mag = cur===undefined||cur===null||cur==="" ? "" : String(Math.abs(parseFloat(String(cur).replace(",","."))));
+    const i=el("input",{type:"number",inputmode:"decimal",step:"any",min:"0",placeholder:req?"obrigatório":"0",value:mag,"aria-label":lbl});
+    i.oninput=()=>{ const v=String(i.value).trim().replace(",",".").replace(/^-/,""); S.rd[key]= v==="" ? "" : "-"+v; changed(false); };
+    return el("label",{class:"f","data-k":"rd-"+key}, lbl, el("div",{class:"unit"}, el("b",{text:"−",style:"font-size:22px;line-height:1;color:var(--fg);min-width:14px;text-align:center"}), i, el("span",{text:unit||""})));
+  }
+  const i=el("input",{type:"number",inputmode:kind==="int"?"numeric":"decimal",step:"any",placeholder:req?"obrigatório":"0",value:S.rd[key]??""});
+  i.oninput=()=>{ S.rd[key]=i.value; changed(false); };
+  return el("label",{class:"f","data-k":"rd-"+key}, lbl, el("div",{class:"unit"}, i, el("span",{text:unit||""})));
+}
+function renderSecs(){
+  const w=$("#secs"); w.replaceChildren();
+  const m=MODES[S.modo]; let n=0;
+  for (const [key,sec] of activeSecs()){
+    n++;
+    const body=el("div",{class:"body"});
+    for (const [num,lbl,sub] of sec.it){ const cur=(S.it[num]||{}).v; body.append(rowEl(num,lbl,sub||"", chipGroup(m.opts, cur, v=>{ S.it[num]={v}; changed(); }, condCls))); }
+    if (sec.rd) body.append(el("div",{class:"reads"+(sec.rdLista?" lista":"")}, ...sec.rd.map(r=>readInput(...r))));
+    if (sec.sub){
+      const ck=el("div",{class:"checks",style:"padding:6px 0 4px"});
+      for (const s of sec.sub){ const c=el("input",{type:"checkbox"}); c.checked=S.troca.includes(s); c.onchange=()=>{ S.troca=c.checked?[...S.troca,s]:S.troca.filter(x=>x!==s); changed(false); }; ck.append(el("label",{class:"tick"},c,s)); }
+      body.append(el("div",{class:"f",style:"padding-top:8px"},"Substituído"), ck);
+    }
+    w.append(el("div",{class:"card "+sec.c}, el("h2",{class:"sec"}, el("span",{class:"n",text:String(n)}), sec.t, el("small",{text:sec.s||""})),
+      el("div",{class:"body",style:"padding:10px 12px 0"}, el("div",{style:"font-size:13.5px;color:var(--muted)",text:`Marque uma opção por item. Todo ${m.bad} deve ser descrito em Observações.`})),
+      body));
+  }
+  if (S.modo && S.modo!=="MV" && !S.sub) w.append(el("div",{class:"empty-state"}, el("b",{text: S.modo==="IN"?"Marque o tipo de inspeção":"Marque o tipo de equipamento"}), S.modo==="IN"?"Casa de bombas ou elevatória: os itens dessa seção aparecem aqui, junto com os itens gerais.":"Motobomba, quadro, reservatório ou elevatória: os itens daquela seção do checklist aparecem aqui."));
+  if (S.modo==="IN" && !S.sub) {} // itens gerais já desenhados acima
+  $("#obs-n").textContent=String(n+1);
+}
+function renderPicked(){
+  const p=$("#picked"); p.replaceChildren();
+  const o=MPBY[S.mp];
+  if (o){
+    p.hidden=false;
+    p.append(el("b",{class:"mono",text:o.mp}), ` · ${o.tag} · ${o.local}`, el("div",{text:o.desc}));
+    if (!o.sub) p.append(el("div",{class:"warnline"}, el("b",{text:"Equipamento sem seção própria no checklist. "}), `${o.tipo.trim()}: marque abaixo a seção que mais se aproxima e registre os detalhes em Observações.`));
+    if (o.cond) p.append(el("div",{class:"warnline"}, el("b",{text:"Condição no plano: "}), o.cond));
+  } else if (S.mp && $("#mp-list").hidden){ p.hidden=false; p.textContent="Código fora do plano 52S. Confira antes de concluir."; }
+  else p.hidden=true;
+}
+const allSrcs = () => [...(editing?editing.fotos:[]).map(f=>({id:f.id,nome:f.nome})), ...photos.map(p=>p.url)];
+function stampFor(st){
+  st=st||{mode:"check"};
+  if (st.mode==="none") return "";
+  if (st.mode==="custom") return (st.data&&st.hora) ? `${fmtD(st.data)} ${st.hora}` : "";
+  return stampText();
+}
+function stampBtn(label, onClick, disabled, title){
+  return el("button",{type:"button",class:"stbtn",disabled:disabled?"":null,title:title||"","aria-label":"Data e hora da foto: "+label,onclick:onClick}, "🕒 ", label);
+}
+function renderPhotos(){
+  salvarFotosRascunho();
+  const w=$("#photos"); w.replaceChildren();
+  const ex = editing ? editing.fotos : [];
+  ex.forEach((f,i)=>{ const b=el("button",{type:"button","aria-label":"Remover foto",text:"×"}); b.onclick=()=>{ editing.fotos.splice(i,1); renderPhotos(); progress(); };
+    const img=el("img",{alt:"Foto "+(i+1),style:"cursor:zoom-in",onclick:()=>openViewer(allSrcs(),i,"")}); fotoUrl(f.id).then(u=>{ img.src=u; }).catch(()=>{});
+    const pode=!!f.origId;
+    const lbl = pode ? (stampFor(f.st)||"sem data/hora") : "já gravada";
+    const mudou = pode && stampFor(f.st)!==(f.quando||"");
+    w.append(el("div",{class:"phw"}, el("div",{class:"ph"}, img, el("span",{class:"stamp",text: mudou?"será refeita":"já enviada"}), b),
+      stampBtn(lbl, ()=>openStamp(f), !pode, pode?"":"Foto enviada antes desta versão: a data/hora já está gravada na imagem e não pode ser alterada.")));
+  });
+  photos.forEach((p,i)=>{ const b=el("button",{type:"button","aria-label":"Remover foto",text:"×"}); b.onclick=()=>{ URL.revokeObjectURL(p.url); photos.splice(i,1); renderPhotos(); progress(); };
+    const s=stampFor(p.st);
+    w.append(el("div",{class:"phw"}, el("div",{class:"ph"}, el("img",{src:p.url,alt:"Foto nova "+(i+1),style:"cursor:zoom-in",onclick:()=>openViewer(allSrcs(),ex.length+i,"")}), s?el("span",{class:"stamp",text:s}):null, b),
+      stampBtn(s||"sem data/hora", ()=>openStamp(p)))); });
+  for (let i=ex.length+photos.length;i<5;i++) w.append(el("div",{class:"phw"}, el("div",{class:"ph empty",text:"foto "+(i+1)})));
+  const full = ex.length+photos.length>=5;
+  $("#cam").disabled=full; $("#gal").disabled=full;
+}
+/* ---------- data/hora de cada foto ---------- */
+let stTarget=null;
+function openStamp(target){
+  stTarget=target; const st=target.st||{mode:"check"};
+  $("#st-check-lbl").textContent = stampText() ? `Data e hora do check (${stampText()})` : "Data e hora do check";
+  for (const r of document.querySelectorAll('input[name="stm"]')) r.checked = r.value===(st.mode||"check");
+  $("#st-data").value = st.data || S.data || ""; $("#st-hora").value = st.hora || S.hi || "";
+  syncStamp(); $("#stdlg").showModal();
+}
+function syncStamp(){ const m=(document.querySelector('input[name="stm"]:checked')||{}).value; $("#st-custom").hidden = m!=="custom"; }
+document.querySelectorAll('input[name="stm"]').forEach(r=>r.addEventListener("change",syncStamp));
+$("#st-cancel").onclick=()=>$("#stdlg").close();
+$("#st-ok").onclick=()=>{
+  const m=(document.querySelector('input[name="stm"]:checked')||{}).value||"check";
+  const st={mode:m};
+  if (m==="custom"){ st.data=$("#st-data").value; st.hora=$("#st-hora").value; if(!st.data||!st.hora){ toast("Informe a data e a hora da foto."); return; } }
+  if (stTarget) stTarget.st=st;
+  $("#stdlg").close(); renderPhotos();
+};
+function renderForm(){ renderModes(); renderSecs(); }
+function renderAll(){ renderForm(); renderPicked(); renderPhotos();
+  $("#mp").value=S.mp; $("#os").value=S.os; $("#data").value=S.data; $("#hi").value=S.hi; $("#hf").value=S.hf; fillResp();
+   $("#obs").value=S.obs; progress(); }
+function changed(full=true){ if(full){ const y=scrollY; renderForm(); scrollTo(0,y);} saveDraft(); progress(); }
+
+/* ---------- validation ---------- */
+function ncList(r){
+  const m=MODES[r.modo]; if(!m) return [];
+  const out=[];
+  for (const [,sec] of activeSecs(r)) for (const [num,lbl] of sec.it) if(((r.it||{})[num]||{}).v===m.bad) out.push(`${num} ${lbl}`);
+  return out;
+}
+function problems(){
+  const p=[];
+  const simples = S.modo==="MV";
+  if(!S.mp && !simples) p.push(["mp","Informe o local / ativo"]);
+  if(!S.modo) p.push(["modo","Escolha o tipo de checklist"]);
+  else if(!S.sub && !simples) p.push(["sub", S.modo==="IN"?"Marque o tipo de inspeção":"Marque o tipo de equipamento"]);
+  if(!S.os) p.push(["os","Informe o nº da OS"]);
+  if(!S.data) p.push(["data","Informe a data"]);
+  if(!S.hi) p.push(["hi","Informe a hora de início"]);
+  if(S.modo==="PV" && !S.hf) p.push(["hf","Informe a hora de término"]);
+  if(!S.resp.trim()) p.push(["resp","Informe o responsável"]);
+  for (const [,sec] of activeSecs()) for (const [num,lbl] of sec.it) if(!(S.it[num]||{}).v) p.push([num,`Item ${num}: ${lbl}`]);
+  for (const [,sec] of activeSecs()) for (const [k,lbl,,,req] of (sec.rd||[])) if(req && (S.rd[k]===undefined||S.rd[k]===null||String(S.rd[k]).trim()==="")) p.push(["rd-"+k,`Leitura: ${lbl}`]);
+  if(ncList(S).length && !S.obs.trim()) p.push(["obs",`Descreva em Observações os itens com ${MODES[S.modo].bad}`]);
+  const nf=(editing?editing.fotos.length:0)+photos.length; if(nf<1) p.push(["photos","Inclua pelo menos 1 foto"]);
+  return p;
+}
+function totalReq(){ if (S.modo==="MV") return 5; let t=7+(S.modo==="PV"?1:0); for (const [,sec] of activeSecs()) t+=sec.it.length+(sec.rd||[]).filter(r=>r[4]).length; return t+1; }
+function progress(){
+  const t=totalReq(), miss=problems().filter(x=>x[0]!=="obs").length, done=Math.max(0,t-miss), n=ncList(S).length;
+  $("#prog-t").textContent = (S.mp || S.modo==="MV") ? `${done} de ${t} campos preenchidos`+(n?` · ${n} com ${MODES[S.modo].bad}`:"") : "Escolha o local / ativo";
+  $("#prog-i").style.width=(t?done/t*100:0)+"%";
+}
+
+/* ---------- log text for Maximo ---------- */
+function logText(r){
+  const m=MODES[r.modo]; const L=[];
+  const mark=v=>m.opts.map(o=>`(${o===v?"X":" "}) ${o}`).join("  ");
+  if (r.modo==="MV"){
+    L.push("REGISTRO DE MANOBRA DE VÁLVULAS – ÁGUA E ESGOTO");
+    L.push(`Nº da OS: ${r.os}`);
+    if (r.mp) L.push(`Local / válvula: ${r.mp}${r.tag?" – "+r.tag:""}${r.local?" – "+r.local:""}`);
+    L.push(`Data: ${fmtD(r.data)}   Hora: ${r.hi||"-"}`);
+    L.push(`Responsável: ${r.resp}${r.respCod?` (mão de obra ${r.respCod})`:""}`);
+    if (r.obs){ L.push(""); L.push("OBSERVAÇÕES"); L.push(r.obs); }
+    L.push(`Fotos da manobra: ${(r.fotos||[]).length}`);
+    return L.join("\n");
+  }
+  L.push(r.modo==="IN"?"CHECKLIST DE INSPEÇÃO DE CAMPO – ÁGUA E ESGOTO":"CHECKLIST DE MANUTENÇÃO PREVENTIVA – ÁGUA E ESGOTO");
+  L.push(`Nº da OS: ${r.os}`); L.push(`Local / ativo: ${r.mp}${r.tag?" – "+r.tag:""}${r.local?" – "+r.local:""}`);
+  if (r.ativo && r.ativo!==r.mp) L.push(`Ativo: ${r.ativo}`);
+  L.push(`Tipo: ${(m.subs.find(s=>s[0]===r.sub)||[,""])[1]}`);
+  L.push(`Data: ${fmtD(r.data)}   Hora: ${r.hi||"-"}${r.hf?" às "+r.hf:""}`);
+  L.push(`Responsável: ${r.resp}${r.respCod?` (mão de obra ${r.respCod})`:""}`);
+  let n=0;
+  for (const [,sec] of activeSecs(r)){
+    n++; L.push(""); L.push(`${n}. ${sec.t.toUpperCase()}`);
+    for (const [num,lbl] of sec.it) L.push(`${num} - ${lbl}: ${mark(((r.it||{})[num]||{}).v)}`);
+    if (sec.rd){ const parts=sec.rd.map(([k,lbl,u])=>`${lbl}: ${(r.rd||{})[k]||"-"}${u&&(r.rd||{})[k]?" "+u:""}`); L.push("Leituras: "+parts.join(" | ")); }
+    if (sec.sub) L.push("Substituído: "+((r.troca||[]).length?r.troca.join(", "):"nada"));
+  }
+  L.push(""); L.push(`${n+1}. OBSERVAÇÕES / PENDÊNCIAS`);
+  const nc=ncList(r); L.push(nc.length?(`Itens ${m.bad}: `+nc.join("; ")):"Sem pendências.");
+  if (r.obs) L.push(r.obs);
+  L.push(`Fotos: ${(r.fotos||[]).length}`);
+  return L.join("\n");
+}
+
+/* ---------- autocomplete ---------- */
+let acSel=-1, acRes=[];
+function acRender(){
+  const ul=$("#mp-list"), q=norm($("#mp").value).trim();
+  if(!q){ ul.hidden=true; $("#mp").setAttribute("aria-expanded","false"); return; }
+  const parts=q.split(/\s+/);
+  acRes=MPS.filter(o=>parts.every(p=>o.k.includes(p))).sort((a,b)=>(b.mp.startsWith(q)||b.ativo.startsWith(q)?1:0)-(a.mp.startsWith(q)||a.ativo.startsWith(q)?1:0)).slice(0,30);
+  ul.replaceChildren(...acRes.map((o,i)=>{ const li=el("li",{role:"option",id:"opt-"+i,"aria-selected":String(i===acSel)}, el("b",{text:o.mp}), " ", el("span",{class:"mode-pill"+(o.serv==="PV"?" pv":""),text:o.serv==="IN"?"IN":"MP",style:"display:inline"}), el("span",{text:`${o.tag} · ${o.local}`}), el("span",{text:o.desc})); li.onmousedown=e=>{e.preventDefault(); acPick(o);}; return li; }));
+  if(!acRes.length) ul.replaceChildren(el("li",{"aria-disabled":"true"}, el("span",{text:"Nada no plano 52S com esse texto. O código digitado será usado como está."})));
+  ul.hidden=false; $("#mp").setAttribute("aria-expanded","true");
+}
+function acPick(o){
+  const modo = S.modo==="MV" ? "MV" : o.sub==="EV" ? "IN" : o.serv;
+  const keep = S.modo===modo && S.sub===o.sub;
+  S.mp=o.mp; S.ativo=o.ativo; S.tag=o.tag; S.local=o.local; S.desc=o.desc;
+  if(!keep && modo!=="MV"){ S.modo=modo; S.sub=o.sub; S.it={}; S.rd={}; S.troca=[]; }
+  $("#mp").value=o.mp; $("#mp-list").hidden=true; acSel=-1; renderPicked(); changed();
+}
+$("#mp").addEventListener("input",()=>{ S.mp=$("#mp").value.trim().toUpperCase(); S.ativo=""; S.tag=""; S.local=""; S.desc=""; acSel=-1; acRender(); renderPicked(); saveDraft(); progress(); });
+$("#mp").addEventListener("keydown",e=>{ if($("#mp-list").hidden) return;
+  if(e.key==="ArrowDown"){acSel=Math.min(acSel+1,acRes.length-1); acRender(); e.preventDefault();}
+  else if(e.key==="ArrowUp"){acSel=Math.max(acSel-1,0); acRender(); e.preventDefault();}
+  else if(e.key==="Enter"&&acSel>=0){acPick(acRes[acSel]); e.preventDefault();}
+  else if(e.key==="Escape"){$("#mp-list").hidden=true;} });
+$("#mp").addEventListener("blur",()=>setTimeout(()=>{ $("#mp-list").hidden=true; const o=MPBY[S.mp]; if(o && !S.tag) acPick(o); renderPicked(); },150));
+for (const [id,key] of [["os","os"],["data","data"],["hi","hi"],["hf","hf"],["resp","resp"],["obs","obs"]])
+  $("#"+id).addEventListener("input",e=>{ S[key]= key==="obs"||key==="resp" ? e.target.value : e.target.value.trim(); if((key==="data"||key==="hi")&&(photos.length||editing)) renderPhotos(); saveDraft(); progress(); });
+$("#frm").addEventListener("submit",e=>e.preventDefault());
+
+/* ---------- photos ---------- */
+function addFiles(files){
+  const room=5-((editing?editing.fotos.length:0)+photos.length);
+  const list=[...files].filter(f=>f.type.startsWith("image/")).slice(0,Math.max(0,room));
+  for (const f of list) photos.push({file:f,url:URL.createObjectURL(f),st:{mode:"check"}});
+  if (files.length>list.length) toast("Limite de 5 fotos por checklist.");
+  renderPhotos(); progress();
+}
+$("#cam").addEventListener("change",e=>{addFiles(e.target.files); e.target.value="";});
+$("#gal").addEventListener("change",e=>{addFiles(e.target.files); e.target.value="";});
+const stampText = () => [fmtD(S.data), S.hi].filter(Boolean).join(" ");
+const brToIso = s => { const m=/^(\d{2})\/(\d{2})\/(\d{4})/.exec(s||""); return m?`${m[3]}-${m[2]}-${m[1]}`:""; };
+function dataUrlToBlob(u){ const [h,b64]=u.split(","); const mime=(/data:([^;]+)/.exec(h)||[,"image/jpeg"])[1]; const bin=atob(b64); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type:mime}); }
+function drawStamp(ctx,w,h,txt){
+  if(!txt) return;
+  const fs=Math.max(18,Math.round(Math.min(w,h)*0.045)), pad=Math.round(fs*0.45);
+  ctx.font=`600 ${fs}px "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace`;
+  const tw=ctx.measureText(txt).width, bw=tw+pad*2, bh=fs+pad*2, x=w-bw-pad, y=h-bh-pad;
+  ctx.fillStyle="rgba(0,0,0,.6)"; ctx.fillRect(x,y,bw,bh);
+  ctx.fillStyle="#fff"; ctx.textBaseline="middle"; ctx.fillText(txt,x+pad,y+bh/2);
+}
+function shrink(file, stamp){
+  return new Promise((res,rej)=>{ const img=new Image(), u=URL.createObjectURL(file);
+    img.onload=()=>{ const M=1600; let w=img.width,h=img.height; const s=Math.min(1,M/Math.max(w,h)); w=Math.round(w*s); h=Math.round(h*s);
+      const c=document.createElement("canvas"); c.width=w; c.height=h; const ctx=c.getContext("2d"); ctx.drawImage(img,0,0,w,h); drawStamp(ctx,w,h,stamp); URL.revokeObjectURL(u);
+      res(c.toDataURL("image/jpeg",0.8)); };
+    img.onerror=()=>{ URL.revokeObjectURL(u); rej(new Error("imagem ilegível")); }; img.src=u; });
+}
+
+/* ---------- guardado no celular (IndexedDB): fila de envio e fotos do rascunho ---------- */
+const IDB={ db:null,
+  open(){ if(this.db) return Promise.resolve(this.db); return new Promise((res,rej)=>{ try{ const r=indexedDB.open("checklist-agua-esgoto",1);
+    r.onupgradeneeded=()=>{ const d=r.result; if(!d.objectStoreNames.contains("fotos")) d.createObjectStore("fotos"); if(!d.objectStoreNames.contains("fila")) d.createObjectStore("fila",{keyPath:"qid"}); };
+    r.onsuccess=()=>{ this.db=r.result; res(this.db); }; r.onerror=()=>rej(r.error); }catch(e){ rej(e); } }); },
+  async run(store,mode,fn){ const db=await this.open(); return new Promise((res,rej)=>{ const t=db.transaction(store,mode); const q=fn(t.objectStore(store)); t.oncomplete=()=>res(q&&q.result); t.onerror=()=>rej(t.error); t.onabort=()=>rej(t.error||new Error("cheio")); }); }
+};
+const FILA={
+  put:item=>IDB.run("fila","readwrite",st=>st.put(item)),
+  del:qid=>IDB.run("fila","readwrite",st=>st.delete(qid)),
+  async all(){ try{ return ((await IDB.run("fila","readonly",st=>st.getAll()))||[]).sort((a,b)=>a.ts-b.ts); }catch(e){ return []; } }
+};
+const novoId=()=> (crypto.randomUUID ? crypto.randomUUID() : (Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,12)));
+/* fotos do check em andamento: ficam guardadas mesmo se o app for fechado */
+let fotosTimer=0, fotosProntas=false;
+function salvarFotosRascunho(){ if(editing || !fotosProntas) return; clearTimeout(fotosTimer); fotosTimer=setTimeout(()=>{
+  IDB.run("fotos","readwrite",st=>st.put(photos.map(p=>({file:p.file, st:p.st||{mode:"check"}})),"rascunho")).catch(()=>{}); },300); }
+async function restaurarFotos(){
+  if(editing || photos.length){ fotosProntas=true; return; }
+  try{ const L=await IDB.run("fotos","readonly",st=>st.get("rascunho")); if(!Array.isArray(L)||!L.length) return;
+    for(const x of L.slice(0,5)) if(x && x.file) photos.push({file:x.file, url:URL.createObjectURL(x.file), st:x.st||{mode:"check"}});
+    fotosProntas=true; renderPhotos(); progress(); }catch(e){} finally{ fotosProntas=true; }
+}
+let PEND=[];
+const pendRec=x=>Object.assign({}, x.rec, {pend:true, id:"fila-"+x.qid, criadoEm:new Date(x.ts).toISOString(), fotos:(x.fotos||[]).map((f,i)=>({nome:"foto "+(i+1)})), erroFila:x.erro||""});
+let filaRodando=false, filaErro="";
+async function atualizarBanner(){
+  const L=await FILA.all(); PEND=L.map(pendRec); const bn=$("#fila");
+  mesclarPend();
+  if(!L.length){ bn.hidden=true; return; }
+  bn.hidden=false;
+  $("#fila-t").textContent = filaRodando ? `Enviando ${L.length} checklist(s) guardado(s)…` : `${L.length} checklist(s) guardado(s) no celular aguardando envio`;
+  $("#fila-s").textContent = filaErro ? `Última tentativa: ${filaErro}. Nova tentativa automática quando a internet voltar.` : "São enviados sozinhos quando houver internet, com o app aberto. Não desinstale o app nem limpe os dados do navegador.";
+  $("#fila-lista").replaceChildren(...L.map(x=>el("li",{text:`${MODES[x.rec.modo]?MODES[x.rec.modo].nome:""} · OS ${x.rec.os} · ${x.rec.mp||x.rec.local||""} · ${fmtD(x.rec.data)} ${x.rec.hi||""}${x.erro?" · erro: "+x.erro:""}`})));
+  $("#fila-btn").disabled=filaRodando;
+}
+async function processarFila(){
+  if(filaRodando) return; const L=await FILA.all(); if(!L.length){ atualizarBanner(); return; }
+  if(navigator.onLine===false){ filaErro="sem internet"; atualizarBanner(); return; }
+  filaRodando=true; filaErro=""; atualizarBanner(); let ok=0;
+  for(const x of L){
+    try{ await srv("salvarCheck", x.rec, x.fotos); await FILA.del(x.qid); ok++; }
+    catch(e){ const m=(e&&e.message)||String(e);
+      if(m==="offline"){ filaErro="sem conexão com o servidor"; break; }
+      x.erro=m; try{ await FILA.put(x); }catch(_){} filaErro="um checklist foi recusado pelo servidor (veja a lista)"; }
+  }
+  filaRodando=false; await atualizarBanner();
+  if(ok){ toast(`${ok} checklist(s) guardado(s) enviado(s).`); carregar(); }
+}
+addEventListener("online",()=>setTimeout(processarFila,2500));
+setInterval(()=>{ if(PEND.length && navigator.onLine!==false) processarFila(); },60000);
+
+/* ---------- servidor (Google Apps Script) ---------- */
+function srv(fn, ...args){
+  return new Promise((res,rej)=>{
+    if (!(window.google && google.script && google.script.run)) { rej(new Error("offline")); return; }
+    google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args);
+  });
+}
+const RESP_KEY="chk-ae-resp-v1", MO_KEY="chk-ae-mo-v1";
+let MO=[];
+function fillResp(){
+  const s=$("#resp"); const cur=S.resp;
+  const opts=[el("option",{value:"",text: MO.length?"Selecione o responsável":"Carregando a mão de obra…"})];
+  const cats=[...new Set(MO.map(m=>m.cat||"Outros"))];
+  for (const c of cats){ const g=el("optgroup",{label:c}); for (const m of MO.filter(x=>(x.cat||"Outros")===c)) g.append(el("option",{value:m.nome,text:m.nome+(m.cod?` · ${m.cod}`:"")})); opts.push(g); }
+  if (cur && !MO.some(m=>m.nome===cur)) opts.push(el("option",{value:cur,text:cur+" (fora da lista)"}));
+  s.replaceChildren(...opts); s.value=cur||"";
+}
+async function carregarMO(){
+  try{ const c=JSON.parse(localStorage.getItem(MO_KEY)||"null"); if(Array.isArray(c)&&c.length){ MO=c; fillResp(); } }catch(e){}
+  try{ MO=await srv("listarResponsaveis"); try{ localStorage.setItem(MO_KEY,JSON.stringify(MO)); }catch(e){} fillResp(); }
+  catch(e){ if(!MO.length){ $("#resp").replaceChildren(el("option",{value:"",text:"Lista indisponível. Toque em Atualizar e tente de novo."})); } }
+}
+function boot(){
+  try{ const r=localStorage.getItem(RESP_KEY); if(r && !S.resp){ S.resp=r; progress(); } }catch(e){}
+  fillResp(); carregarMO(); carregar();
+}
+function capNote(h){ const n=$("#cap-note"); n.innerHTML=h; n.hidden=false; }
+
+/* ---------- send ---------- */
+let sending=false;
+$("#btn-send").addEventListener("click", async ()=>{
+  if (sending) return;
+  const p=problems(), box=$("#errs");
+  document.querySelectorAll(".row.err").forEach(r=>r.classList.remove("err"));
+  if (p.length){
+    box.hidden=false; box.replaceChildren(el("b",{text:`Faltam ${p.length} informação(ões) para concluir:`}), el("ul",{class:"ncl"}, ...p.slice(0,12).map(x=>el("li",{text:x[1],style:"color:var(--fg)"}))), ...(p.length>12?[el("div",{text:`… e mais ${p.length-12}.`})]:[]));
+    for (const [k] of p){ const r=document.querySelector(`.row[data-k="${k}"]`); if(r) r.classList.add("err"); }
+    const first=document.querySelector(`[data-k="${p[0][0]}"]`); (first||box).scrollIntoView({behavior:"smooth",block:"center"});
+    return;
+  }
+  box.hidden=true;
+  if (editing && navigator.onLine===false){ toast("Sem internet: a edição de um registro precisa de conexão. Tente de novo quando conectar."); return; }
+  sending=true; const btn=$("#btn-send"); btn.disabled=true;
+  try{
+    const urls=[];
+    for (let i=0;i<photos.length;i++){ btn.textContent=`Preparando foto ${i+1}/${photos.length}…`; const st=photos[i].st||{mode:"check"}, q=stampFor(st);
+      urls.push({url: await shrink(photos[i].file, q), orig: await shrink(photos[i].file, ""), quando:q, stamp:st}); }
+    const manter=[];
+    if (editing) for (let i=0;i<editing.fotos.length;i++){ const f=editing.fotos[i]; const m={id:f.id, origId:f.origId||"", quando:f.quando||"", stamp:f.st||f.stamp||null};
+      if (f.origId){ const q=stampFor(f.st); if (q!==(f.quando||"")){ btn.textContent=`Refazendo data/hora da foto ${i+1}…`; m.url=await shrink(dataUrlToBlob(await fotoUrl(f.origId)), q); m.quando=q; m.stamp=f.st; } }
+      manter.push(m); }
+    btn.textContent=`Enviando ${photos.length} foto(s)…`;
+    const rec=JSON.parse(JSON.stringify(S));
+    const keepIt={}; for (const [,sec] of activeSecs(S)) for (const [num] of sec.it) if(S.it[num]) keepIt[num]=S.it[num]; rec.it=keepIt;
+    rec.respCod=((MO.find(m=>m.nome===S.resp)||{}).cod)||""; rec.nc=ncList(S); rec.temNC=rec.nc.length>0; rec.semana=weekOf(S.data); rec.subNome=subName(S);
+    rec.fotos=new Array((editing?editing.fotos.length:0)+urls.length).fill({}); rec.log=logText(rec);
+    delete rec.fotos;
+    const wasEdit=!!editing;
+    if (!wasEdit){ rec.cid = rec.cid || novoId(); rec.app = "instalado"; }
+    let r, guardado=false;
+    if (wasEdit) r = await srv("atualizarCheck", editing.id, rec, urls, manter, editing.senha, editing.editor);
+    else {
+      try{ if(navigator.onLine===false) throw new Error("offline"); btn.textContent=`Enviando ${photos.length} foto(s)…`; r = await srv("salvarCheck", rec, urls); }
+      catch(e){ if(!(e && e.message==="offline")) throw e;
+        btn.textContent="Guardando no celular…";
+        try{ await FILA.put({qid:rec.cid, ts:Date.now(), rec, fotos:urls}); }
+        catch(e2){ throw new Error("Sem internet e não foi possível guardar no celular (memória cheia?). Não feche o app e tente Concluir de novo."); }
+        guardado=true; r={fotos:urls};
+      }
+    }
+    try{ localStorage.setItem(RESP_KEY, S.resp); }catch(e){}
+    const resp=S.resp; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; try{localStorage.removeItem(DRAFT);}catch(e){}
+    $("#btn-clear").textContent="Limpar"; renderAll(); scrollTo(0,0);
+    IDB.run("fotos","readwrite",st=>st.delete("rascunho")).catch(()=>{});
+    if (guardado){ toast("Sem internet: checklist guardado no celular. Ele será enviado sozinho quando conectar. Pode fazer o próximo."); await atualizarBanner(); go("sem"); }
+    else { toast(wasEdit ? `Check atualizado. ${r.fotos.length} foto(s) no Drive.` : `Checklist concluído. ${r.fotos.length} foto(s) salva(s) no Drive.`);
+      go(wasEdit?"reg":"sem"); carregar(); }
+  }catch(e){
+    const msg = e && e.message ? e.message : String(e);
+    if (/senha/i.test(msg)) esquecerSenha();
+    toast(msg==="offline" ? "Sem conexão com o servidor. Tente de novo quando houver internet." :
+          /senha|editando|Registro não encontrado|Limite/i.test(msg) ? msg :
+          /obrigatórios|foto/i.test(msg) ? msg : "Não foi possível enviar. Verifique a internet e tente de novo; o preenchimento continua salvo neste aparelho.");
+  }finally{ sending=false; btn.disabled=false; btn.textContent=editing?"Salvar alterações":"Concluir"; }
+});
+let clearArm=false;
+$("#btn-clear").addEventListener("click",()=>{
+  if(!clearArm){ clearArm=true; $("#btn-clear").textContent="Confirmar"; setTimeout(()=>{ clearArm=false; $("#btn-clear").textContent=editing?"Cancelar":"Limpar"; },3000); return; }
+  clearArm=false; const resp=S.resp; const wasEdit=!!editing, wasMV=S.modo==="MV"; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; if(wasMV && !wasEdit) S.modo="MV"; try{localStorage.removeItem(DRAFT);}catch(e){}
+  $("#btn-clear").textContent="Limpar"; $("#btn-send").textContent="Concluir"; if(wasEdit){ toast("Edição cancelada. O registro não foi alterado."); go("reg"); } $("#errs").hidden=true; renderAll(); scrollTo(0,0);
+});
+function startFromPlan(o, date){
+  if ((S.mp && S.mp!==o.mp) || editing){ if(!confirmSwitch()) return; }
+  const resp=S.resp;
+  if (S.mp!==o.mp || editing){ editing=null; $("#btn-send").textContent="Concluir"; $("#btn-clear").textContent="Limpar"; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; S=blank(); S.resp=resp; }
+  if (date) S.data=date;
+  acPick(o); renderAll();
+  go("nova"); scrollTo(0,0);
+}
+let switchArmed=0;
+function confirmSwitch(){ if (Date.now()-switchArmed<4000) return true; switchArmed=Date.now(); toast("Há um checklist em andamento. Toque de novo em Fazer para descartá-lo e começar este."); return false; }
+
+/* ---------- records ---------- */
+let RECS=[], SRV=[], loaded=false, loading=false;
+function mesclarPend(){ const vistos=new Set(SRV.map(r=>r.cid).filter(Boolean)); RECS=[...PEND.filter(p=>!vistos.has(p.cid)), ...SRV]; if(typeof renderList==="function"){ renderList(); renderWeek(); } }
+function setEmpty(t,s){ const e=$("#empty"); e.hidden=false; e.replaceChildren(el("b",{text:t}), s); }
+async function carregar(){
+  if (loading) return; loading=true;
+  const rb=$("#btn-reload"); if(rb){ rb.disabled=true; rb.textContent="Atualizando…"; }
+  try{
+    SRV = await srv("listarRegistros");
+    SRV.sort((a,b)=>String(b.criadoEm||"").localeCompare(String(a.criadoEm||"")));
+    loaded=true; mesclarPend();
+  }catch(e){
+    if(PEND.length){ loaded=true; mesclarPend(); }
+    else setEmpty("Não foi possível ler os registros", (e&&e.message)==="offline" ? "Sem internet. Os registros aparecem aqui depois que o app conectar uma vez." : "Verifique a internet e toque em Atualizar.");
+    renderWeek();
+  }finally{ loading=false; if(rb){ rb.disabled=false; rb.textContent="Atualizar"; } }
+}
+const who = r => r.resp || "—";
+const subName = r => ((MODES[r.modo]||{subs:[]}).subs.find(s=>s[0]===r.sub)||[,""])[1];
+function renderList(){
+  const q=norm($("#q").value).trim(), fd=$("#fdata").value, fs=$("#fst").value, hoje=today();
+  $("#st-tot").textContent=RECS.length; $("#st-hoje").textContent=RECS.filter(r=>r.data===hoje).length;
+  $("#st-in").textContent=`${RECS.filter(r=>r.modo==="IN").length} · ${RECS.filter(r=>r.modo==="PV").length} · ${RECS.filter(r=>r.modo==="MV").length}`;
+  $("#st-nc").textContent=RECS.filter(r=>r.temNC).length;
+  const L=RECS.filter(r=>{ if(fd && r.data!==fd) return false; if((fs==="IN"||fs==="PV"||fs==="MV") && r.modo!==fs) return false; if(fs==="nc"&&!r.temNC) return false; if(fs==="ok"&&r.temNC) return false;
+    if(q){ const k=norm([r.mp,r.ativo,r.tag,r.local,r.os,who(r)].join(" ")); if(!q.split(/\s+/).every(p=>k.includes(p))) return false; } return true; });
+  $("#list").replaceChildren(...L.slice(0,300).map(r=>{ const b=el("button",{type:"button",class:"rec"+(r.temNC?" nc":"")},
+      el("div",{class:"tg"}, (r.mp|| (r.modo==="MV"?"Manobra":""))+" ", el("span",{class:pillCls(r.modo),text:pillTxt(r.modo)})), el("div",{class:"rt",text:fmtD(r.data)+(r.hi?" "+r.hi:"")}),
+      el("div",{class:"meta",text:`OS ${r.os} · ${subName(r)} · ${r.tag||""} ${r.local?"· "+r.local:""} · ${who(r)}`}),
+      el("div",{class:"meta"}, r.pend?el("span",{class:"pill",style:"background:var(--warn-soft);color:var(--warn)",text:r.erroFila?"recusado: "+r.erroFila:"guardado no celular · aguardando envio"}):null, r.pend?" ":null, r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} ${MODES[r.modo].bad}`}):el("span",{class:"pill ok",text:"sem pendência"}), `  ${(r.fotos||[]).length} foto(s)`));
+    b.onclick=()=>openRec(r); return b; }));
+  if(!loaded) return;
+  if(!RECS.length) setEmpty("Nenhum checklist enviado ainda","Escolha uma atividade na aba Semana, preencha e toque em Concluir: o registro aparece aqui para toda a equipe.");
+  else if(!L.length) setEmpty("Nenhum registro com esses filtros","Limpe a busca, a data ou a situação para ver os demais.");
+  else $("#empty").hidden=true;
+}
+["#q","#fdata","#fst"].forEach(s=>$(s).addEventListener("input",renderList));
+
+/* fotos do Drive: carregadas sob demanda e guardadas na memória */
+const FOTO_CACHE={};
+function fotoUrl(id){ if(!FOTO_CACHE[id]) FOTO_CACHE[id]=srv("abrirFoto",id).catch(e=>{ delete FOTO_CACHE[id]; throw e; }); return FOTO_CACHE[id]; }
+
+function openRec(r){
+  if(r.pend){ toast("Este checklist está guardado no celular aguardando internet. Depois de enviado ele abre aqui normalmente."); return; }
+  $("#d-tag").textContent=r.mp || (r.modo==="MV"?"Manobra de válvulas":"");
+  const m=MODES[r.modo];
+  $("#d-pill").replaceChildren(r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} ${m.bad}`}):el("span",{class:"pill ok",text:"sem pendência"}));
+  const txt=logText(r), body=$("#d-body"); body.replaceChildren();
+  body.append(el("dl",{class:"kv"},
+    el("dt",{text:"Checklist"}),el("dd",{text:[m.nome, subName(r)].filter(Boolean).join(" · ")}),
+    el("dt",{text:"OS"}),el("dd",{class:"mono",text:r.os}),
+    el("dt",{text:"Data"}),el("dd",{text:`${fmtD(r.data)} · ${r.hi||"-"}${r.hf?" às "+r.hf:""}`}),
+    el("dt",{text:"Local"}),el("dd",{text:[r.tag,r.local].filter(Boolean).join(" · ")||"—"}),
+    el("dt",{text:"Ativo"}),el("dd",{class:"mono",text:r.ativo||"—"}),
+    el("dt",{text:"Responsável"}),el("dd",{text:who(r)})));
+  if (r.nc&&r.nc.length) body.append(el("div",{}, el("b",{text:`Itens ${m.bad}`}), el("ul",{class:"ncl"},...r.nc.map(x=>el("li",{text:x})))));
+  if (r.obs) body.append(el("div",{}, el("b",{text:"Observações"}), el("div",{style:"white-space:pre-wrap",text:r.obs})));
+  const fotos=r.fotos||[];
+  if (fotos.length){
+    const srcs=fotos.map(f=>({id:f.id,nome:f.nome}));
+    body.append(el("div",{class:"gal"}, ...fotos.map((f,i)=>{
+      const img=el("img",{alt:f.nome||`Foto ${i+1}`});
+      const b=el("button",{type:"button","aria-label":`Ampliar foto ${i+1}`,title:f.nome||"",onclick:()=>openViewer(srcs,i,r.mp)}, img);
+      fotoUrl(f.id).then(u=>{ img.src=u; }).catch(()=>{ b.textContent="foto indisponível"; b.style.fontSize="12px"; });
+      return b; })));
+    const dlAll=el("button",{type:"button",class:"btn sm",text:`⬇ Baixar ${fotos.length>1?"as "+fotos.length+" fotos":"a foto"}`});
+    dlAll.onclick=async()=>{ dlAll.disabled=true;
+      try{ for(let i=0;i<fotos.length;i++){ dlAll.textContent=`Baixando ${i+1} de ${fotos.length}…`; await baixarFoto(fotos[i],i); await new Promise(r=>setTimeout(r,700)); }
+        toast(ehIOS?"No iPhone, se não baixar, abra a foto, toque e segure e escolha Salvar.":`${fotos.length} foto(s) baixada(s).`); }
+      catch(e){ toast("Não foi possível baixar. Tente de novo."); }
+      finally{ dlAll.disabled=false; dlAll.textContent=`⬇ Baixar ${fotos.length>1?"as "+fotos.length+" fotos":"a foto"}`; } };
+    body.append(el("div",{style:"font-size:12.5px;color:var(--muted)",text:"Arquivos no Drive: "+fotos.map(f=>f.nome).join(" · ")}), el("div",{class:"btns"}, dlAll));
+  }
+  const pre=el("pre",{class:"log",text:txt});
+  const copy=el("button",{type:"button",class:"btn dark sm",text:"Copiar texto para o log da OS"});
+  copy.onclick=async()=>{ try{ await navigator.clipboard.writeText(txt); toast("Texto copiado. Cole no log da OS no Maximo."); }catch(e){ const det=pre.parentElement; det.open=true; const s=getSelection(), rg=document.createRange(); rg.selectNodeContents(pre); s.removeAllRanges(); s.addRange(rg); toast("Texto selecionado. Use Copiar do aparelho."); } };
+  const ed=el("button",{type:"button",class:"btn sm",text:"🔒 Editar"}); ed.onclick=()=>pedirSenha(r);
+  body.append(el("div",{class:"btns"}, copy, ed), el("details",{}, el("summary",{text:"Ver texto do log"}), pre));
+  const hist=(r.edicoes&&r.edicoes.length)?r.edicoes:(r.editadoEm?[{em:r.editadoEm,por:r.editadoPor||""}]:[]);
+  if (hist.length) body.append(el("div",{style:"font-size:12.5px;color:var(--muted)",text:"Edições: "+hist.map(h=>new Date(h.em).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"})+(h.por?" por "+h.por:"")).join(" · ")}));
+  if (senhaSalva()) body.append(el("button",{type:"button",class:"btn sm",style:"justify-self:start;font-weight:500",text:"Esquecer a senha deste aparelho",onclick:e=>{ esquecerSenha(); e.target.remove(); toast("Senha removida deste aparelho."); }}));
+  $("#dlg").showModal();
+}
+/* ---------- senha de edição ---------- */
+const PWD_KEY="chk-ae-pwd-v1", EDITOR_KEY="chk-ae-editor-v1";
+const senhaSalva = () => { try{ return localStorage.getItem(PWD_KEY)||""; }catch(e){ return ""; } };
+function esquecerSenha(){ try{ localStorage.removeItem(PWD_KEY); }catch(e){} }
+let pwdRec=null;
+async function pedirSenha(r){
+  const s=senhaSalva(); let ed=""; try{ ed=localStorage.getItem(EDITOR_KEY)||""; }catch(e){}
+  if (s && ed){
+    try{ if (await srv("validarSenha", s)) { startEdit(r, s, ed); return; } esquecerSenha(); }catch(e){ toast(e&&e.message&&!/offline/.test(e.message)?e.message:"Sem conexão para conferir a senha."); return; }
+  }
+  pwdRec=r;
+  const sel=$("#pw-editor"); sel.replaceChildren(el("option",{value:"",text: MO.length?"Selecione quem está editando":"Carregando…"}), ...MO.map(m=>el("option",{value:m.nome,text:m.nome+(m.cod?` · ${m.cod}`:"")})));
+  sel.value = ed && MO.some(m=>m.nome===ed) ? ed : (S.resp && MO.some(m=>m.nome===S.resp) ? S.resp : "");
+  $("#pw-senha").value=""; $("#pw-err").hidden=true; $("#pw-lembrar").checked=true;
+  $("#pwdlg").showModal(); setTimeout(()=>$("#pw-senha").focus(),50);
+}
+$("#pw-cancel").onclick=()=>$("#pwdlg").close();
+$("#pw-form").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const s=$("#pw-senha").value, ed=$("#pw-editor").value, err=$("#pw-err"), b=$("#pw-ok");
+  if(!ed){ err.textContent="Selecione quem está editando."; err.hidden=false; return; }
+  if(!s){ err.textContent="Digite a senha de edição."; err.hidden=false; return; }
+  b.disabled=true; b.textContent="Conferindo…";
+  try{
+    const ok=await srv("validarSenha", s);
+    if(!ok){ err.textContent="Senha incorreta."; err.hidden=false; return; }
+    try{ localStorage.setItem(EDITOR_KEY, ed); if($("#pw-lembrar").checked) localStorage.setItem(PWD_KEY, s); else esquecerSenha(); }catch(x){}
+    $("#pwdlg").close(); startEdit(pwdRec, s, ed);
+  }catch(x){ err.textContent = x&&x.message&&!/offline/.test(x.message) ? x.message : "Sem conexão para conferir a senha."; err.hidden=false; }
+  finally{ b.disabled=false; b.textContent="Entrar"; }
+});
+function startEdit(r, senha, editor){
+  $("#dlg").close();
+  S=Object.assign(blank(), JSON.parse(JSON.stringify(r)));
+  for (const k of ["id","fotos","nc","temNC","criadoEm","editadoEm","semana","subNome","respCod","log"]) delete S[k];
+  editing={id:r.id, senha, editor, fotos:(r.fotos||[]).map(f=>({id:f.id,nome:f.nome,origId:f.origId||"",quando:f.quando||"",stamp:f.stamp||null,
+    st: f.stamp || (f.quando ? {mode:"custom", data:brToIso(f.quando), hora:(f.quando.split(" ")[1]||"")} : {mode:"none"}) }))};
+  photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[];
+  renderAll(); $("#btn-send").textContent="Salvar alterações"; $("#btn-clear").textContent="Cancelar";
+  go("nova"); scrollTo(0,0); toast(`Editando OS ${r.os} como ${editor}. Toque em Salvar alterações para atualizar.`);
+}
+$("#d-close").onclick=()=>$("#dlg").close();
+
+/* ---------- visualizador de fotos ---------- */
+let VW={srcs:[],i:0,cap:""};
+function showViewer(){
+  const n=VW.srcs.length, s=VW.srcs[VW.i], img=$("#v-img");
+  const nome = typeof s==="object" && s.nome ? s.nome : "";
+  $("#v-cap").textContent = nome || `${VW.cap?VW.cap+" · ":""}foto ${VW.i+1} de ${n}`;
+  $("#v-prev").hidden=$("#v-next").hidden=n<2; img.alt=`Foto ${VW.i+1} de ${n}`;
+  $("#v-dl").hidden = !(typeof s==="object" && s.id);
+  if (typeof s==="string") img.src=s;
+  else { img.removeAttribute("src"); const k=VW.i; fotoUrl(s.id).then(u=>{ if(VW.i===k) img.src=u; }).catch(()=>{ $("#v-cap").textContent="Não foi possível abrir a foto."; }); }
+}
+/* ---------- baixar fotos ---------- */
+function nomeArquivo(f,i){ return (f.nome||`foto ${i+1}.jpg`).replace(/[\\/:*?"<>|]/g,"-"); }
+async function baixarFoto(f,i){
+  const u=await fotoUrl(f.id);
+  const url=URL.createObjectURL(dataUrlToBlob(u));
+  const a=el("a",{href:url,download:nomeArquivo(f,i||0),style:"display:none"}); document.body.append(a); a.click();
+  setTimeout(()=>{ a.remove(); URL.revokeObjectURL(url); },4000);
+}
+const ehIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1);
+$("#v-dl").onclick=async()=>{
+  const s=VW.srcs[VW.i], b=$("#v-dl"); b.disabled=true; b.textContent="Baixando…";
+  try{ await baixarFoto(s,VW.i); toast(ehIOS?"Se o download não abrir, toque e segure na foto e escolha Salvar.":"Download iniciado: "+nomeArquivo(s,VW.i)); }
+  catch(e){ toast("Não foi possível baixar a foto. Tente de novo."); }
+  finally{ b.disabled=false; b.textContent="⬇ Baixar foto"; }
+};
+function openViewer(srcs,i,cap){ VW={srcs,i,cap:cap||""}; showViewer(); $("#viewer").showModal(); }
+$("#v-close").onclick=()=>$("#viewer").close();
+$("#v-prev").onclick=()=>{ VW.i=(VW.i-1+VW.srcs.length)%VW.srcs.length; showViewer(); };
+$("#v-next").onclick=()=>{ VW.i=(VW.i+1)%VW.srcs.length; showViewer(); };
+$("#viewer").addEventListener("click",e=>{ if(e.target.id==="viewer"||e.target.classList.contains("vw")) $("#viewer").close(); });
+$("#viewer").addEventListener("keydown",e=>{ if(e.key==="ArrowLeft") $("#v-prev").click(); if(e.key==="ArrowRight") $("#v-next").click(); });
+let tx=null; $("#viewer").addEventListener("touchstart",e=>{tx=e.touches[0].clientX;},{passive:true});
+$("#viewer").addEventListener("touchend",e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>50 && VW.srcs.length>1) (dx<0?$("#v-next"):$("#v-prev")).click(); });
+
+/* ---------- week view ---------- */
+const curWeek = () => Math.min(52, Math.max(1, weekOf(today())));
+let W = curWeek();
+const wkSel=$("#wk-sel");
+for (let w=1; w<=52; w++){ const d=wkStart(w); wkSel.append(el("option",{value:String(w),text:`S${String(w).padStart(2,"0")} · ${fmtD(ymd(d)).slice(0,5)}`})); }
+wkSel.onchange=()=>{ W=+wkSel.value; renderWeek(); };
+$("#wk-prev").onclick=()=>{ if(W>1){W--; renderWeek();} };
+$("#wk-next").onclick=()=>{ if(W<52){W++; renderWeek();} };
+["#w-q","#w-f"].forEach(s=>$(s).addEventListener("input",renderWeek));
+function renderWeek(){
+  wkSel.value=String(W);
+  const a=wkStart(W), b=new Date(a); b.setDate(b.getDate()+6);
+  const A=ymd(a), B=ymd(b), out=weekOf(today())>52;
+  $("#wk-title").replaceChildren(`Semana ${W}`, el("small",{text:`${fmtD(A)} a ${fmtD(B)}`+(W===curWeek()&&!out?" · semana atual":"")+(out?" · o plano 52S termina em 27/12/2026":"")}));
+  const recs=RECS.filter(r=>r.data>=A && r.data<=B);
+  const byMp={}; for (const r of recs){ (byMp[r.mp]=byMp[r.mp]||[]).push(r); }
+  const jobs=MPS.filter(o=>wkCode(o,W)).map(o=>{ const code=wkCode(o,W), need=code==="DD"?7:1, rs=byMp[o.mp]||[]; const days=new Set(rs.map(r=>r.data)).size; const got=code==="DD"?days:Math.min(1,rs.length); return {o,code,need,got,rs,nc:rs.some(r=>r.temNC)}; });
+  const prog=jobs.reduce((s,j)=>s+j.need,0), done=jobs.reduce((s,j)=>s+Math.min(j.got,j.need),0);
+  $("#w-prog").textContent=prog; $("#w-done").textContent=loaded?done:"–"; $("#w-pend").textContent=loaded?prog-done:"–"; $("#w-nc").textContent=loaded?jobs.filter(j=>j.nc).length:"–";
+  const q=norm($("#w-q").value).trim(), f=$("#w-f").value;
+  const vis=jobs.filter(j=>{ if(f==="pend"&&j.got>=j.need) return false; if((f==="IN"||f==="PV")&&j.o.serv!==f) return false; if(q && !q.split(/\s+/).every(p=>j.o.k.includes(p))) return false; return true; });
+  const groups=[["IN","Inspeções","DD diárias e SS semanais · rotina no verso do checklist"],["PV","Preventivas",""]];
+  const w=$("#wk-list"); w.replaceChildren();
+  const todayInWeek = today()>=A && today()<=B;
+  for (const [g,t,s] of groups){
+    const L=vis.filter(j=>j.o.serv===g).sort((x,y)=>(x.got>=x.need)-(y.got>=y.need) || x.o.local.localeCompare(y.o.local));
+    if(!L.length) continue;
+    w.append(el("div",{class:"grp-t"}, `${t} (${L.length})`, s?el("span",{text:s}):null));
+    w.append(el("div",{class:"jobs"}, ...L.map(j=>{
+      const st = j.got>=j.need ? "done" : j.got>0 ? "part" : "";
+      const btn=el("button",{type:"button",class:"btn sm "+(st==="done"?"":"primary"),text: st==="done"?"Fazer de novo":"Fazer"});
+      btn.onclick=()=>startFromPlan(j.o, todayInWeek?today():A);
+      const status = !loaded ? "" : j.code==="DD" ? `${j.got}/7 dias` : (j.got? "feita" : "pendente");
+      return el("div",{class:"job "+st+(j.o.cond?" off":"")},
+        el("div",{class:"tg"}, j.o.mp+" ", el("span",{class:"fq",title:FREQ[j.code]||j.code,text:j.code})),
+        el("div",{class:"ds",text:j.o.desc.replace(/^(MP|IN)\s*-\s*/,"")}),
+        el("div",{class:"meta",text:`${j.o.tag} · ${j.o.local}`+(j.o.cond?` · ⚠ ${j.o.cond}`:"")}),
+        el("div",{class:"go"}, status?el("span",{class:"pill "+(st==="done"?"ok":st==="part"?"warn":""),text:status}):null, j.nc?el("span",{class:"pill bad",text:"com pendência"}):null, btn));
+    })));
+  }
+  if (!vis.length) w.append(el("div",{class:"empty-state"}, el("b",{text: jobs.length?"Nada com esses filtros":"Nenhuma atividade nesta semana"}), jobs.length?"Limpe a busca ou o filtro para ver as demais.":"O plano 52S não tem programação para esta semana."));
+}
+
+/* ---------- navegação ---------- */
+let VIEW="sem";
+function go(v){
+  VIEW=v;
+  $("#v-sem").hidden=v!=="sem"; $("#v-nova").hidden=v!=="nova"; $("#v-reg").hidden=v!=="reg"; $("#bar").hidden=v!=="nova";
+  const cur = v==="nova" && S.modo==="MV" ? "man" : v;
+  for (const [id,k] of [["#tab-sem","sem"],["#tab-nova","nova"],["#tab-man","man"],["#tab-reg","reg"]]) { if(cur===k) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current"); }
+  if (v==="sem") renderWeek();
+  if (v==="reg") renderList();
+}
+$("#tab-sem").onclick=()=>{ go("sem"); scrollTo(0,0); };
+function temPreenchimento(){ return !!(S.mp || S.os || Object.keys(S.it||{}).length || photos.length || (S.obs||"").trim()) || !!editing; }
+let trocaArm=0;
+function trocarFormulario(paraMV){
+  if ((S.modo==="MV") === paraMV) return true;
+  if (temPreenchimento() && Date.now()-trocaArm>4000){ trocaArm=Date.now(); toast(paraMV ? "Há um checklist em andamento. Toque de novo em Manobra para descartá-lo." : "Há uma manobra em andamento. Toque de novo em Check para descartá-la."); return false; }
+  trocaArm=0; const resp=S.resp; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; if(paraMV) S.modo="MV";
+  try{ localStorage.removeItem(DRAFT); }catch(e){}
+  $("#btn-send").textContent="Concluir"; $("#btn-clear").textContent="Limpar"; $("#errs").hidden=true; renderAll(); return true;
+}
+$("#tab-nova").onclick=()=>{ if(!trocarFormulario(false)) return; go("nova"); scrollTo(0,0); };
+$("#tab-man").onclick=()=>{ if(!trocarFormulario(true)) return; go("nova"); scrollTo(0,0); };
+$("#tab-reg").onclick=()=>{ go("reg"); scrollTo(0,0); carregar(); };
+$("#btn-reload").onclick=()=>carregar();
+$("#btn-reload2").onclick=()=>{ carregar(); carregarMO(); };
+
+$("#fila-btn").addEventListener("click",processarFila);
+loadDraft(); renderAll(); go(temPreenchimento()?"nova":"sem"); boot(); restaurarFotos(); atualizarBanner().then(()=>{ if(PEND.length) setTimeout(processarFila,2000); });
+</script>
+</body></html>
