@@ -220,6 +220,15 @@ nav.tabs button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 .reads.lista .unit input{flex:1}
 .reads.lista .unit span{min-width:28px}
 .mode-pill.pv{background:color-mix(in srgb,var(--s3) 14%,var(--surface));color:var(--s3)}
+/* OS programadas */
+#pg{display:grid;gap:10px;margin:12px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}#pg[hidden],#frm[hidden]{display:none!important}
+.pg-h,.pg-res{display:flex;align-items:center;justify-content:space-between;gap:10px}.pg-h b{font-family:var(--f-display);font-size:22px;line-height:1.1}.pg-res{font-size:14.5px;font-weight:600}.pg-res .btn{flex:none}
+.pg-abas{display:flex;flex-wrap:wrap;gap:6px}.pg-abas .chip{flex:1 1 auto}
+.pg-l{display:grid}.pg-i{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:4px 10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-size:14.5px;line-height:1.35}.pg-i.ok{color:var(--muted)}
+.pg-t{font-weight:700;font-variant-numeric:tabular-nums}.pg-c{overflow-wrap:anywhere}.pg-c small{color:var(--muted);font-size:13px}.pg-b{display:grid;gap:4px;justify-items:end}
+.pg-d{padding:8px 0 4px;font-weight:700;border-top:1px solid var(--line);color:var(--s1)}.pg-v{padding:18px 0;text-align:center;color:var(--muted)}.pg-e,.pg-s{font-size:13px;color:var(--muted)}.pg-s{padding:5px 0;border-top:1px solid var(--line)}
+.pg-o{display:grid;gap:8px;font-size:14px}.pg-o a{color:var(--s1);font-weight:700;margin-right:10px;display:inline-block;padding:4px 0}.pg-o summary{padding:6px 0;font-weight:600;cursor:pointer}
+nav.mods a:last-child{grid-column:1/-1}
 </style>
 </head><body>
 
@@ -267,6 +276,7 @@ nav.tabs button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 
   <!-- ============ NOVA ============ -->
   <section id="v-nova" hidden>
+    <div id="pg" hidden></div>
     <form id="frm" novalidate autocomplete="off">
       <div class="card c0">
         <h2 class="sec"><span class="n">i</span><span id="ident-t">Identificação</span></h2>
@@ -451,7 +461,8 @@ const MPS = PLAN.mp.map(a=>{ const o={mp:a[0],desc:a[1].replace(/\s+/g," "),serv
   o.sub=subFor(o.serv,o.tipo,o.desc); o.k=norm([o.mp,o.ativo,o.tag,o.local,o.desc,o.tipo].join(" ")); return o; });
 const MPBY = Object.fromEntries(MPS.map(o=>[o.mp,o]));
 const W1 = new Date(PLAN.w1+"T00:00:00");
-const wkCode = (o,w) => { const c=o.wk.substr((w-1)*2,2); return c===".." ? "" : c; };
+const anoDe = w => 2026+Math.floor((w-1)/52), semDe = w => (w-1)%52+1, WMAX=104;   /* w corre sem parar: 1 = S01/2026, 53 = S01/2027 (28/12/2026) */
+const wkCode = (o,w) => { w=semDe(w); const c=o.wk.substr((w-1)*2,2); return c===".." ? "" : c; };
 const wkStart = w => { const d=new Date(W1); d.setDate(d.getDate()+(w-1)*7); return d; };
 const ymd = d => d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 const weekOf = s => { const d=new Date(s+"T00:00:00"); return Math.floor((d-W1)/864e5/7)+1; };
@@ -607,7 +618,7 @@ $("#st-ok").onclick=()=>{
 function renderForm(){ renderModes(); renderSecs(); }
 function renderAll(){ renderForm(); renderPicked(); renderPhotos();
   $("#mp").value=S.mp; $("#os").value=S.os; $("#data").value=S.data; $("#hi").value=S.hi; $("#hf").value=S.hf; fillResp();
-   $("#obs").value=S.obs; progress(); }
+   $("#obs").value=S.obs; progress(); pgSync(); }
 function changed(full=true){ if(full){ const y=scrollY; renderForm(); scrollTo(0,y);} saveDraft(); progress(); }
 
 /* ---------- validation ---------- */
@@ -691,7 +702,7 @@ function acPick(o){
   const keep = S.modo===modo && S.sub===o.sub;
   S.mp=o.mp; S.ativo=o.ativo; S.tag=o.tag; S.local=o.local; S.desc=o.desc;
   if(!keep && modo!=="MV"){ S.modo=modo; S.sub=o.sub; S.it={}; S.rd={}; S.troca=[]; }
-  $("#mp").value=o.mp; $("#mp-list").hidden=true; acSel=-1; renderPicked(); changed();
+  $("#mp").value=o.mp; $("#mp-list").hidden=true; acSel=-1; renderPicked(); if(modo!=="MV") pgAuto(o.mp,""); changed();
 }
 $("#mp").addEventListener("input",()=>{ S.mp=$("#mp").value.trim().toUpperCase(); S.ativo=""; S.tag=""; S.local=""; S.desc=""; acSel=-1; acRender(); renderPicked(); saveDraft(); progress(); });
 $("#mp").addEventListener("keydown",e=>{ if($("#mp-list").hidden) return;
@@ -839,7 +850,7 @@ $("#btn-send").addEventListener("click", async ()=>{
     btn.textContent=`Enviando ${photos.length} foto(s)…`;
     const rec=JSON.parse(JSON.stringify(S));
     const keepIt={}; for (const [,sec] of activeSecs(S)) for (const [num] of sec.it) if(S.it[num]) keepIt[num]=S.it[num]; rec.it=keepIt;
-    rec.respCod=((MO.find(m=>m.nome===S.resp)||{}).cod)||""; rec.nc=ncList(S); rec.temNC=rec.nc.length>0; rec.semana=weekOf(S.data); rec.subNome=subName(S);
+    rec.respCod=((MO.find(m=>m.nome===S.resp)||{}).cod)||""; rec.nc=ncList(S); rec.temNC=rec.nc.length>0; rec.semana=semDe(weekOf(S.data)); rec.subNome=subName(S);
     rec.fotos=new Array((editing?editing.fotos.length:0)+urls.length).fill({}); rec.log=logText(rec);
     delete rec.fotos;
     const wasEdit=!!editing;
@@ -856,12 +867,12 @@ $("#btn-send").addEventListener("click", async ()=>{
       }
     }
     try{ localStorage.setItem(RESP_KEY, S.resp); }catch(e){}
-    const resp=S.resp; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; try{localStorage.removeItem(DRAFT);}catch(e){}
+    if(!wasEdit) pgFeita(S.os); const resp=S.resp; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; try{localStorage.removeItem(DRAFT);}catch(e){}
     $("#btn-clear").textContent="Limpar"; renderAll(); scrollTo(0,0);
     IDB.run("fotos","readwrite",st=>st.delete("rascunho")).catch(()=>{});
-    if (guardado){ toast("Sem internet: checklist guardado no celular. Ele será enviado sozinho quando conectar. Pode fazer o próximo."); await atualizarBanner(); go("sem"); }
+    if (guardado){ toast("Sem internet: checklist guardado no celular. Ele será enviado sozinho quando conectar. Pode fazer o próximo."); await atualizarBanner(); go(pgTem()?"nova":"sem"); }
     else { toast(wasEdit ? `Check atualizado. ${r.fotos.length} foto(s) no Drive.` : `Checklist concluído. ${r.fotos.length} foto(s) salva(s) no Drive.`);
-      go(wasEdit?"reg":"sem"); carregar(); }
+      go(wasEdit?"reg":pgTem()?"nova":"sem"); carregar(); }
   }catch(e){
     const msg = e && e.message ? e.message : String(e);
     if (/senha/i.test(msg)) esquecerSenha();
@@ -873,7 +884,7 @@ $("#btn-send").addEventListener("click", async ()=>{
 let clearArm=false;
 $("#btn-clear").addEventListener("click",()=>{
   if(!clearArm){ clearArm=true; $("#btn-clear").textContent="Confirmar"; setTimeout(()=>{ clearArm=false; $("#btn-clear").textContent=editing?"Cancelar":"Limpar"; },3000); return; }
-  clearArm=false; const resp=S.resp; const wasEdit=!!editing, wasMV=S.modo==="MV"; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; if(wasMV && !wasEdit) S.modo="MV"; try{localStorage.removeItem(DRAFT);}catch(e){}
+  clearArm=false; pgManual=false; pgAberta=false; const resp=S.resp; const wasEdit=!!editing, wasMV=S.modo==="MV"; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; if(wasMV && !wasEdit) S.modo="MV"; try{localStorage.removeItem(DRAFT);}catch(e){}
   $("#btn-clear").textContent="Limpar"; $("#btn-send").textContent="Concluir"; if(wasEdit){ toast("Edição cancelada. O registro não foi alterado."); go("reg"); } $("#errs").hidden=true; renderAll(); scrollTo(0,0);
 });
 function startFromPlan(o, date){
@@ -1049,19 +1060,19 @@ let tx=null; $("#viewer").addEventListener("touchstart",e=>{tx=e.touches[0].clie
 $("#viewer").addEventListener("touchend",e=>{ if(tx==null) return; const dx=e.changedTouches[0].clientX-tx; tx=null; if(Math.abs(dx)>50 && VW.srcs.length>1) (dx<0?$("#v-next"):$("#v-prev")).click(); });
 
 /* ---------- week view ---------- */
-const curWeek = () => Math.min(52, Math.max(1, weekOf(today())));
+const curWeek = () => Math.min(WMAX, Math.max(1, weekOf(today())));
 let W = curWeek();
 const wkSel=$("#wk-sel");
-for (let w=1; w<=52; w++){ const d=wkStart(w); wkSel.append(el("option",{value:String(w),text:`S${String(w).padStart(2,"0")} · ${fmtD(ymd(d)).slice(0,5)}`})); }
+for (const a of [2026,2027]){ const g=el("optgroup",{label:String(a)}); for (let w=(a-2026)*52+1; w<=(a-2025)*52; w++) g.append(el("option",{value:String(w),text:`S${String(semDe(w)).padStart(2,"0")} · ${fmtD(ymd(wkStart(w))).slice(0,5)}`})); wkSel.append(g); }
 wkSel.onchange=()=>{ W=+wkSel.value; renderWeek(); };
 $("#wk-prev").onclick=()=>{ if(W>1){W--; renderWeek();} };
-$("#wk-next").onclick=()=>{ if(W<52){W++; renderWeek();} };
+$("#wk-next").onclick=()=>{ if(W<WMAX){W++; renderWeek();} };
 ["#w-q","#w-f"].forEach(s=>$(s).addEventListener("input",renderWeek));
 function renderWeek(){
   wkSel.value=String(W);
   const a=wkStart(W), b=new Date(a); b.setDate(b.getDate()+6);
-  const A=ymd(a), B=ymd(b), out=weekOf(today())>52;
-  $("#wk-title").replaceChildren(`Semana ${W}`, el("small",{text:`${fmtD(A)} a ${fmtD(B)}`+(W===curWeek()&&!out?" · semana atual":"")+(out?" · o plano 52S termina em 27/12/2026":"")}));
+  const A=ymd(a), B=ymd(b), out=weekOf(today())>WMAX;
+  $("#wk-title").replaceChildren(`Semana ${semDe(W)}`, el("small",{text:`${fmtD(A)} a ${fmtD(B)}`+(W===curWeek()&&!out?" · semana atual":"")+(out?" · o plano 52S termina em 26/12/2027":"")}));
   const recs=RECS.filter(r=>r.data>=A && r.data<=B);
   const byMp={}; for (const r of recs){ (byMp[r.mp]=byMp[r.mp]||[]).push(r); }
   const jobs=MPS.filter(o=>wkCode(o,W)).map(o=>{ const code=wkCode(o,W), need=code==="DD"?7:1, rs=byMp[o.mp]||[]; const days=new Set(rs.map(r=>r.data)).size; const got=code==="DD"?days:Math.min(1,rs.length); return {o,code,need,got,rs,nc:rs.some(r=>r.temNC)}; });
@@ -1098,6 +1109,7 @@ function go(v){
   $("#v-sem").hidden=v!=="sem"; $("#v-nova").hidden=v!=="nova"; $("#v-reg").hidden=v!=="reg"; $("#bar").hidden=v!=="nova";
   const cur = v==="nova" && S.modo==="MV" ? "man" : v;
   for (const [id,k] of [["#tab-sem","sem"],["#tab-nova","nova"],["#tab-man","man"],["#tab-reg","reg"]]) { if(cur===k) $(id).setAttribute("aria-current","page"); else $(id).removeAttribute("aria-current"); }
+  pgSync();
   if (v==="sem") renderWeek();
   if (v==="reg") renderList();
 }
@@ -1118,6 +1130,92 @@ $("#btn-reload").onclick=()=>carregar();
 $("#btn-reload2").onclick=()=>{ carregar(); carregarMO(); };
 
 $("#fila-btn").addEventListener("click",processarFila);
-loadDraft(); renderAll(); go(temPreenchimento()?"nova":"sem"); boot(); restaurarFotos(); atualizarBanner().then(()=>{ if(PEND.length) setTimeout(processarFila,2000); });
+/* ---------- OS programadas (vêm do app Programação Semanal 52S) ---------- */
+const PG_CACHE="pg-programacao-v1", PG_FEITAS="pg-feitas-v1";
+let PG_L=[], PG_EM="", pgManual=false, pgAberta=false, pgAba="hoje", pgBusca="", pgErro="";
+const pgLer=k=>{ try{ return JSON.parse(localStorage.getItem(k)||"null"); }catch(e){ return null; } };
+const pgGuardar=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} };
+let pgLocais=new Set(pgLer(PG_FEITAS)||[]);
+const pgFeito=x=>!!x.feita||pgLocais.has(x.os);
+function pgFeita(os){ os=String(os||"").trim(); if(!os) return; pgLocais.add(os); pgGuardar(PG_FEITAS,[...pgLocais].slice(-400)); pgManual=false; pgAberta=false; }
+const pgDaTela=()=>PG_L.filter(x=>PGA.daTela(x));
+const pgTem=()=>pgDaTela().length>0;
+const pgOrd=(a,b)=>(a.data||"9").localeCompare(b.data||"9")||(a.ini||"99").localeCompare(b.ini||"99")||a.mp.localeCompare(b.mp);
+async function pgCarregar(manual){
+  try{ const r=await PGA.srv("listarProgramacao"); PG_L=(r&&r.itens)||[]; PG_EM=new Date().toISOString(); pgErro=r&&r.aviso||""; pgGuardar(PG_CACHE,{itens:PG_L,em:PG_EM}); if(manual) toast("OS programadas atualizadas."); }
+  catch(e){ if(manual) toast(e&&e.message==="offline"?"Sem internet: mostrando as OS baixadas antes.":"Não foi possível atualizar as OS programadas."); }
+  pgSync();
+}
+function pgIniciar(){
+  const c=pgLer(PG_CACHE); if(c&&Array.isArray(c.itens)){ PG_L=c.itens; PG_EM=c.em||""; }
+  const vazia=!pgTem(); pgSync(); pgCarregar().then(()=>{ if(vazia && pgTem() && PGA.chegou) PGA.chegou(); });
+  document.addEventListener("visibilitychange",()=>{ if(!document.hidden && Date.now()-Date.parse(PG_EM||0)>120000) pgCarregar(); });
+  setInterval(()=>{ if(!document.hidden && navigator.onLine!==false) pgCarregar(); },300000);
+}
+/* mostra a lista de OS ou o formulário, conforme o que está em andamento */
+function pgSync(){
+  const c=$("#pg"); if(!c) return; const f=$("#frm"), emNova=PGA.naTela();
+  const some=!!editing||!PGA.usa(); const cheio=PGA.temPreenchimento();
+  const lista=!some && pgTem() && (pgAberta || (!cheio && !pgManual));
+  f.hidden=lista; if(emNova) $("#bar").hidden=lista;
+  c.hidden=some||(!PG_L.length&&!pgErro); if(c.hidden) return;
+  if(lista) pgLista(c); else pgResumo(c);
+}
+function pgResumo(c){
+  const x=PG_L.find(y=>y.os===S.os), nada=!pgTem();
+  const outras=PGA.outras();
+  c.replaceChildren(el("div",{class:"pg-res"}, el("span",{text: x?`OS programada ${x.os}${x.data?" · "+fmtD(x.data).slice(0,5):""}${x.ini?" às "+x.ini:""}` : nada?(pgErro||"Nenhuma OS programada para este checklist. Preencha à mão."):"Preenchendo à mão, sem OS programada."}),
+    nada?el("button",{type:"button",class:"btn sm",text:"Atualizar",onclick:()=>pgCarregar(true)}):el("button",{type:"button",class:"btn sm",text:x?"Trocar OS":"Ver OS programadas",onclick:()=>{ pgAberta=true; pgSync(); scrollTo(0,0); }})), ...(outras?[outras]:[]));
+}
+function pgLista(c){
+  const h=today(), L=pgDaTela().sort(pgOrd);
+  const G={hoje:L.filter(x=>x.data===h), atras:L.filter(x=>x.data&&x.data<h&&!pgFeito(x)), outros:L.filter(x=>!x.data||x.data>h)};
+  const pend=l=>l.filter(x=>!pgFeito(x)).length;
+  const foco=document.activeElement&&document.activeElement.id==="pg-q";
+  const q=el("input",{type:"search",id:"pg-q",placeholder:"Buscar OS, código ou local","aria-label":"Buscar OS programada",value:pgBusca});
+  q.addEventListener("input",()=>{ pgBusca=q.value; corpo(); });
+  const abas=el("div",{class:"pg-abas"}, ...[["hoje",`Hoje (${pend(G.hoje)})`],["atras",`Atrasadas (${G.atras.length})`],["outros",`Outros dias (${pend(G.outros)})`]].map(([k,t])=>{ const b=el("button",{type:"button",class:"chip","aria-pressed":String(pgAba===k),text:t}); b.onclick=()=>{ pgAba=k; pgBusca=""; pgSync(); }; return b; }));
+  const box=el("div",{class:"pg-l"});
+  function corpo(){
+    const p=norm(pgBusca).trim().split(/\s+/).filter(Boolean);
+    const l=(p.length?L.filter(x=>{ const k=norm([x.os,x.mp,x.ativo,x.desc,x.local].join(" ")); return p.every(t=>k.includes(t)); }):G[pgAba]).slice().sort((a,b)=>pgFeito(a)-pgFeito(b)||pgOrd(a,b));
+    let dia=null; const out=[];
+    for(const x of l.slice(0,150)){ const d=x.data||"";
+      if((pgAba!=="hoje"||p.length)&&d+pgFeito(x)!==dia){ dia=d+pgFeito(x); out.push(el("div",{class:"pg-d",text:(d?fmtD(d):"Sem dia definido na semana")+(pgFeito(x)?" · feitas":"")})); }
+      out.push(pgLinha(x)); }
+    if(!out.length) out.push(el("div",{class:"pg-v",text:p.length?"Nenhuma OS programada com essa busca.":pgAba==="hoje"?"Nenhuma OS programada para hoje.":pgAba==="atras"?"Nenhuma OS atrasada.":"Nenhuma OS nos outros dias."}));
+    box.replaceChildren(...out);
+  }
+  corpo();
+  const mao=el("button",{type:"button",class:"btn",text:"Não achei a OS: preencher à mão"}); mao.onclick=()=>{ pgManual=true; pgAberta=false; pgSync(); scrollTo(0,0); };
+  const outras=PGA.outras();
+  c.replaceChildren(el("div",{class:"pg-h"}, el("b",{text:"OS programadas"}), el("button",{type:"button",class:"btn sm",text:"Atualizar",onclick:()=>pgCarregar(true)})), q, abas, box, mao,
+    ...(outras?[outras]:[]), el("div",{class:"pg-e",text:PG_EM?"Lista baixada em "+new Date(PG_EM).toLocaleString("pt-BR",{dateStyle:"short",timeStyle:"short"}):""}));
+  if(foco){ const n=$("#pg-q"); n.focus(); try{ n.setSelectionRange(n.value.length,n.value.length); }catch(e){} }
+}
+function pgLinha(x){
+  const ok=pgFeito(x); const b=el("button",{type:"button",class:"btn sm "+(ok?"":"primary"),text:ok?"Fazer de novo":"Executar","aria-label":`${ok?"Fazer de novo":"Executar"} a OS ${x.os}`}); b.onclick=()=>pgEscolher(x);
+  return el("div",{class:"pg-i"+(ok?" ok":"")}, el("div",{class:"pg-t",text:x.ini||"--:--"}),
+    el("div",{class:"pg-c"}, el("b",{text:"OS "+x.os}), el("span",{text:" · "+x.mp}), el("div",{text:x.desc}), el("small",{text:[x.local,x.eq].filter(Boolean).join(" · ")})),
+    el("div",{class:"pg-b"}, ok?el("span",{class:"pill ok",text:"feita"}):null, b));
+}
+let pgArm=0;
+function pgEscolher(x){
+  if(S.os===x.os && PGA.temPreenchimento()){ pgAberta=false; pgSync(); return; }
+  if(PGA.temPreenchimento() && Date.now()-pgArm>4000){ pgArm=Date.now(); toast("Há um checklist em andamento. Toque de novo para descartá-lo e abrir esta OS."); return; }
+  pgArm=0; pgAberta=false; pgManual=false; PGA.abrir(x); S.os=x.os; S.osProg=x.os; $("#errs").hidden=true; saveDraft(); renderAll(); scrollTo(0,0);
+}
+/* ativo escolhido à mão: se houver uma OS programada para ele, preenche o número */
+function pgAuto(mp, ativo){
+  if(editing) return; if(S.os && S.os!==S.osProg) return;
+  const l=PG_L.filter(x=>!pgFeito(x) && (mp?x.mp===mp:true) && (!ativo||x.ativo===ativo)); const d=S.data||today();
+  const x=l.find(y=>y.data===d) || (l.filter(y=>!y.data||y.data<=d).length===1 ? l.find(y=>!y.data||y.data<=d) : null);
+  const os=x?x.os:""; if(os!==S.os){ S.os=os; S.osProg=os; $("#os").value=os; if(os) toast(`OS programada ${os} preenchida. Confira.`); }
+}
+const PGA={ srv, daTela:()=>true, usa:()=>S.modo!=="MV", naTela:()=>VIEW==="nova", temPreenchimento:()=>temPreenchimento(), outras:()=>null, chegou(){ if(VIEW==="sem" && scrollY<50) go("nova"); },
+  abrir(x){ const resp=S.resp; photos.forEach(p=>URL.revokeObjectURL(p.url)); photos=[]; editing=null; S=blank(); S.resp=resp; $("#btn-send").textContent="Concluir"; $("#btn-clear").textContent="Limpar";
+    S.os=x.os; S.osProg=x.os; const o=MPBY[x.mp]; if(o) acPick(o); else { S.mp=x.mp; S.ativo=x.ativo; S.local=x.local; S.desc=x.desc; } } };
+
+loadDraft(); { const c=pgLer(PG_CACHE); if(c&&Array.isArray(c.itens)) PG_L=c.itens; } renderAll(); go((temPreenchimento()||pgTem())?"nova":"sem"); boot(); pgIniciar(); restaurarFotos(); atualizarBanner().then(()=>{ if(PEND.length) setTimeout(processarFila,2000); });
 </script>
 </body></html>
