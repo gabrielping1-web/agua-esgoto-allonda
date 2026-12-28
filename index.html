@@ -1138,6 +1138,8 @@ const pgGuardar=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(
 let pgLocais=new Set(pgLer(PG_FEITAS)||[]);
 const pgFeito=x=>!!x.feita||pgLocais.has(x.os);
 function pgFeita(os){ os=String(os||"").trim(); if(!os) return; pgLocais.add(os); pgGuardar(PG_FEITAS,[...pgLocais].slice(-400)); pgManual=false; pgAberta=false; }
+/* dia seguinte, no formato aaaa-mm-dd */
+const pgAmanha=()=>{ const d=new Date(); d.setDate(d.getDate()+1); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-"); };
 const pgDaTela=()=>PG_L.filter(x=>PGA.daTela(x));
 const pgTem=()=>pgDaTela().length>0;
 const pgOrd=(a,b)=>(a.data||"9").localeCompare(b.data||"9")||(a.ini||"99").localeCompare(b.ini||"99")||a.mp.localeCompare(b.mp);
@@ -1168,13 +1170,13 @@ function pgResumo(c){
     nada?el("button",{type:"button",class:"btn sm",text:"Atualizar",onclick:()=>pgCarregar(true)}):el("button",{type:"button",class:"btn sm",text:x?"Trocar OS":"Ver OS programadas",onclick:()=>{ pgAberta=true; pgSync(); scrollTo(0,0); }})), ...(outras?[outras]:[]));
 }
 function pgLista(c){
-  const h=today(), L=pgDaTela().sort(pgOrd);
-  const G={hoje:L.filter(x=>x.data===h), atras:L.filter(x=>x.data&&x.data<h&&!pgFeito(x)), outros:L.filter(x=>!x.data||x.data>h)};
+  const h=today(), am=pgAmanha(), L=pgDaTela().sort(pgOrd);
+  const G={hoje:L.filter(x=>x.data===h), atras:L.filter(x=>x.data&&x.data<h&&!pgFeito(x)), amanha:L.filter(x=>x.data===am), outros:L.filter(x=>!x.data||x.data>am)};
   const pend=l=>l.filter(x=>!pgFeito(x)).length;
   const foco=document.activeElement&&document.activeElement.id==="pg-q";
   const q=el("input",{type:"search",id:"pg-q",placeholder:"Buscar OS, código ou local","aria-label":"Buscar OS programada",value:pgBusca});
   q.addEventListener("input",()=>{ pgBusca=q.value; corpo(); });
-  const abas=el("div",{class:"pg-abas"}, ...[["hoje",`Hoje (${pend(G.hoje)})`],["atras",`Atrasadas (${G.atras.length})`],["outros",`Outros dias (${pend(G.outros)})`]].map(([k,t])=>{ const b=el("button",{type:"button",class:"chip","aria-pressed":String(pgAba===k),text:t}); b.onclick=()=>{ pgAba=k; pgBusca=""; pgSync(); }; return b; }));
+  const abas=el("div",{class:"pg-abas"}, ...[["hoje",`Hoje (${pend(G.hoje)})`],["amanha",`Amanhã (${pend(G.amanha)})`],["atras",`Atrasadas (${G.atras.length})`],["outros",`Outros dias (${pend(G.outros)})`]].map(([k,t])=>{ const b=el("button",{type:"button",class:"chip","aria-pressed":String(pgAba===k),text:t}); b.onclick=()=>{ pgAba=k; pgBusca=""; pgSync(); }; return b; }));
   const box=el("div",{class:"pg-l"});
   function corpo(){
     const p=norm(pgBusca).trim().split(/\s+/).filter(Boolean);
@@ -1183,7 +1185,7 @@ function pgLista(c){
     for(const x of l.slice(0,150)){ const d=x.data||"";
       if((pgAba!=="hoje"||p.length)&&d+pgFeito(x)!==dia){ dia=d+pgFeito(x); out.push(el("div",{class:"pg-d",text:(d?fmtD(d):"Sem dia definido na semana")+(pgFeito(x)?" · feitas":"")})); }
       out.push(pgLinha(x)); }
-    if(!out.length) out.push(el("div",{class:"pg-v",text:p.length?"Nenhuma OS programada com essa busca.":pgAba==="hoje"?"Nenhuma OS programada para hoje.":pgAba==="atras"?"Nenhuma OS atrasada.":"Nenhuma OS nos outros dias."}));
+    if(!out.length) out.push(el("div",{class:"pg-v",text:p.length?"Nenhuma OS programada com essa busca.":pgAba==="hoje"?"Nenhuma OS programada para hoje.":pgAba==="amanha"?"Nenhuma OS programada para amanhã.":pgAba==="atras"?"Nenhuma OS atrasada.":"Nenhuma OS nos outros dias."}));
     box.replaceChildren(...out);
   }
   corpo();
@@ -1199,15 +1201,18 @@ function pgLinha(x){
     el("div",{class:"pg-c"}, el("b",{text:"OS "+x.os}), el("span",{text:" · "+x.mp}), el("div",{text:x.desc}), el("small",{text:[x.local,x.eq].filter(Boolean).join(" · ")})),
     el("div",{class:"pg-b"}, ok?el("span",{class:"pill ok",text:"feita"}):null, b));
 }
-let pgArm=0;
+let pgArm=0, pgAbrindo=false;
 function pgEscolher(x){
   if(S.os===x.os && PGA.temPreenchimento()){ pgAberta=false; pgSync(); return; }
   if(PGA.temPreenchimento() && Date.now()-pgArm>4000){ pgArm=Date.now(); toast("Há um checklist em andamento. Toque de novo para descartá-lo e abrir esta OS."); return; }
-  pgArm=0; pgAberta=false; pgManual=false; PGA.abrir(x); S.os=x.os; S.osProg=x.os; $("#errs").hidden=true; saveDraft(); renderAll(); scrollTo(0,0);
+  pgArm=0; pgAberta=false; pgManual=false; pgAbrindo=true; try{ PGA.abrir(x); } finally { pgAbrindo=false; } S.os=x.os; S.osProg=x.os;
+  /* turno que começa à noite e abre antes da meia-noite a OS da madrugada: o checklist já sai com a data de amanhã */
+  if(x.data===pgAmanha() && x.ini && x.ini<"06:00" && new Date().getHours()>=18){ S.data=x.data; for(const k of ["hi","hIni"]) if(S[k]) S[k]=x.ini; toast(`Checklist com a data de ${fmtD(x.data).slice(0,5)}, início ${x.ini}. Confira.`); }
+  $("#errs").hidden=true; saveDraft(); renderAll(); scrollTo(0,0);
 }
 /* ativo escolhido à mão: se houver uma OS programada para ele, preenche o número */
 function pgAuto(mp, ativo){
-  if(editing) return; if(S.os && S.os!==S.osProg) return;
+  if(editing||pgAbrindo) return; if(S.os && S.os!==S.osProg) return;
   const l=PG_L.filter(x=>!pgFeito(x) && (mp?x.mp===mp:true) && (!ativo||x.ativo===ativo)); const d=S.data||today();
   const x=l.find(y=>y.data===d) || (l.filter(y=>!y.data||y.data<=d).length===1 ? l.find(y=>!y.data||y.data<=d) : null);
   const os=x?x.os:""; if(os!==S.os){ S.os=os; S.osProg=os; $("#os").value=os; if(os) toast(`OS programada ${os} preenchida. Confira.`); }
