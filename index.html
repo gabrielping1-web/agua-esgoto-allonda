@@ -232,6 +232,19 @@ nav.tabs button:focus-visible{outline:3px solid var(--s1);outline-offset:2px}
 .pg-d{padding:8px 0 4px;font-weight:700;border-top:1px solid var(--line);color:var(--s1)}.pg-v{padding:18px 0;text-align:center;color:var(--muted)}.pg-e,.pg-s{font-size:13px;color:var(--muted)}.pg-s{padding:5px 0;border-top:1px solid var(--line)}
 .pg-o{display:grid;gap:8px;font-size:14px}.pg-o a{color:var(--s1);font-weight:700;margin-right:10px;display:inline-block;padding:4px 0}.pg-o summary{padding:6px 0;font-weight:600;cursor:pointer}
 nav.mods a:last-child{grid-column:1/-1}
+/* cor pelo tipo: inspeção azul, preventiva verde */
+.k-IN{--k:var(--s1);--kn:#1f5fad}.k-PV{--k:var(--ok);--kn:#1d7a46}
+.mode-pill.pv{background:color-mix(in srgb,var(--ok) 14%,var(--surface));color:var(--ok)}
+.grp-t.k-IN,.grp-t.k-PV{color:var(--k)}.grp-t span{color:var(--muted)}
+.job.k-IN,.job.k-PV,.rec.k-IN,.rec.k-PV{border-left-color:var(--k)}
+.k-IN .btn.primary,.k-PV .btn.primary{background:var(--k);border-color:var(--k)}
+.k-IN .fq,.k-PV .fq,.k-IN .pill.ok,.k-PV .pill.ok{background:color-mix(in srgb,var(--k) 14%,var(--surface));color:var(--k)}
+#frm.k-IN .card h2,#frm.k-PV .card h2{background:var(--k)}#frm.k-IN .card .n,#frm.k-PV .card .n{color:var(--kn)}
+.modes .chip.k-IN,.modes .chip.k-PV{color:var(--k);border-color:var(--k)}
+.modes .chip.k-IN[aria-pressed="true"],.modes .chip.k-PV[aria-pressed="true"],#frm.k-IN #subs .chip[aria-pressed="true"],#frm.k-PV #subs .chip[aria-pressed="true"]{background:var(--k);border-color:var(--k);color:var(--surface)}
+.bar.k-IN .track i,.bar.k-PV .track i{background:var(--k)}
+.kt.k-IN,.kt.k-PV{color:var(--k)}
+.pg-i.k-IN,.pg-i.k-PV{border-left:5px solid var(--k);padding-left:9px}.pg-i.k-IN .pg-t,.pg-i.k-PV .pg-t{color:var(--k)}
 </style>
 </head><body>
 
@@ -446,6 +459,8 @@ const MODES = {IN:{nome:"Inspeção (IN)", subs:[["CB","Casa de bombas"],["EE","
                MV:{nome:"Manobra de válvulas", subs:[], secs:{}, opts:[], bad:"", simples:true}};
 const pillTxt = m => m==="IN"?"IN":m==="MV"?"MV":"MP";
 const pillCls = m => "mode-pill"+(m==="PV"?" pv":m==="MV"?" mv":"");
+const kCls = m => m==="IN"?" k-IN":m==="PV"?" k-PV":"";
+const tipoMp = x => { const o=MPBY[x.mp]; return o?o.serv:/^\s*IN\b/i.test(x.desc||"")?"IN":"PV"; };
 const FREQ = {DD:"Diária",SS:"Semanal",QZ:"Quinzenal",MM:"Mensal",BM:"Bimestral",TM:"Trimestral",QM:"Quadrimestral",SM:"Semestral",AA:"Anual",BA:"Bianual"};
 
 /* ---------- plan index ---------- */
@@ -506,9 +521,10 @@ function rowEl(num, lbl, sub, ...ctls){ return el("div",{class:"row","data-k":nu
 function renderModes(){
   const w=$("#modes"); w.replaceChildren();
   const simplesM = S.modo==="MV";
+  for (const e of [$("#frm"),$("#bar")]){ e.classList.toggle("k-IN",S.modo==="IN"); e.classList.toggle("k-PV",S.modo==="PV"); }
   $("#modes").parentElement.hidden = simplesM;
   $("#ident-t").textContent = simplesM ? "Manobra de válvulas" : "Identificação";
-  for (const [k,m] of Object.entries(MODES)){ if (m.simples) continue; const b=el("button",{type:"button",class:"chip","aria-pressed":String(S.modo===k),text:m.nome}); b.onclick=()=>{ if(S.modo===k) return; S.modo=k; S.sub=""; S.it={}; S.rd={}; S.troca=[]; changed(); }; w.append(b); }
+  for (const [k,m] of Object.entries(MODES)){ if (m.simples) continue; const b=el("button",{type:"button",class:"chip"+kCls(k),"aria-pressed":String(S.modo===k),text:m.nome}); b.onclick=()=>{ if(S.modo===k) return; S.modo=k; S.sub=""; S.it={}; S.rd={}; S.troca=[]; changed(); }; w.append(b); }
   const sw=$("#subs"); sw.replaceChildren();
   const simples = S.modo && MODES[S.modo].simples;
   $("#subs").parentElement.hidden=!S.modo || simples;
@@ -927,7 +943,7 @@ function renderList(){
   $("#st-nc").textContent=RECS.filter(r=>r.temNC).length;
   const L=RECS.filter(r=>{ if(fd && r.data!==fd) return false; if((fs==="IN"||fs==="PV"||fs==="MV") && r.modo!==fs) return false; if(fs==="nc"&&!r.temNC) return false; if(fs==="ok"&&r.temNC) return false;
     if(q){ const k=norm([r.mp,r.ativo,r.tag,r.local,r.os,who(r)].join(" ")); if(!q.split(/\s+/).every(p=>k.includes(p))) return false; } return true; });
-  $("#list").replaceChildren(...L.slice(0,300).map(r=>{ const b=el("button",{type:"button",class:"rec"+(r.temNC?" nc":"")},
+  $("#list").replaceChildren(...L.slice(0,300).map(r=>{ const b=el("button",{type:"button",class:"rec"+(r.temNC?" nc":"")+kCls(r.modo)},
       el("div",{class:"tg"}, (r.mp|| (r.modo==="MV"?"Manobra":""))+" ", el("span",{class:pillCls(r.modo),text:pillTxt(r.modo)})), el("div",{class:"rt",text:fmtD(r.data)+(r.hi?" "+r.hi:"")}),
       el("div",{class:"meta",text:`OS ${r.os} · ${subName(r)} · ${r.tag||""} ${r.local?"· "+r.local:""} · ${who(r)}`}),
       el("div",{class:"meta"}, r.pend?el("span",{class:"pill",style:"background:var(--warn-soft);color:var(--warn)",text:r.erroFila?"recusado: "+r.erroFila:"guardado no celular · aguardando envio"}):null, r.pend?" ":null, r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} ${MODES[r.modo].bad}`}):el("span",{class:"pill ok",text:"sem pendência"}), `  ${(r.fotos||[]).length} foto(s)`));
@@ -950,7 +966,7 @@ function openRec(r){
   $("#d-pill").replaceChildren(r.temNC?el("span",{class:"pill bad",text:`${(r.nc||[]).length} ${m.bad}`}):el("span",{class:"pill ok",text:"sem pendência"}));
   const txt=logText(r), body=$("#d-body"); body.replaceChildren();
   body.append(el("dl",{class:"kv"},
-    el("dt",{text:"Checklist"}),el("dd",{text:[m.nome, subName(r)].filter(Boolean).join(" · ")}),
+    el("dt",{text:"Checklist"}),el("dd",{class:"kt"+kCls(r.modo),text:[m.nome, subName(r)].filter(Boolean).join(" · ")}),
     el("dt",{text:"OS"}),el("dd",{class:"mono",text:r.os}),
     el("dt",{text:"Data"}),el("dd",{text:`${fmtD(r.data)} · ${r.hi||"-"}${r.hf?" às "+r.hf:""}`}),
     el("dt",{text:"Local"}),el("dd",{text:[r.tag,r.local].filter(Boolean).join(" · ")||"—"}),
@@ -1089,13 +1105,13 @@ function renderWeek(){
   for (const [g,t,s] of groups){
     const L=vis.filter(j=>j.o.serv===g).sort((x,y)=>(x.got>=x.need)-(y.got>=y.need) || x.o.local.localeCompare(y.o.local));
     if(!L.length) continue;
-    w.append(el("div",{class:"grp-t"}, `${t} (${L.length})`, s?el("span",{text:s}):null));
+    w.append(el("div",{class:"grp-t"+kCls(g)}, `${t} (${L.length})`, s?el("span",{text:s}):null));
     w.append(el("div",{class:"jobs"}, ...L.map(j=>{
       const st = j.got>=j.need ? "done" : j.got>0 ? "part" : "";
       const btn=el("button",{type:"button",class:"btn sm "+(st==="done"?"":"primary"),text: st==="done"?"Fazer de novo":"Fazer"});
       btn.onclick=()=>startFromPlan(j.o, todayInWeek?today():A);
       const status = !loaded ? "" : j.code==="DD" ? `${j.got}/7 dias` : (j.got? "feita" : "pendente");
-      return el("div",{class:"job "+st+(j.o.cond?" off":"")},
+      return el("div",{class:"job "+st+kCls(j.o.serv)+(j.o.cond?" off":"")},
         el("div",{class:"tg"}, j.o.mp+" ", el("span",{class:"fq",title:FREQ[j.code]||j.code,text:j.code})),
         el("div",{class:"ds",text:j.o.desc.replace(/^(MP|IN)\s*-\s*/,"")}),
         el("div",{class:"meta",text:`${j.o.tag} · ${j.o.local}`+(j.o.cond?` · ⚠ ${j.o.cond}`:"")}),
@@ -1200,8 +1216,8 @@ function pgLista(c){
 }
 function pgLinha(x){
   const ok=pgFeito(x); const b=el("button",{type:"button",class:"btn sm "+(ok?"":"primary"),text:ok?"Fazer de novo":"Executar","aria-label":`${ok?"Fazer de novo":"Executar"} a OS ${x.os}`}); b.onclick=()=>pgEscolher(x);
-  return el("div",{class:"pg-i"+(ok?" ok":"")}, el("div",{class:"pg-t",text:x.ini||"--:--"}),
-    el("div",{class:"pg-c"}, el("b",{text:"OS "+x.os}), el("span",{text:" · "+x.mp}), el("div",{text:x.desc}), el("small",{text:[x.local,x.eq].filter(Boolean).join(" · ")})),
+  return el("div",{class:"pg-i"+(ok?" ok":"")+kCls(tipoMp(x))}, el("div",{class:"pg-t",text:x.ini||"--:--"}),
+    el("div",{class:"pg-c"}, el("b",{text:"OS "+x.os}), el("span",{text:" · "+x.mp+" "}), el("span",{class:pillCls(tipoMp(x)),text:pillTxt(tipoMp(x))}), el("div",{text:x.desc}), el("small",{text:[x.local,x.eq].filter(Boolean).join(" · ")})),
     el("div",{class:"pg-b"}, ok?el("span",{class:"pill ok",text:"feita"}):null, b));
 }
 let pgArm=0, pgAbrindo=false;
