@@ -1,5 +1,5 @@
 /* Guarda o app no celular para abrir sem internet. Troque VERSAO a cada atualização. */
-const VERSAO = "29-12-2026b";
+const VERSAO = "30-12-2026a";
 const CACHE = "agua-esgoto-" + VERSAO;
 const ARQUIVOS = [
  "./",
